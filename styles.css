@@ -243,6 +243,86 @@ button {
   font-size: 12px !important;
 }
 
+.upload__batch {
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.upload__batch .link-button {
+  font-size: 13px;
+}
+
+/* ---------- 批量队列 ---------- */
+.batch {
+  display: grid;
+  gap: 14px;
+}
+
+.batch-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.batch-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: #fcfcfd;
+  font-size: 13px;
+}
+
+.batch-item.is-done {
+  cursor: pointer;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.batch-item__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.batch-item__size {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.batch-item__status {
+  min-width: 44px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.batch-item__status[data-state="processing"] {
+  color: var(--accent);
+}
+
+.batch-item__status[data-state="done"] {
+  color: var(--accent-strong);
+}
+
+.batch-item__status[data-state="error"] {
+  color: var(--danger);
+}
+
+.batch-item .batch-item__retry {
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
 /* ---------- 状态 ---------- */
 .status {
   display: flex;
@@ -427,6 +507,18 @@ input[type="range"] {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 8px;
+}
+
+.size-group + .size-group {
+  margin-top: 12px;
+}
+
+.size-group__title {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .chip {

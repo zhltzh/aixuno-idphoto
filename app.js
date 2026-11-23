@@ -1,6 +1,8 @@
 import { segment, friendlyMessage } from './js/remover.js';
+import { estimateFace } from './js/face.js';
 import {
   SIZES,
+  SIZE_GROUPS,
   BG_COLORS,
   PAPERS,
   compose,
@@ -19,6 +21,8 @@ const state = {
   cutout: null,
   cutoutBeautified: null,
   bounds: null,
+  face: null,
+  faceAlign: true,
   adjust: { offsetY: 0, offsetX: 0, scale: 1 },
   beauty: { enabled: false, strength: 0 },
   paper: 'six',
@@ -29,12 +33,26 @@ const state = {
   result: null,
   layout: null,
   busy: false,
+  batch: [],
+  batchBusy: false,
 };
+
+let batchSeq = 0;
 
 const el = {
   upload: document.getElementById('upload-panel'),
   drop: document.getElementById('dropzone'),
   file: document.getElementById('file-input'),
+  batchPick: document.getElementById('batch-pick'),
+  batchFile: document.getElementById('batch-file-input'),
+  batchPanel: document.getElementById('batch-panel'),
+  batchList: document.getElementById('batch-list'),
+  batchDownload: document.getElementById('batch-download'),
+  batchClear: document.getElementById('batch-clear'),
+  batchBack: document.getElementById('batch-back'),
+  batchNote: document.getElementById('batch-note'),
+  backToBatch: document.getElementById('back-to-batch'),
+  faceAlign: document.getElementById('face-align'),
   progress: document.getElementById('progress-panel'),
   progressText: document.getElementById('progress-text'),
   progressIcon: document.getElementById('progress-icon'),
@@ -70,30 +88,43 @@ const el = {
 };
 
 /* ---------- 规格 ---------- */
-function buildSizeChips() {
-  const chips = Object.entries(SIZES).map(([key, size]) => ({
-    key,
-    label: size.label,
-    sub: `${size.width}×${size.height}`,
-  }));
-  chips.push({ key: 'custom', label: '自定义', sub: '自定像素' });
+function makeSizeChip(key) {
+  const isCustom = key === 'custom';
+  const size = SIZES[key];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'chip';
+  btn.dataset.size = key;
+  btn.setAttribute('aria-pressed', String(key === state.sizeKey));
+  const label = isCustom ? '自定义' : size.label;
+  const sub = isCustom ? '自定像素' : `${size.width}×${size.height}`;
+  btn.innerHTML = `<strong>${label}</strong><span>${sub}</span>`;
+  btn.addEventListener('click', () => {
+    state.sizeKey = key;
+    for (const other of el.sizeList.querySelectorAll('.chip')) {
+      other.setAttribute('aria-pressed', String(other.dataset.size === key));
+    }
+    el.customRow.hidden = key !== 'custom';
+    scheduleRender();
+  });
+  return btn;
+}
 
-  for (const chip of chips) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'chip';
-    btn.dataset.size = chip.key;
-    btn.setAttribute('aria-pressed', String(chip.key === state.sizeKey));
-    btn.innerHTML = `<strong>${chip.label}</strong><span>${chip.sub}</span>`;
-    btn.addEventListener('click', () => {
-      state.sizeKey = chip.key;
-      for (const other of el.sizeList.querySelectorAll('.chip')) {
-        other.setAttribute('aria-pressed', String(other.dataset.size === chip.key));
-      }
-      el.customRow.hidden = chip.key !== 'custom';
-      scheduleRender();
-    });
-    el.sizeList.appendChild(btn);
+function buildSizeChips() {
+  for (const group of SIZE_GROUPS) {
+    const wrap = document.createElement('div');
+    wrap.className = 'size-group';
+    const title = document.createElement('p');
+    title.className = 'size-group__title';
+    title.textContent = group.label;
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    const keys = [...group.items];
+    // 「自定义」跟在常用组末尾，位置和原来的使用习惯一致
+    if (group.key === 'common') keys.push('custom');
+    for (const key of keys) chips.appendChild(makeSizeChip(key));
+    wrap.append(title, chips);
+    el.sizeList.appendChild(wrap);
   }
 }
 
@@ -254,7 +285,14 @@ function render() {
 
   let canvas;
   try {
-    canvas = compose(activeCutout(), size, bg.rgb, state.adjust, state.bounds);
+    canvas = compose(
+      activeCutout(),
+      size,
+      bg.rgb,
+      state.adjust,
+      state.bounds,
+      state.faceAlign ? state.face : null
+    );
   } catch (err) {
     showStatus('error', err.message || '合成失败，请换一张照片重试');
     return;
@@ -312,6 +350,8 @@ async function handleFile(file) {
     state.cutout = cutout;
     // 边界框只算一次，之后拖动滑块直接复用
     state.bounds = findAlphaBounds(cutout);
+    // 人脸锚点同样只估一次；失败时为 null，compose 自动退回边界框方案
+    state.face = estimateFace(cutout, state.bounds);
     // 换新照片重置微调与美颜
     state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
     state.beauty = { enabled: false, strength: 0 };
@@ -322,6 +362,7 @@ async function handleFile(file) {
     showStatus('busy', '正在生成证件照…');
     el.progress.hidden = true;
     el.result.hidden = false;
+    el.backToBatch.hidden = state.batch.length === 0;
     render();
   } catch (err) {
     state.cutout = null;
@@ -337,12 +378,18 @@ function resetAll() {
   state.cutout = null;
   state.cutoutBeautified = null;
   state.bounds = null;
+  state.face = null;
   state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
   state.beauty = { enabled: false, strength: 0 };
   state.result = null;
   state.layout = null;
   state.busy = false;
+  state.batch = [];
   el.file.value = '';
+  el.batchFile.value = '';
+  el.batchList.textContent = '';
+  el.batchPanel.hidden = true;
+  el.batchDownload.disabled = true;
   el.result.hidden = true;
   el.progress.hidden = true;
   el.upload.hidden = false;
@@ -379,7 +426,232 @@ async function downloadLayout() {
   downloadBlob(blob, `${baseName()}-${suffix}.jpg`);
 }
 
-/* ---------- 批量导出（fflate 打包 ZIP） ---------- */
+/* ---------- 批量模式（多人各自一张，串行处理） ---------- */
+function formatFileSize(bytes) {
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))}KB`;
+}
+
+function stripExt(name) {
+  return String(name || '照片').replace(/\.[^.]+$/, '') || '照片';
+}
+
+function batchStatusText(item) {
+  if (item.status === 'processing') return '抠图中…';
+  if (item.status === 'done') return '完成';
+  if (item.status === 'error') return '失败';
+  return '等待';
+}
+
+function createBatchItem(item) {
+  const li = document.createElement('li');
+  li.className = 'batch-item';
+  li.dataset.id = String(item.id);
+
+  const name = document.createElement('span');
+  name.className = 'batch-item__name';
+  name.textContent = item.name;
+  name.title = item.name;
+
+  const size = document.createElement('span');
+  size.className = 'batch-item__size';
+  size.textContent = formatFileSize(item.file.size);
+
+  const status = document.createElement('span');
+  status.className = 'batch-item__status';
+
+  li.append(name, size, status);
+  li.addEventListener('click', () => {
+    if (item.status === 'done') openBatchItem(item);
+  });
+  el.batchList.appendChild(li);
+  updateBatchUi(item);
+}
+
+function updateBatchUi(item) {
+  const li = el.batchList.querySelector(`[data-id="${item.id}"]`);
+  if (!li) return;
+  const status = li.querySelector('.batch-item__status');
+  status.textContent = batchStatusText(item);
+  status.dataset.state = item.status;
+  li.classList.toggle('is-done', item.status === 'done');
+  li.classList.toggle('is-error', item.status === 'error');
+  li.title = item.status === 'error' ? item.error : '';
+
+  const oldRetry = li.querySelector('.batch-item__retry');
+  if (oldRetry) oldRetry.remove();
+  if (item.status === 'error') {
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'link-button batch-item__retry';
+    retry.textContent = '重试';
+    retry.addEventListener('click', (e) => {
+      e.stopPropagation();
+      item.status = 'pending';
+      item.error = '';
+      updateBatchUi(item);
+      processBatch();
+    });
+    li.appendChild(retry);
+  }
+}
+
+function showBatchPanel() {
+  el.upload.hidden = true;
+  el.result.hidden = true;
+  el.batchPanel.hidden = false;
+}
+
+function addBatchFiles(fileList) {
+  const files = [...fileList];
+  if (!files.length) return;
+
+  for (const file of files) {
+    const item = {
+      id: ++batchSeq,
+      file,
+      name: file.name || `照片-${batchSeq}`,
+      status: 'pending',
+      cutout: null,
+      bounds: null,
+      face: null,
+      error: '',
+    };
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      item.status = 'error';
+      item.error = '仅支持 JPG / PNG / WebP';
+    } else if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      item.status = 'error';
+      item.error = `照片不能超过 ${MAX_FILE_MB}MB`;
+    }
+    state.batch.push(item);
+    createBatchItem(item);
+  }
+
+  showBatchPanel();
+  el.batchNote.textContent = '按当前规格、底色与微调逐张生成，串行处理避免内存占用过高。';
+  processBatch();
+}
+
+/** 串行处理队列：ONNX 推理并发会撑爆内存 */
+async function processBatch() {
+  if (state.batchBusy) return;
+  const queue = state.batch.filter((item) => item.status === 'pending');
+  if (!queue.length) {
+    syncBatchActions();
+    return;
+  }
+
+  state.batchBusy = true;
+  for (const item of queue) {
+    item.status = 'processing';
+    updateBatchUi(item);
+    try {
+      item.cutout = await segment(item.file);
+      item.bounds = findAlphaBounds(item.cutout);
+      if (!item.bounds) throw new Error('未检测到人像');
+      item.face = estimateFace(item.cutout, item.bounds);
+      item.status = 'done';
+    } catch (err) {
+      item.status = 'error';
+      item.error = friendlyMessage(err) || '处理失败，请重试';
+    }
+    updateBatchUi(item);
+  }
+  state.batchBusy = false;
+  // 处理期间用户可能给失败项点了「重试」，这里再跑一轮
+  if (state.batch.some((item) => item.status === 'pending')) {
+    processBatch();
+    return;
+  }
+  syncBatchActions();
+}
+
+function syncBatchActions() {
+  const done = state.batch.filter((item) => item.status === 'done').length;
+  const failed = state.batch.filter((item) => item.status === 'error').length;
+  const pending = state.batch.filter((item) => item.status === 'pending' || item.status === 'processing').length;
+  el.batchDownload.disabled = done === 0 || state.batchBusy;
+  el.batchDownload.textContent = done ? `打包下载 ZIP（${done} 张）` : '打包下载 ZIP';
+  if (state.batchBusy) {
+    el.batchNote.textContent = `正在处理… 已完成 ${done} / ${state.batch.length}`;
+  } else if (!pending) {
+    el.batchNote.textContent = failed
+      ? `完成 ${done} 张，失败 ${failed} 张，失败的可点「重试」。`
+      : `全部完成，共 ${done} 张，可按当前设置打包下载。`;
+  }
+}
+
+/** 点列表里已完成的一项，切到单张模式继续微调 */
+function openBatchItem(item) {
+  state.cutout = item.cutout;
+  state.bounds = item.bounds;
+  state.face = item.face;
+  state.cutoutBeautified = null;
+  state.layout = null;
+  invalidateBeauty();
+  el.batchPanel.hidden = true;
+  el.upload.hidden = true;
+  el.result.hidden = false;
+  el.backToBatch.hidden = false;
+  el.batchNote.textContent = '按当前规格、底色与微调逐张生成，串行处理避免内存占用过高。';
+  render();
+}
+
+function backToBatch() {
+  if (!state.batch.length) return;
+  showBatchPanel();
+  syncBatchActions();
+}
+
+/** 批量导出：每张用当前规格/底色/微调/美颜独立合成，再打包 ZIP */
+async function downloadBatchZip() {
+  const items = state.batch.filter((item) => item.status === 'done');
+  if (!items.length) return;
+
+  const size = currentSize();
+  const bg = currentBg();
+  const bgPart = state.bg === 'custom' ? '自定义底色' : bg.label;
+  const type = bg.rgb ? 'image/jpeg' : 'image/png';
+  const ext = bg.rgb ? 'jpg' : 'png';
+
+  el.batchDownload.disabled = true;
+  el.batchNote.textContent = '正在打包…';
+  try {
+    const fflate = await loadFflate();
+    const files = {};
+    const used = new Set();
+    for (const item of items) {
+      const source =
+        state.beauty.enabled && state.beauty.strength > 0
+          ? beautify(item.cutout, state.beauty.strength)
+          : item.cutout;
+      const canvas = compose(
+        source,
+        size,
+        bg.rgb,
+        state.adjust,
+        item.bounds,
+        state.faceAlign ? item.face : null
+      );
+      const blob = await canvasToBlob(canvas, type, 0.95);
+      let name = `${stripExt(item.name)}-证件照.${ext}`;
+      let n = 2;
+      while (used.has(name)) name = `${stripExt(item.name)}-${n++}-证件照.${ext}`;
+      used.add(name);
+      files[name] = new Uint8Array(await blob.arrayBuffer());
+    }
+    const zipped = fflate.zipSync(files, { level: 6 });
+    downloadBlob(new Blob([zipped], { type: 'application/zip' }), `证件照-批量-${size.label}-${bgPart}.zip`);
+    el.batchNote.textContent = `已打包 ${items.length} 张`;
+  } catch (err) {
+    el.batchNote.textContent = friendlyMessage(err) || '打包失败，请重试';
+  } finally {
+    el.batchDownload.disabled = false;
+  }
+}
+
+/* ---------- 批量导出多规格（fflate 打包 ZIP） ---------- */
 let fflatePromise = null;
 
 /** 优先 ESM import，失败回退 UMD 全局变量 */
@@ -447,7 +719,14 @@ async function runBatchExport() {
     const files = {};
     for (const key of keys) {
       const size = SIZES[key];
-      const canvas = compose(activeCutout(), size, bg.rgb, state.adjust, state.bounds);
+      const canvas = compose(
+        activeCutout(),
+        size,
+        bg.rgb,
+        state.adjust,
+        state.bounds,
+        state.faceAlign ? state.face : null
+      );
       const blob = await canvasToBlob(canvas, type, 0.95);
       const name = `证件照-${size.label.replace(/\//g, '')}-${bgPart}.${ext}`;
       files[name] = new Uint8Array(await blob.arrayBuffer());
@@ -477,6 +756,23 @@ function bindEvents() {
     const file = el.file.files?.[0];
     if (file) handleFile(file);
   });
+
+  // 批量上传：多次选择会累积到队列
+  el.batchPick.addEventListener('click', () => el.batchFile.click());
+  el.batchFile.addEventListener('change', () => {
+    addBatchFiles(el.batchFile.files || []);
+    el.batchFile.value = '';
+  });
+  el.batchDownload.addEventListener('click', downloadBatchZip);
+  el.batchBack.addEventListener('click', resetAll);
+  el.batchClear.addEventListener('click', () => {
+    if (state.batchBusy) return;
+    state.batch = [];
+    el.batchList.textContent = '';
+    el.batchDownload.disabled = true;
+    el.batchNote.textContent = '队列已清空。';
+  });
+  el.backToBatch.addEventListener('click', backToBatch);
 
   for (const type of ['dragenter', 'dragover']) {
     el.drop.addEventListener(type, (e) => {
@@ -512,6 +808,10 @@ function bindEvents() {
   el.restart.addEventListener('click', resetAll);
 
   // 微调滑块：拖动实时预览
+  el.faceAlign.addEventListener('change', () => {
+    state.faceAlign = el.faceAlign.checked;
+    scheduleRender();
+  });
   el.adjustY.addEventListener('input', () => {
     state.adjust.offsetY = Number(el.adjustY.value) / 100;
     el.adjustYValue.textContent = `${el.adjustY.value}%`;
@@ -572,3 +872,13 @@ el.downloadLayout.textContent = layoutLabel();
 el.downloadSingle.disabled = true;
 el.downloadLayout.disabled = true;
 el.batchExport.disabled = true;
+el.faceAlign.checked = state.faceAlign;
+
+// 注册 Service Worker，实现离线可用（路径用相对地址，兼容子目录部署）
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(new URL('./sw.js', import.meta.url)).catch(() => {
+      // 注册失败（如用 file:// 打开）不影响工具本身
+    });
+  });
+}

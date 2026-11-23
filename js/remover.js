@@ -12,9 +12,10 @@
 // 否则会报 _OrtGetInputName is not a function 之类的胶水层不匹配错误
 const ORT_VERSION = '1.27.0';
 const ORT_CDN = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/ort.min.js`;
-const MODEL_URL = '/public/models/u2netp/u2netp.onnx';
+// 用 document.baseURI 解析：站点部署在根路径时解析为 /public/…，部署在子目录时自动带上子目录前缀
+const MODEL_URL = new URL('./public/models/u2netp/u2netp.onnx', document.baseURI).href;
 // 必须是绝对地址：ort.min.js 来自 CDN，动态 import() 相对路径会以 about:blank 为基准而失败
-const WASM_PATH = `${location.origin}/public/wasm/`;
+const WASM_PATH = new URL('./public/wasm/', document.baseURI).href;
 
 // 与 bg 站 types.ts 中 u2netp 配置一致
 const MODEL = {

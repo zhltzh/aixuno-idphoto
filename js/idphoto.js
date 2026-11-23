@@ -11,12 +11,30 @@
  */
 
 export const SIZES = {
+  // 常用
   one_inch: { width: 295, height: 413, label: '一寸', mm: '25×35mm' },
   two_inch: { width: 413, height: 579, label: '二寸', mm: '35×49mm' },
   small_one: { width: 260, height: 378, label: '小一寸', mm: '22×32mm' },
   big_one: { width: 390, height: 567, label: '大一寸', mm: '33×48mm' },
+  // 证件
+  social_security: { width: 358, height: 441, label: '社保卡', mm: '26×32mm' },
+  driver_license: { width: 260, height: 378, label: '驾驶证', mm: '22×32mm' },
+  teacher_cert: { width: 295, height: 413, label: '教师资格证', mm: '25×35mm' },
+  student_id: { width: 260, height: 378, label: '学生证', mm: '22×32mm' },
+  // 签证
   passport: { width: 390, height: 567, label: '护照/签证', mm: '33×48mm' },
+  us_visa: { width: 600, height: 600, label: '美国签证', mm: '51×51mm' },
+  japan_visa: { width: 413, height: 531, label: '日本签证', mm: '35×45mm' },
+  schengen_visa: { width: 413, height: 531, label: '申根签证', mm: '35×45mm' },
+  hk_macau: { width: 413, height: 531, label: '港澳通行证', mm: '33×48mm' },
 };
+
+/** 规格分组，UI 按组渲染 chips，避免 13 个规格挤成一片 */
+export const SIZE_GROUPS = [
+  { key: 'common', label: '常用', items: ['one_inch', 'two_inch', 'small_one', 'big_one'] },
+  { key: 'cert', label: '证件', items: ['social_security', 'driver_license', 'teacher_cert', 'student_id'] },
+  { key: 'visa', label: '签证', items: ['passport', 'us_visa', 'japan_visa', 'schengen_visa', 'hk_macau'] },
+];
 
 export const BG_COLORS = {
   white: { rgb: [255, 255, 255], label: '白底' },
@@ -34,6 +52,9 @@ export const PAPERS = {
 const ALPHA_THRESHOLD = 10;
 const PERSON_HEIGHT_RATIO = 0.75;
 const TOP_MARGIN_RATIO = 0.08;
+// 证件照国标比例：眼睛在画面 38% 高度，下巴在 72% 高度
+const FACE_EYE_RATIO = 0.38;
+const FACE_CHIN_RATIO = 0.72;
 
 /** 扫描 alpha 边界框（alpha > 10） */
 export function findAlphaBounds(canvas) {
@@ -132,8 +153,9 @@ export function beautify(cutout, strength) {
  * @param {[number,number,number]|null} bg 底色，null 表示透明
  * @param {{offsetY?:number,offsetX?:number,scale?:number}} [adjust] 微调：偏移为画面比例，scale 为缩放倍数
  * @param {{x:number,y:number,width:number,height:number}} [bounds] 缓存的 alpha 边界框（不传则现算）
+ * @param {{eyeY:number,chinY:number,centerX:number}|null} [face] 人脸锚点（眼睛/下巴/头中心），传入则按国标比例摆放
  */
-export function compose(cutout, size, bg, adjust = {}, bounds) {
+export function compose(cutout, size, bg, adjust = {}, bounds, face) {
   const box = bounds || findAlphaBounds(cutout);
   if (!box) throw new Error('未检测到人像，请上传清晰的正面照片');
 
@@ -144,10 +166,28 @@ export function compose(cutout, size, bg, adjust = {}, bounds) {
   const targetW = size.width;
   const targetH = size.height;
 
-  // 人像高度 = 目标高度 × 0.75 × 缩放
-  const newH = targetH * PERSON_HEIGHT_RATIO * zoom;
-  const scale = newH / box.height;
+  // 人脸对齐：眼睛压到 38% 高度、下巴压到 72% 高度，水平按头中心居中
+  // 微调偏移在（缩放后的）人脸对齐结果上叠加，所以「人脸对齐 + 滑块」不会互相打架
+  const useFace = face && face.chinY > face.eyeY + 1;
+  let scale;
+  let pasteX;
+  let pasteY;
+
+  if (useFace) {
+    const faceH = face.chinY - face.eyeY;
+    scale = (targetH * (FACE_CHIN_RATIO - FACE_EYE_RATIO)) / faceH * zoom;
+    pasteX = Math.round(targetW / 2 - (face.centerX - box.x) * scale + targetW * offsetX);
+    pasteY = Math.round(targetH * FACE_EYE_RATIO - (face.eyeY - box.y) * scale + targetH * offsetY);
+  } else {
+    // 回退：人像高度 = 目标高度 × 0.75 × 缩放，水平居中，顶部留 8%
+    const newH = targetH * PERSON_HEIGHT_RATIO * zoom;
+    scale = newH / box.height;
+    pasteX = Math.round((targetW - box.width * scale) / 2 + targetW * offsetX);
+    pasteY = Math.round(targetH * TOP_MARGIN_RATIO + targetH * offsetY);
+  }
+
   const newW = box.width * scale;
+  const newH = box.height * scale;
 
   const canvas = createCanvas(targetW, targetH);
   const ctx = canvas.getContext('2d');
@@ -158,9 +198,6 @@ export function compose(cutout, size, bg, adjust = {}, bounds) {
     ctx.fillStyle = `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`;
     ctx.fillRect(0, 0, targetW, targetH);
   }
-
-  const pasteX = Math.round((targetW - newW) / 2 + targetW * offsetX);
-  const pasteY = Math.round(targetH * TOP_MARGIN_RATIO + targetH * offsetY);
 
   ctx.drawImage(
     cutout,

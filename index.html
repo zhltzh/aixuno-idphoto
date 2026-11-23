@@ -9,7 +9,9 @@
       content="上传照片自动抠图，一键换白底、蓝底、红底，支持一寸、二寸、护照签证等标准尺寸，可生成 6 寸相纸排版打印版。全部本地处理，照片不上传服务器。"
     />
     <link rel="canonical" href="https://idphoto.aixuno.com/" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1f6feb" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aixuno" />
     <meta property="og:locale" content="zh_CN" />
@@ -165,6 +167,34 @@
             <span class="dropzone__hint">照片只在本地处理，不会上传</span>
           </div>
           <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+          <p class="upload__batch">
+            <button type="button" class="link-button" id="batch-pick">家庭 / 团队批量上传（可多选）</button>
+          </p>
+          <input
+            type="file"
+            id="batch-file-input"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+        </div>
+
+        <!-- 批量队列 -->
+        <div class="panel batch" id="batch-panel" hidden>
+          <div class="control__head">
+            <h2 class="control__title">批量处理</h2>
+            <button type="button" class="link-button" id="batch-clear">清空队列</button>
+          </div>
+          <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
+          <div class="actions">
+            <button type="button" class="button button--primary" id="batch-download" disabled>
+              打包下载 ZIP
+            </button>
+            <button type="button" class="button button--ghost" id="batch-back">重新上传</button>
+          </div>
+          <p class="actions__note" id="batch-note">
+            按当前规格、底色与微调逐张生成，串行处理避免内存占用过高。
+          </p>
         </div>
 
         <!-- 处理中 -->
@@ -195,6 +225,10 @@
                 <h2 class="control__title">人像微调</h2>
                 <button type="button" class="link-button" id="adjust-reset">重置</button>
               </div>
+              <label class="switch">
+                <input type="checkbox" id="face-align" checked />
+                <span>人脸自动对齐（按五官比例摆放）</span>
+              </label>
               <div class="slider-row">
                 <label for="adjust-offset-y">垂直位置</label>
                 <input
@@ -277,6 +311,9 @@
               </button>
               <button type="button" class="button button--secondary" id="batch-export" disabled>
                 批量导出多规格 ZIP
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                返回批量列表
               </button>
               <button type="button" class="button button--ghost" id="restart">重新上传</button>
             </div>
