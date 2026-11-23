@@ -1,0 +1,39 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://idphoto.aixuno.com/sitemap.xml
+
+# 百度
+User-agent: Baiduspider
+Allow: /
+
+# 搜狗
+User-agent: Sogou web spider
+Allow: /
+
+# 360 搜索
+User-agent: 360Spider
+Allow: /
+
+# 神马 / 移动端
+User-agent: YisouSpider
+Allow: /
+
+# 字节跳动
+User-agent: Bytespider
+Allow: /
+
+# AI 助手与搜索爬虫友好抓取
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://idphoto.aixuno.com/sitemap.xml
