@@ -191,9 +191,81 @@
             </div>
 
             <div class="control">
+              <div class="control__head">
+                <h2 class="control__title">人像微调</h2>
+                <button type="button" class="link-button" id="adjust-reset">重置</button>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-offset-y">垂直位置</label>
+                <input
+                  type="range"
+                  id="adjust-offset-y"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="人像垂直位置，正值向下"
+                />
+                <output id="adjust-offset-y-value" for="adjust-offset-y">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-offset-x">水平位置</label>
+                <input
+                  type="range"
+                  id="adjust-offset-x"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="人像水平位置，正值向右"
+                />
+                <output id="adjust-offset-x-value" for="adjust-offset-x">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-scale">缩放</label>
+                <input
+                  type="range"
+                  id="adjust-scale"
+                  min="70"
+                  max="130"
+                  step="1"
+                  value="100"
+                  aria-label="人像缩放，100% 为默认大小"
+                />
+                <output id="adjust-scale-value" for="adjust-scale">100%</output>
+              </div>
+            </div>
+
+            <div class="control">
               <h2 class="control__title">底色</h2>
               <div class="swatches" id="bg-list"></div>
               <input type="color" id="bg-custom" value="#438edb" aria-label="自定义底色" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">美颜</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>开启轻度美颜（磨皮 + 提亮）</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">强度</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="美颜强度，数值越大越柔和"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">排版纸张</h2>
+              <div class="chips" id="paper-list"></div>
             </div>
 
             <div class="actions">
@@ -203,10 +275,24 @@
               <button type="button" class="button button--secondary" id="download-layout" disabled>
                 下载排版打印版（6 寸 8 张）
               </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                批量导出多规格 ZIP
+              </button>
               <button type="button" class="button button--ghost" id="restart">重新上传</button>
             </div>
             <p class="actions__note">换规格、换底色只重新合成，不需要再次抠图。</p>
           </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">批量导出多规格</h2>
+            <p class="batch-dialog__lead">勾选需要的规格，按当前底色生成 ZIP 压缩包。</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">取消</button>
+              <button type="button" class="button button--primary" id="batch-confirm">生成 ZIP</button>
+            </div>
+          </dialog>
         </div>
 
         <noscript>

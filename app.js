@@ -2,8 +2,11 @@ import { segment, friendlyMessage } from './js/remover.js';
 import {
   SIZES,
   BG_COLORS,
+  PAPERS,
   compose,
   composeLayout,
+  beautify,
+  findAlphaBounds,
   canvasToBlob,
   downloadBlob,
 } from './js/idphoto.js';
@@ -14,6 +17,11 @@ const MAX_CUSTOM = 1500;
 
 const state = {
   cutout: null,
+  cutoutBeautified: null,
+  bounds: null,
+  adjust: { offsetY: 0, offsetX: 0, scale: 1 },
+  beauty: { enabled: false, strength: 0 },
+  paper: 'six',
   sizeKey: 'one_inch',
   custom: { width: 295, height: 413 },
   bg: 'white',
@@ -39,8 +47,25 @@ const el = {
   customH: document.getElementById('custom-height'),
   bgList: document.getElementById('bg-list'),
   bgCustom: document.getElementById('bg-custom'),
+  adjustY: document.getElementById('adjust-offset-y'),
+  adjustX: document.getElementById('adjust-offset-x'),
+  adjustScale: document.getElementById('adjust-scale'),
+  adjustYValue: document.getElementById('adjust-offset-y-value'),
+  adjustXValue: document.getElementById('adjust-offset-x-value'),
+  adjustScaleValue: document.getElementById('adjust-scale-value'),
+  adjustReset: document.getElementById('adjust-reset'),
+  beautyToggle: document.getElementById('beauty-toggle'),
+  beautyStrength: document.getElementById('beauty-strength'),
+  beautyStrengthValue: document.getElementById('beauty-strength-value'),
+  paperList: document.getElementById('paper-list'),
   downloadSingle: document.getElementById('download-single'),
   downloadLayout: document.getElementById('download-layout'),
+  batchExport: document.getElementById('batch-export'),
+  batchDialog: document.getElementById('batch-dialog'),
+  batchOptions: document.getElementById('batch-options'),
+  batchStatus: document.getElementById('batch-status'),
+  batchConfirm: document.getElementById('batch-confirm'),
+  batchCancel: document.getElementById('batch-cancel'),
   restart: document.getElementById('restart'),
 };
 
@@ -70,6 +95,39 @@ function buildSizeChips() {
     });
     el.sizeList.appendChild(btn);
   }
+}
+
+/* ---------- 排版纸张 ---------- */
+function paperCount(paper) {
+  return paper.cols && paper.rows ? paper.cols * paper.rows : 0;
+}
+
+function buildPaperChips() {
+  for (const paper of Object.values(PAPERS)) {
+    const count = paperCount(paper);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip';
+    btn.dataset.paper = paper.key;
+    btn.setAttribute('aria-pressed', String(paper.key === state.paper));
+    const sub = count ? `${paper.width}×${paper.height} · ${count}张` : `${paper.width}×${paper.height} · 自动排布`;
+    btn.innerHTML = `<strong>${paper.label}</strong><span>${sub}</span>`;
+    btn.addEventListener('click', () => {
+      state.paper = paper.key;
+      for (const other of el.paperList.querySelectorAll('.chip')) {
+        other.setAttribute('aria-pressed', String(other.dataset.paper === paper.key));
+      }
+      state.layout = null;
+      el.downloadLayout.textContent = layoutLabel();
+    });
+    el.paperList.appendChild(btn);
+  }
+}
+
+function layoutLabel() {
+  const paper = PAPERS[state.paper] || PAPERS.six;
+  const count = paperCount(paper);
+  return count ? `下载 ${paper.label} ${count}张` : `下载${paper.label.replace('纸', '')}排版`;
 }
 
 /* ---------- 底色 ---------- */
@@ -148,6 +206,35 @@ function currentBg() {
   return { rgb: bg.rgb, label: bg.label };
 }
 
+/* ---------- 美颜与微调 ---------- */
+/** 当前用于合成的抠图：开启美颜时用缓存的美颜版本 */
+function activeCutout() {
+  return state.beauty.enabled && state.cutoutBeautified ? state.cutoutBeautified : state.cutout;
+}
+
+/** 美颜参数变化后重算缓存（每次都从原始抠图算，不叠加） */
+function invalidateBeauty() {
+  state.cutoutBeautified = null;
+  if (state.cutout && state.beauty.enabled && state.beauty.strength > 0) {
+    state.cutoutBeautified = beautify(state.cutout, state.beauty.strength);
+  }
+}
+
+function syncAdjustUi() {
+  el.adjustY.value = String(Math.round(state.adjust.offsetY * 100));
+  el.adjustX.value = String(Math.round(state.adjust.offsetX * 100));
+  el.adjustScale.value = String(Math.round(state.adjust.scale * 100));
+  el.adjustYValue.textContent = `${el.adjustY.value}%`;
+  el.adjustXValue.textContent = `${el.adjustX.value}%`;
+  el.adjustScaleValue.textContent = `${el.adjustScale.value}%`;
+}
+
+function syncBeautyUi() {
+  el.beautyToggle.checked = state.beauty.enabled;
+  el.beautyStrength.value = String(state.beauty.strength);
+  el.beautyStrengthValue.textContent = String(state.beauty.strength);
+}
+
 /* ---------- 合成与预览 ---------- */
 let renderToken = 0;
 
@@ -167,7 +254,7 @@ function render() {
 
   let canvas;
   try {
-    canvas = compose(state.cutout, size, bg.rgb);
+    canvas = compose(activeCutout(), size, bg.rgb, state.adjust, state.bounds);
   } catch (err) {
     showStatus('error', err.message || '合成失败，请换一张照片重试');
     return;
@@ -187,6 +274,8 @@ function render() {
   el.meta.textContent = `${size.width} × ${size.height} px${mmText} · ${bg.label}`;
   el.downloadSingle.disabled = false;
   el.downloadLayout.disabled = false;
+  el.batchExport.disabled = false;
+  el.downloadLayout.textContent = layoutLabel();
 }
 
 function showStatus(kind, text) {
@@ -221,6 +310,14 @@ async function handleFile(file) {
   try {
     const cutout = await segment(file, (text) => showStatus('busy', text));
     state.cutout = cutout;
+    // 边界框只算一次，之后拖动滑块直接复用
+    state.bounds = findAlphaBounds(cutout);
+    // 换新照片重置微调与美颜
+    state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
+    state.beauty = { enabled: false, strength: 0 };
+    syncAdjustUi();
+    syncBeautyUi();
+    invalidateBeauty();
 
     showStatus('busy', '正在生成证件照…');
     el.progress.hidden = true;
@@ -238,6 +335,10 @@ async function handleFile(file) {
 function resetAll() {
   renderToken++;
   state.cutout = null;
+  state.cutoutBeautified = null;
+  state.bounds = null;
+  state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
+  state.beauty = { enabled: false, strength: 0 };
   state.result = null;
   state.layout = null;
   state.busy = false;
@@ -247,6 +348,9 @@ function resetAll() {
   el.upload.hidden = false;
   el.downloadSingle.disabled = true;
   el.downloadLayout.disabled = true;
+  el.batchExport.disabled = true;
+  syncAdjustUi();
+  syncBeautyUi();
 }
 
 /* ---------- 下载 ---------- */
@@ -267,9 +371,96 @@ async function downloadSingle() {
 
 async function downloadLayout() {
   if (!state.result) return;
-  if (!state.layout) state.layout = composeLayout(state.result);
+  const paper = PAPERS[state.paper] || PAPERS.six;
+  if (!state.layout) state.layout = composeLayout(state.result, paper);
   const blob = await canvasToBlob(state.layout, 'image/jpeg', 0.95);
-  downloadBlob(blob, `${baseName()}-6寸相纸8张.jpg`);
+  const count = paperCount(paper);
+  const suffix = count ? `${paper.label}${count}张` : `${paper.label.replace('纸', '')}排版`;
+  downloadBlob(blob, `${baseName()}-${suffix}.jpg`);
+}
+
+/* ---------- 批量导出（fflate 打包 ZIP） ---------- */
+let fflatePromise = null;
+
+/** 优先 ESM import，失败回退 UMD 全局变量 */
+async function loadFflate() {
+  if (fflatePromise) return fflatePromise;
+  fflatePromise = (async () => {
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
+      if (mod && typeof mod.zipSync === 'function') return mod;
+    } catch {
+      // ESM 加载失败，走 UMD 回退
+    }
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js';
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('ZIP 组件加载失败，请检查网络后重试'));
+      document.head.appendChild(script);
+    });
+    if (!window.fflate || typeof window.fflate.zipSync !== 'function') {
+      throw new Error('ZIP 组件加载失败，请检查网络后重试');
+    }
+    return window.fflate;
+  })();
+  try {
+    return await fflatePromise;
+  } catch (err) {
+    fflatePromise = null;
+    throw err;
+  }
+}
+
+function buildBatchOptions() {
+  for (const [key, size] of Object.entries(SIZES)) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = key;
+    input.checked = true;
+    const text = document.createElement('span');
+    text.textContent = `${size.label}（${size.width}×${size.height}）`;
+    label.append(input, text);
+    el.batchOptions.appendChild(label);
+  }
+}
+
+async function runBatchExport() {
+  if (!state.cutout) return;
+  const keys = [...el.batchOptions.querySelectorAll('input:checked')].map((i) => i.value);
+  if (!keys.length) {
+    el.batchStatus.textContent = '请至少选择一个规格';
+    return;
+  }
+
+  const bg = currentBg();
+  const bgPart = state.bg === 'custom' ? '自定义底色' : bg.label;
+  const type = bg.rgb ? 'image/jpeg' : 'image/png';
+  const ext = bg.rgb ? 'jpg' : 'png';
+
+  el.batchStatus.textContent = '正在生成…';
+  el.batchConfirm.disabled = true;
+  try {
+    const fflate = await loadFflate();
+    const files = {};
+    for (const key of keys) {
+      const size = SIZES[key];
+      const canvas = compose(activeCutout(), size, bg.rgb, state.adjust, state.bounds);
+      const blob = await canvasToBlob(canvas, type, 0.95);
+      const name = `证件照-${size.label.replace(/\//g, '')}-${bgPart}.${ext}`;
+      files[name] = new Uint8Array(await blob.arrayBuffer());
+    }
+    const zipped = fflate.zipSync(files, { level: 6 });
+    downloadBlob(new Blob([zipped], { type: 'application/zip' }), '证件照-多规格.zip');
+    el.batchStatus.textContent = `已生成 ${keys.length} 个文件`;
+    setTimeout(() => el.batchDialog.close(), 600);
+  } catch (err) {
+    el.batchStatus.textContent = friendlyMessage(err) || '打包失败，请重试';
+  } finally {
+    el.batchConfirm.disabled = false;
+  }
 }
 
 /* ---------- 事件绑定 ---------- */
@@ -319,10 +510,65 @@ function bindEvents() {
   el.downloadSingle.addEventListener('click', downloadSingle);
   el.downloadLayout.addEventListener('click', downloadLayout);
   el.restart.addEventListener('click', resetAll);
+
+  // 微调滑块：拖动实时预览
+  el.adjustY.addEventListener('input', () => {
+    state.adjust.offsetY = Number(el.adjustY.value) / 100;
+    el.adjustYValue.textContent = `${el.adjustY.value}%`;
+    scheduleRender();
+  });
+  el.adjustX.addEventListener('input', () => {
+    state.adjust.offsetX = Number(el.adjustX.value) / 100;
+    el.adjustXValue.textContent = `${el.adjustX.value}%`;
+    scheduleRender();
+  });
+  el.adjustScale.addEventListener('input', () => {
+    state.adjust.scale = Number(el.adjustScale.value) / 100;
+    el.adjustScaleValue.textContent = `${el.adjustScale.value}%`;
+    scheduleRender();
+  });
+  el.adjustReset.addEventListener('click', () => {
+    state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
+    syncAdjustUi();
+    scheduleRender();
+  });
+
+  // 美颜
+  el.beautyToggle.addEventListener('change', () => {
+    state.beauty.enabled = el.beautyToggle.checked;
+    // 打开时若强度为 0，给一个轻度的默认值，避免「开了没效果」
+    if (state.beauty.enabled && state.beauty.strength === 0) {
+      state.beauty.strength = 50;
+      syncBeautyUi();
+    }
+    invalidateBeauty();
+    scheduleRender();
+  });
+  el.beautyStrength.addEventListener('input', () => {
+    state.beauty.strength = Number(el.beautyStrength.value);
+    el.beautyStrengthValue.textContent = el.beautyStrength.value;
+    if (!state.beauty.enabled) return;
+    invalidateBeauty();
+    scheduleRender();
+  });
+
+  // 批量导出
+  el.batchExport.addEventListener('click', () => {
+    el.batchStatus.textContent = '';
+    el.batchDialog.showModal();
+  });
+  el.batchCancel.addEventListener('click', () => el.batchDialog.close());
+  el.batchConfirm.addEventListener('click', runBatchExport);
 }
 
 buildSizeChips();
 buildBgChips();
+buildPaperChips();
+buildBatchOptions();
+syncAdjustUi();
+syncBeautyUi();
 bindEvents();
+el.downloadLayout.textContent = layoutLabel();
 el.downloadSingle.disabled = true;
 el.downloadLayout.disabled = true;
+el.batchExport.disabled = true;
