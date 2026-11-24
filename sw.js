@@ -11,7 +11,7 @@
  *  - CDN 运行库（onnxruntime-web、fflate）：cache-first，离线可抠图
  */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `idphoto-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `idphoto-runtime-${CACHE_VERSION}`;
 
