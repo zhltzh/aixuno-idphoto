@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" style="color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -123,45 +123,40 @@
     <nav class="site-network" aria-label="Aixuno 工具">
       <div class="site-network__inner">
         <span class="site-net__brand" aria-hidden="true">AIXUNO</span>
-        <a class="site-net__item" href="https://aixuno.com/" data-tone="amber">
-          <span class="site-net__mark site-net__mark--amber" aria-hidden="true">MD</span>
+        <a class="site-net__item" href="https://aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">MD</span>
           <span class="site-net__label">Markdown 转换</span>
         </a>
-        <a class="site-net__item" href="https://image.aixuno.com/" data-tone="fuchsia">
-          <span class="site-net__mark site-net__mark--fuchsia" aria-hidden="true">IMG</span>
+        <a class="site-net__item" href="https://image.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">IMG</span>
           <span class="site-net__label">Pixkit 图片</span>
         </a>
-        <a class="site-net__item" href="https://compress.aixuno.com/" data-tone="sky">
-          <span class="site-net__mark site-net__mark--sky" aria-hidden="true">ZIP</span>
+        <a class="site-net__item" href="https://compress.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">ZIP</span>
           <span class="site-net__label">文件压缩</span>
         </a>
-        <a class="site-net__item" href="https://pdf.aixuno.com/" data-tone="rose">
-          <span class="site-net__mark site-net__mark--rose" aria-hidden="true">PDF</span>
+        <a class="site-net__item" href="https://pdf.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">PDF</span>
           <span class="site-net__label">PDF 工具</span>
         </a>
-        <a class="site-net__item" href="https://bg.aixuno.com/" data-tone="violet">
-          <span class="site-net__mark site-net__mark--violet" aria-hidden="true">BG</span>
+        <a class="site-net__item" href="https://bg.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">BG</span>
           <span class="site-net__label">AI 抠图</span>
         </a>
-        <a class="site-net__item" href="https://scan.aixuno.com/" data-tone="blue">
-          <span class="site-net__mark site-net__mark--blue" aria-hidden="true">DOC</span>
+        <a class="site-net__item" href="https://scan.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">DOC</span>
           <span class="site-net__label">文档扫描</span>
         </a>
-        <a class="site-net__item" href="https://restore.aixuno.com/" data-tone="indigo">
-          <span class="site-net__mark site-net__mark--indigo" aria-hidden="true">FIX</span>
+        <a class="site-net__item" href="https://restore.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">FIX</span>
           <span class="site-net__label">老照片修复</span>
         </a>
-        <a class="site-net__item" href="https://watermark.aixuno.com/" data-tone="cyan">
-          <span class="site-net__mark site-net__mark--cyan" aria-hidden="true">WM</span>
+        <a class="site-net__item" href="https://watermark.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">WM</span>
           <span class="site-net__label">视频去水印</span>
         </a>
-        <a
-          class="site-net__item is-current"
-          href="https://idphoto.aixuno.com/"
-          data-tone="emerald"
-          aria-current="page"
-        >
-          <span class="site-net__mark site-net__mark--emerald" aria-hidden="true">ID</span>
+        <a class="site-net__item is-current" href="https://idphoto.aixuno.com/" aria-current="page">
+          <span class="site-net__mark" aria-hidden="true">ID</span>
           <span class="site-net__label">证件照制作</span>
         </a>
       </div>
@@ -180,18 +175,13 @@
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">浏览器本地 AI 抠图 · 无需注册</p>
-        <h1>免费证件照制作</h1>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>浏览器本地处理 · 无需注册 · 不限次数</p>
+        <h1>免费在线<br /><span class="grad">证件照制作</span></h1>
         <p class="hero__lead">
           上传照片自动抠图，在线换底色、调尺寸，一寸二寸护照签证一键生成，还能导出 6 寸相纸排版打印版。
           全程在你的浏览器里处理，照片不上传服务器。
         </p>
-        <ul class="hero__badges">
-          <li>白底 / 蓝底 / 红底</li>
-          <li>一寸 · 二寸 · 护照</li>
-          <li>相纸排版 8 张</li>
-          <li>无水印 · 不限次数</li>
-        </ul>
+        <p class="hero__meta">白底 / 蓝底 / 红底 · 一寸 / 二寸 / 护照 · 相纸排版 · 无水印</p>
       </section>
 
       <section class="tool wrap" id="tool" aria-label="证件照制作工具">
@@ -442,7 +432,7 @@
       </section>
 
       <!-- 底色怎么选 -->
-      <section class="section section--tint" id="bg-guide" aria-labelledby="bg-title">
+      <section class="section" id="bg-guide" aria-labelledby="bg-title">
         <p class="eyebrow">换底色</p>
         <h2 id="bg-title">红底、蓝底、白底分别用在哪些证件</h2>
         <div class="cards">
@@ -489,7 +479,7 @@
       </section>
 
       <!-- 原理与隐私 -->
-      <section class="section section--tint" id="privacy" aria-labelledby="privacy-title">
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
         <p class="eyebrow">原理与隐私</p>
         <h2 id="privacy-title">照片不上传，抠图在你的浏览器里完成</h2>
         <p>
@@ -551,49 +541,49 @@
       <h2 id="ecosystem-title">还能用这些免费工具</h2>
       <p class="ecosystem__lead">全部浏览器本地处理，不上传文件，无需注册。</p>
       <div class="ecosystem__grid">
-        <a class="ecosystem-card" href="https://aixuno.com/" data-tone="amber">
+        <a class="ecosystem-card" href="https://aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">MD</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>Markdown 转换</h3>
           <p>AI 回答、Markdown 转 PDF / Word / 图片。</p>
         </a>
-        <a class="ecosystem-card" href="https://image.aixuno.com/" data-tone="fuchsia">
+        <a class="ecosystem-card" href="https://image.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">IMG</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>Pixkit 图片</h3>
           <p>批量改尺寸、压缩、格式转换。</p>
         </a>
-        <a class="ecosystem-card" href="https://compress.aixuno.com/" data-tone="sky">
+        <a class="ecosystem-card" href="https://compress.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">ZIP</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>文件压缩</h3>
           <p>视频、音频、PDF、ZIP 在线压缩。</p>
         </a>
-        <a class="ecosystem-card" href="https://pdf.aixuno.com/" data-tone="rose">
+        <a class="ecosystem-card" href="https://pdf.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">PDF</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>PDF 工具</h3>
           <p>合并、拆分、压缩、加密、OCR。</p>
         </a>
-        <a class="ecosystem-card" href="https://bg.aixuno.com/" data-tone="violet">
+        <a class="ecosystem-card" href="https://bg.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">BG</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>AI 抠图</h3>
           <p>一键去除图片背景，输出透明 PNG。</p>
         </a>
-        <a class="ecosystem-card" href="https://scan.aixuno.com/" data-tone="blue">
+        <a class="ecosystem-card" href="https://scan.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">DOC</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>文档扫描</h3>
           <p>手机拍照转扫描件，多页合成 PDF。</p>
         </a>
-        <a class="ecosystem-card" href="https://restore.aixuno.com/" data-tone="indigo">
+        <a class="ecosystem-card" href="https://restore.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">FIX</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>老照片修复</h3>
           <p>去划痕、上色、清晰化。</p>
         </a>
-        <a class="ecosystem-card" href="https://watermark.aixuno.com/" data-tone="cyan">
+        <a class="ecosystem-card" href="https://watermark.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">WM</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
           <h3>视频去水印</h3>
@@ -602,7 +592,7 @@
         <a
           class="ecosystem-card is-current"
           href="https://idphoto.aixuno.com/"
-          data-tone="emerald"
+         
           aria-current="page"
         >
           <span class="ecosystem-card__mark" aria-hidden="true">ID</span>
