@@ -27,6 +27,18 @@ export const SIZES = {
   japan_visa: { width: 413, height: 531, label: '日本签证', mm: '35×45mm' },
   schengen_visa: { width: 413, height: 531, label: '申根签证', mm: '35×45mm' },
   hk_macau: { width: 413, height: 531, label: '港澳通行证', mm: '33×48mm' },
+  // 国际护照/签证（像素按 300dpi 换算）
+  dv_lottery: { width: 600, height: 600, label: '绿卡抽签', mm: '600×600px' },
+  canada: { width: 591, height: 827, label: '加拿大', mm: '50×70mm' },
+  uk_passport: { width: 413, height: 531, label: '英国护照', mm: '35×45mm' },
+  india_passport: { width: 413, height: 413, label: '印度护照', mm: '35×35mm' },
+  japan_passport: { width: 413, height: 531, label: '日本护照', mm: '35×45mm' },
+  japan_visa_sq: { width: 531, height: 531, label: '日本签证', mm: '45×45mm' },
+  korea_visa: { width: 413, height: 531, label: '韩国签证', mm: '35×45mm' },
+  thailand_visa: { width: 472, height: 709, label: '泰国签证', mm: '40×60mm' },
+  vietnam_visa: { width: 472, height: 709, label: '越南签证', mm: '40×60mm' },
+  australia: { width: 413, height: 531, label: '澳大利亚', mm: '35×45mm' },
+  philippines: { width: 300, height: 300, label: '菲律宾', mm: '25×25mm' },
 };
 
 /** 规格分组，UI 按组渲染 chips，避免 13 个规格挤成一片 */
@@ -34,6 +46,11 @@ export const SIZE_GROUPS = [
   { key: 'common', label: '常用', items: ['one_inch', 'two_inch', 'small_one', 'big_one'] },
   { key: 'cert', label: '证件', items: ['social_security', 'driver_license', 'teacher_cert', 'student_id'] },
   { key: 'visa', label: '签证', items: ['passport', 'us_visa', 'japan_visa', 'schengen_visa', 'hk_macau'] },
+  { key: 'intl', label: '国际护照/签证', items: [
+    'us_visa', 'dv_lottery', 'schengen_visa', 'uk_passport', 'canada',
+    'japan_passport', 'japan_visa_sq', 'korea_visa', 'india_passport',
+    'thailand_visa', 'vietnam_visa', 'australia', 'philippines',
+  ] },
 ];
 
 export const BG_COLORS = {

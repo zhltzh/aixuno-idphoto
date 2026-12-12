@@ -12,8 +12,14 @@ import {
   canvasToBlob,
   downloadBlob,
 } from './js/idphoto.js';
+import { dict, COUNTRY_PRESET, COUNTRY_NAME } from './js/i18n.js';
 
 const MAX_FILE_MB = 20;
+
+const LANG = (document.documentElement.lang || 'zh').toLowerCase().startsWith('zh')
+  ? 'zh'
+  : (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+const T = dict(LANG);
 const MIN_CUSTOM = 100;
 const MAX_CUSTOM = 1500;
 
@@ -96,11 +102,12 @@ function makeSizeChip(key) {
   btn.className = 'chip';
   btn.dataset.size = key;
   btn.setAttribute('aria-pressed', String(key === state.sizeKey));
-  const label = isCustom ? '自定义' : size.label;
-  const sub = isCustom ? '自定像素' : `${size.width}×${size.height}`;
+  const label = isCustom ? T.sizes.custom : (T.sizes[key] ?? size.label);
+  const sub = isCustom ? T.sizes.custom_sub : `${size.width}×${size.height}`;
   btn.innerHTML = `<strong>${label}</strong><span>${sub}</span>`;
   btn.addEventListener('click', () => {
     state.sizeKey = key;
+    try { if (key !== 'custom') localStorage.setItem('idphoto-size', key); } catch (e) {}
     for (const other of el.sizeList.querySelectorAll('.chip')) {
       other.setAttribute('aria-pressed', String(other.dataset.size === key));
     }
@@ -116,7 +123,7 @@ function buildSizeChips() {
     wrap.className = 'size-group';
     const title = document.createElement('p');
     title.className = 'size-group__title';
-    title.textContent = group.label;
+    title.textContent = T.groups[group.key] ?? group.label;
     const chips = document.createElement('div');
     chips.className = 'chips';
     const keys = [...group.items];
@@ -158,7 +165,9 @@ function buildPaperChips() {
 function layoutLabel() {
   const paper = PAPERS[state.paper] || PAPERS.six;
   const count = paperCount(paper);
-  return count ? `下载 ${paper.label} ${count}张` : `下载${paper.label.replace('纸', '')}排版`;
+  return count
+    ? (LANG === 'zh' ? `下载 ${paper.label} ${count}张` : `Download ${T.papers[state.paper] ?? paper.label} (${count})`)
+    : (LANG === 'zh' ? `下载${paper.label.replace('纸', '')}排版` : `Download ${T.papers[state.paper] ?? paper.label}`);
 }
 
 /* ---------- 底色 ---------- */
@@ -166,11 +175,11 @@ function buildBgChips() {
   const items = [
     ...Object.entries(BG_COLORS).map(([key, bg]) => ({
       key,
-      label: bg.label,
+      label: T.bgs[key] ?? bg.label,
       swatch: `rgb(${bg.rgb.join(',')})`,
     })),
-    { key: 'transparent', label: '透明', swatch: 'transparent' },
-    { key: 'custom', label: '自定义', swatch: state.customBg },
+    { key: 'transparent', label: LANG === 'zh' ? '透明' : LANG === 'ja' ? '透過' : LANG === 'ko' ? '투명' : LANG === 'fr' ? 'Transparent' : LANG === 'de' ? 'Transparent' : 'Transparent', swatch: 'transparent' },
+    { key: 'custom', label: T.bgs.custom, swatch: state.customBg },
   ];
 
   for (const item of items) {
@@ -862,6 +871,41 @@ function bindEvents() {
 }
 
 buildSizeChips();
+
+/* ---------- 启动预选：localStorage > GeoIP > 语言默认 ---------- */
+(function presetOnBoot() {
+  try {
+    const saved = localStorage.getItem('idphoto-size');
+    if (saved && SIZES[saved]) { state.sizeKey = saved; syncChips(saved); return; }
+  } catch (e) {}
+  // 无记忆：按语言默认（英文站默认 US Passport/Visa，中文站默认一寸）
+  const langDefault = LANG === 'zh' ? 'one_inch' : LANG === 'ja' ? 'japan_passport' : LANG === 'ko' ? 'korea_visa' : 'us_visa';
+  state.sizeKey = langDefault;
+  syncChips(langDefault);
+  // GeoIP 异步校正（用户无记忆且未手动操作时才提示）
+  const via = fetch('https://ipwho.is/?fields=country_code')
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  const geoApplied = { v: false };
+  via.then((d) => {
+    if (!d || !d.country_code || geoApplied.v) return;
+    const preset = COUNTRY_PRESET[d.country_code];
+    if (!preset || preset === state.sizeKey) return;
+    state.sizeKey = preset;
+    syncChips(preset);
+    const name = COUNTRY_NAME[d.country_code] || d.country_code;
+    const hint = T.geo.hint(name);
+    if (window.__geoHint) window.__geoHint(hint);
+  });
+})();
+
+function syncChips(key) {
+  for (const chip of el.sizeList.querySelectorAll('.chip')) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.size === key));
+  }
+  el.customRow.hidden = key !== 'custom';
+  scheduleRender();
+}
 buildBgChips();
 buildPaperChips();
 buildBatchOptions();
