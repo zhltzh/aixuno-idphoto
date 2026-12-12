@@ -1,24 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>免费证件照制作 - 在线换底色、调尺寸，一寸二寸证件照生成</title>
+    <title>Free Passport Photo Maker — AI Background Change &amp; All Sizes (2×2, 35×45)</title>
     <meta
       name="description"
-      content="上传照片自动抠图，一键换白底、蓝底、红底，支持一寸、二寸、护照签证等标准尺寸，可生成 6 寸相纸排版打印版。全部本地处理，照片不上传服务器。"
+      content="Free AI passport photo maker. Upload a selfie, change the background to white/blue, and export compliant photos for US passport &amp; visa (2×2), DV Lottery, Schengen, Canada, Japan and more — plus a 4×6 print sheet. Everything runs in your browser; photos never leave your device."
     />
     <link rel="canonical" href="https://idphoto.aixuno.com/" />
+    <link rel="alternate" hreflang="en" href="https://idphoto.aixuno.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://idphoto.aixuno.com/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://idphoto.aixuno.com/ja/" />
+    <link rel="alternate" hreflang="ko" href="https://idphoto.aixuno.com/ko/" />
+    <link rel="alternate" hreflang="fr" href="https://idphoto.aixuno.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://idphoto.aixuno.com/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://idphoto.aixuno.com/" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#1f6feb" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aixuno" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="免费证件照制作 - 在线换底色、调尺寸，一寸二寸证件照生成" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Free Passport Photo Maker — AI Background Change &amp; All Sizes" />
     <meta
       property="og:description"
-      content="上传照片自动抠图，一键换白底、蓝底、红底，支持一寸、二寸、护照签证等标准尺寸，可生成 6 寸相纸排版打印版。全部本地处理，照片不上传服务器。"
+      content="Upload a selfie, get a compliant passport photo in your browser. US 2×2, DV Lottery, Schengen 35×45, Canada, Japan sizes plus 4×6 print sheet. Free, no uploads, no sign-up."
     />
     <meta property="og:url" content="https://idphoto.aixuno.com/" />
     <link
@@ -32,20 +39,20 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "免费证件照制作",
+            "name": "Free Passport Photo Maker",
             "url": "https://idphoto.aixuno.com/",
-            "description": "浏览器本地 AI 抠图，一键生成一寸、二寸、护照等标准尺寸证件照，支持白底、蓝底、红底换色与 6 寸相纸排版打印，照片不上传服务器。",
+            "description": "AI-powered passport and visa photo maker that runs entirely in your browser. Background removal, white/blue background replacement, compliant sizing for US passport (2×2), DV Lottery, Schengen, Canada, Japan and more, plus a 4×6 print sheet. No uploads, free.",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Any",
-            "inLanguage": "zh-CN",
+            "inLanguage": "en",
             "isAccessibleForFree": true,
-            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "CNY" },
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
             "featureList": [
-              "浏览器本地 AI 抠图",
-              "白底、蓝底、红底一键换色",
-              "一寸、二寸、护照标准尺寸",
-              "6 寸相纸 8 张排版打印",
-              "照片不上传服务器"
+              "AI background removal in your browser",
+              "One-click white/blue background",
+              "US Passport 2×2, DV Lottery, Schengen 35×45, Canada 50×70, Japan and more",
+              "4×6 print sheet with multiple photos",
+              "Photos never uploaded to a server"
             ]
           },
           {
@@ -53,42 +60,50 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "证件照换底色怎么弄？",
+                "name": "How do I change the background of my passport photo?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "上传一张正面免冠照片，工具会在浏览器本地用 AI 抠出人像，然后点击白底、蓝底、红底或自定义颜色即可换底色，最后按需要的规格下载单张或排版打印版。"
+                  "text": "Upload a front-facing photo. The AI cuts you out from the background in your browser, then click White, Blue or a custom color — the preview updates instantly. Download the single photo or the print sheet."
                 }
               },
               {
                 "@type": "Question",
-                "name": "一寸照片的尺寸是多少像素？",
+                "name": "What is the US passport photo size?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "一寸证件照为 25×35 毫米，在 300dpi 下是 295×413 像素；二寸为 35×49 毫米，即 413×579 像素。"
+                  "text": "2×2 inches (51×51mm) square, with the head between 1 and 1⅜ inches (25–35mm) from top of hair to chin, on a plain white background. At 300dpi this is 600×600 pixels — the same size works for US visas, Green Card applications and N-400 naturalization."
                 }
               },
               {
                 "@type": "Question",
-                "name": "证件照背景颜色有什么要求？",
+                "name": "Is this really free? What's the catch?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "白底多用于护照、签证、身份证、驾驶证等证件；蓝底多用于毕业证、职称证书、工作证和简历；红底多用于结婚证、党员材料及部分单位内部证件。具体要求以办理机构的规定为准。"
+                  "text": "Completely free, no watermarks and no sign-up. Drugstores charge around $16 for the same photo — here you can make it yourself and print a 4×6 sheet for about $0.35 instead."
                 }
               },
               {
                 "@type": "Question",
-                "name": "照片会上传吗？安全吗？",
+                "name": "Are my photos uploaded anywhere?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "不会。抠图模型在浏览器内运行，照片全程留在本机内存里，不上传任何服务器，关闭页面后数据即被清除。"
+                  "text": "No. The AI model runs inside your browser via WebAssembly. Photos stay in your device's memory the whole time and are cleared when you close the page — there is no upload step to begin with."
                 }
               },
               {
                 "@type": "Question",
-                "name": "能打印吗？怎么排版？",
+                "name": "Can I print the result at a drugstore?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "可以。点击「下载排版打印版」会生成 1800×1200 像素的 6 寸相纸图，按 4 列 2 行排好 8 张证件照，直接送到冲印店按 6 寸（15.2×10.2 厘米）输出即可。"
+                  "text": "Yes. Click 'Download print sheet' to get a 4×6-inch (1800×1200px) image with your photo tiled several times. Print it as a regular 4×6 photo at any CVS, Walgreens or Walmart for about $0.35 and cut the photos apart."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What about the DV Lottery photo requirements?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The DV Lottery (Green Card draw) needs a 600×600-pixel square JPEG under 240KB, with the head taking 50–69% of the image height. Use the DV Lottery preset — the layout matches the required proportions."
                 }
               }
             ]
@@ -99,7 +114,7 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "首页",
+                "name": "Home",
                 "item": "https://idphoto.aixuno.com/"
               }
             ]
@@ -107,105 +122,110 @@
         ]
       }
     </script>
-    <script>
-      (function () {
-        var id = 'ef887868142b18a0c32bd9e20da7d91f';
-        var hm = document.createElement('script');
-        hm.src = 'https://hm.baidu.com/hm.js?' + id;
-        var s = document.getElementsByTagName('script')[0];
-        s.parentNode.insertBefore(hm, s);
-      })();
-    </script>
   </head>
   <body>
-    <a class="skip-link" href="#tool">跳到证件照制作</a>
+    <a class="skip" href="#main">Skip to the photo maker</a>
 
-    <nav class="site-network" aria-label="Aixuno 工具">
-      <div class="site-network__inner">
-        <span class="site-net__brand" aria-hidden="true">AIXUNO</span>
+    <nav class="site-net" aria-label="Aixuno tools">
+      <div class="site-net__inner">
+        <span class="site-net__label">Aixuno</span>
         <a class="site-net__item" href="https://aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">MD</span>
-          <span class="site-net__label">Markdown 转换</span>
+          <span class="site-net__label">Markdown</span>
         </a>
         <a class="site-net__item" href="https://image.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">IMG</span>
-          <span class="site-net__label">图片批量处理</span>
+          <span class="site-net__label">Images</span>
         </a>
         <a class="site-net__item" href="https://compress.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">ZIP</span>
-          <span class="site-net__label">文件压缩</span>
+          <span class="site-net__label">Compress</span>
         </a>
         <a class="site-net__item" href="https://pdf.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">PDF</span>
-          <span class="site-net__label">PDF 工具</span>
+          <span class="site-net__label">PDF Tools</span>
         </a>
         <a class="site-net__item" href="https://bg.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">BG</span>
-          <span class="site-net__label">AI 抠图</span>
+          <span class="site-net__label">AI Cutout</span>
         </a>
         <a class="site-net__item" href="https://scan.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">DOC</span>
-          <span class="site-net__label">文档扫描</span>
+          <span class="site-net__label">Doc Scanner</span>
         </a>
         <a class="site-net__item" href="https://restore.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">FIX</span>
-          <span class="site-net__label">老照片修复</span>
+          <span class="site-net__label">Photo Restore</span>
         </a>
         <a class="site-net__item" href="https://watermark.aixuno.com/">
           <span class="site-net__mark" aria-hidden="true">WM</span>
-          <span class="site-net__label">视频去水印</span>
+          <span class="site-net__label">Watermark</span>
         </a>
         <a class="site-net__item is-current" href="https://idphoto.aixuno.com/" aria-current="page">
           <span class="site-net__mark" aria-hidden="true">ID</span>
-          <span class="site-net__label">证件照制作</span>
+          <span class="site-net__label">ID Photo</span>
         </a>
       </div>
     </nav>
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="/"><span class="brand__mark">證</span>证件照制作</a>
-        <nav class="nav" aria-label="站内导航">
-          <a href="#sizes">规格对照</a>
-          <a href="#bg-guide">底色怎么选</a>
-          <a href="#faq">常见问题</a>
+        <a class="brand" href="/"><span class="brand__mark">ID</span>Passport Photo Maker</a>
+        <nav class="nav" aria-label="On this site">
+          <a href="#sizes">Photo sizes</a>
+          <a href="#bg-guide">Background guide</a>
+          <a href="#faq">FAQ</a>
         </nav>
+        <div class="lang-switch" aria-label="Language">
+          <a href="/zh/" lang="zh">中文</a>
+          <span aria-hidden="true">·</span>
+          <span aria-current="true">EN</span>
+          <span aria-hidden="true">·</span>
+          <a href="/ja/" lang="ja">日本語</a>
+          <span aria-hidden="true">·</span>
+          <a href="/ko/" lang="ko">한국어</a>
+          <span aria-hidden="true">·</span>
+          <a href="/fr/" lang="fr">FR</a>
+          <span aria-hidden="true">·</span>
+          <a href="/de/" lang="de">DE</a>
+        </div>
       </div>
     </header>
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>浏览器本地处理 · 无需注册 · 不限次数</p>
-        <h1>免费在线<br /><span class="grad">证件照制作</span></h1>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Runs in your browser · No sign-up · Unlimited</p>
+        <h1>Free AI<br /><span class="grad">Passport Photo Maker</span></h1>
         <p class="hero__lead">
-          上传照片自动抠图，在线换底色、调尺寸，一寸二寸护照签证一键生成，还能导出 6 寸相纸排版打印版。
-          全程在你的浏览器里处理，照片不上传服务器。
+          Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+          correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+          Everything is processed locally; your photo never leaves your device.
         </p>
-        <p class="hero__meta">白底 / 蓝底 / 红底 · 一寸 / 二寸 / 护照 · 相纸排版 · 无水印</p>
+        <p class="hero__meta">US 2×2 · DV Lottery · Schengen 35×45 · Canada · Japan · White/Blue background</p>
       </section>
 
-      <section class="tool wrap" id="tool" aria-label="证件照制作工具">
-        <!-- 上传 -->
+      <section class="tool wrap" id="tool" aria-label="Passport photo maker">
+        <!-- Upload -->
         <div class="panel" id="upload-panel">
           <div
             class="dropzone"
             id="dropzone"
             role="button"
             tabindex="0"
-            aria-label="点击选择照片，或把照片拖到这里"
+            aria-label="Click to choose a photo, or drag one here"
           >
             <svg class="dropzone__icon" viewBox="0 0 48 48" aria-hidden="true">
               <rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5" />
               <circle cx="17" cy="20" r="3.5" fill="currentColor" />
               <path d="M10 33l9-9 7 7 5-4 7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <strong>点击选择照片，或拖拽到这里</strong>
-            <span>支持 JPG / PNG / WebP，建议正面免冠、光线均匀、背景干净</span>
-            <span class="dropzone__hint">照片只在本地处理，不会上传</span>
+            <strong>Click to choose a photo, or drag it here</strong>
+            <span>Supports JPG / PNG / WebP — face the camera, even lighting, plain background works best</span>
+            <span class="dropzone__hint">Processed locally — never uploaded</span>
           </div>
           <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
           <p class="upload__batch">
-            <button type="button" class="link-button" id="batch-pick">家庭 / 团队批量上传（可多选）</button>
+            <button type="button" class="link-button" id="batch-pick">Family / team batch upload (multiple files)</button>
           </p>
           <input
             type="file"
@@ -216,58 +236,58 @@
           />
         </div>
 
-        <!-- 批量队列 -->
+        <!-- Batch queue -->
         <div class="panel batch" id="batch-panel" hidden>
           <div class="control__head">
-            <h2 class="control__title">批量处理</h2>
-            <button type="button" class="link-button" id="batch-clear">清空队列</button>
+            <h2 class="control__title">Batch processing</h2>
+            <button type="button" class="link-button" id="batch-clear">Clear queue</button>
           </div>
           <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
           <div class="actions">
             <button type="button" class="button button--primary" id="batch-download" disabled>
-              打包下载 ZIP
+              Download ZIP
             </button>
-            <button type="button" class="button button--ghost" id="batch-back">重新上传</button>
+            <button type="button" class="button button--ghost" id="batch-back">Re-upload</button>
           </div>
           <p class="actions__note" id="batch-note">
-            按当前规格、底色与微调逐张生成，串行处理避免内存占用过高。
+            Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
           </p>
         </div>
 
-        <!-- 处理中 -->
+        <!-- Processing -->
         <div class="panel status" id="progress-panel" hidden aria-live="polite">
           <div class="spinner" id="progress-icon" aria-hidden="true"></div>
-          <p id="progress-text">正在准备…</p>
+          <p id="progress-text">Getting ready…</p>
         </div>
 
-        <!-- 结果 -->
+        <!-- Result -->
         <div class="panel result" id="result-panel" hidden>
           <div class="result__preview">
-            <canvas id="preview" aria-label="证件照预览"></canvas>
+            <canvas id="preview" aria-label="Photo preview"></canvas>
             <p class="result__meta" id="result-meta"></p>
           </div>
 
           <div class="result__controls">
             <div class="control">
-              <h2 class="control__title">规格</h2>
+              <h2 class="control__title">Size</h2>
               <div class="chips" id="size-list"></div>
               <div class="custom-size" id="custom-size-row" hidden>
-                <label>宽 <input type="number" id="custom-width" min="100" max="1500" step="1" value="295" /> px</label>
-                <label>高 <input type="number" id="custom-height" min="100" max="1500" step="1" value="413" /> px</label>
+                <label>Width <input type="number" id="custom-width" min="100" max="1500" step="1" value="295" /> px</label>
+                <label>Height <input type="number" id="custom-height" min="100" max="1500" step="1" value="413" /> px</label>
               </div>
             </div>
 
             <div class="control">
               <div class="control__head">
-                <h2 class="control__title">人像微调</h2>
-                <button type="button" class="link-button" id="adjust-reset">重置</button>
+                <h2 class="control__title">Adjust</h2>
+                <button type="button" class="link-button" id="adjust-reset">Reset</button>
               </div>
               <label class="switch">
                 <input type="checkbox" id="face-align" checked />
-                <span>人脸自动对齐（按五官比例摆放）</span>
+                <span>Auto face alignment</span>
               </label>
               <div class="slider-row">
-                <label for="adjust-offset-y">垂直位置</label>
+                <label for="adjust-offset-y">Vertical</label>
                 <input
                   type="range"
                   id="adjust-offset-y"
@@ -275,12 +295,12 @@
                   max="30"
                   step="1"
                   value="0"
-                  aria-label="人像垂直位置，正值向下"
+                  aria-label="Vertical position, positive moves down"
                 />
                 <output id="adjust-offset-y-value" for="adjust-offset-y">0%</output>
               </div>
               <div class="slider-row">
-                <label for="adjust-offset-x">水平位置</label>
+                <label for="adjust-offset-x">Horizontal</label>
                 <input
                   type="range"
                   id="adjust-offset-x"
@@ -288,12 +308,12 @@
                   max="30"
                   step="1"
                   value="0"
-                  aria-label="人像水平位置，正值向右"
+                  aria-label="Horizontal position, positive moves right"
                 />
                 <output id="adjust-offset-x-value" for="adjust-offset-x">0%</output>
               </div>
               <div class="slider-row">
-                <label for="adjust-scale">缩放</label>
+                <label for="adjust-scale">Scale</label>
                 <input
                   type="range"
                   id="adjust-scale"
@@ -301,26 +321,26 @@
                   max="130"
                   step="1"
                   value="100"
-                  aria-label="人像缩放，100% 为默认大小"
+                  aria-label="Portrait scale, 100% is default"
                 />
                 <output id="adjust-scale-value" for="adjust-scale">100%</output>
               </div>
             </div>
 
             <div class="control">
-              <h2 class="control__title">底色</h2>
+              <h2 class="control__title">Background</h2>
               <div class="swatches" id="bg-list"></div>
-              <input type="color" id="bg-custom" value="#438edb" aria-label="自定义底色" />
+              <input type="color" id="bg-custom" value="#438edb" aria-label="Custom background color" />
             </div>
 
             <div class="control">
-              <h2 class="control__title">美颜</h2>
+              <h2 class="control__title">Touch-up</h2>
               <label class="switch">
                 <input type="checkbox" id="beauty-toggle" />
-                <span>开启轻度美颜（磨皮 + 提亮）</span>
+                <span>Light skin smoothing + brightening</span>
               </label>
               <div class="slider-row">
-                <label for="beauty-strength">强度</label>
+                <label for="beauty-strength">Strength</label>
                 <input
                   type="range"
                   id="beauty-strength"
@@ -328,208 +348,253 @@
                   max="100"
                   step="1"
                   value="0"
-                  aria-label="美颜强度，数值越大越柔和"
+                  aria-label="Touch-up strength"
                 />
                 <output id="beauty-strength-value" for="beauty-strength">0</output>
               </div>
             </div>
 
             <div class="control">
-              <h2 class="control__title">排版纸张</h2>
+              <h2 class="control__title">Print sheet</h2>
               <div class="chips" id="paper-list"></div>
             </div>
 
             <div class="actions">
               <button type="button" class="button button--primary" id="download-single" disabled>
-                下载单张
+                Download photo
               </button>
               <button type="button" class="button button--secondary" id="download-layout" disabled>
-                下载排版打印版（6 寸 8 张）
+                Download 4×6 print sheet
               </button>
               <button type="button" class="button button--secondary" id="batch-export" disabled>
-                批量导出多规格 ZIP
+                Export multi-size ZIP
               </button>
               <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                返回批量列表
+                Back to batch list
               </button>
-              <button type="button" class="button button--ghost" id="restart">重新上传</button>
+              <button type="button" class="button button--ghost" id="restart">Re-upload</button>
             </div>
-            <p class="actions__note">换规格、换底色只重新合成，不需要再次抠图。</p>
+            <p class="actions__note">Changing size or background only re-composes — no re-cutout needed.</p>
           </div>
 
           <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
-            <h2 id="batch-title">批量导出多规格</h2>
-            <p class="batch-dialog__lead">勾选需要的规格，按当前底色生成 ZIP 压缩包。</p>
+            <h2 id="batch-title">Export multiple sizes</h2>
+            <p class="batch-dialog__lead">Pick the sizes you need; a ZIP is generated with the current background.</p>
             <div class="batch-options" id="batch-options"></div>
             <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
             <div class="dialog-actions">
-              <button type="button" class="button button--ghost" id="batch-cancel">取消</button>
-              <button type="button" class="button button--primary" id="batch-confirm">生成 ZIP</button>
+              <button type="button" class="button button--ghost" id="batch-cancel">Cancel</button>
+              <button type="button" class="button button--primary" id="batch-confirm">Create ZIP</button>
             </div>
           </dialog>
         </div>
 
         <noscript>
-          <p class="panel status">本工具需要 JavaScript 与 WebAssembly，请在浏览器中启用后重新打开本页。</p>
+          <p class="panel status">This tool needs JavaScript and WebAssembly — please enable them and reload.</p>
         </noscript>
       </section>
 
-      <!-- 规格对照 -->
+      <!-- Photo sizes -->
       <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
-        <p class="eyebrow">常用规格</p>
-        <h2 id="sizes-title">一寸、二寸照片尺寸对照表</h2>
+        <p class="eyebrow">Photo sizes</p>
+        <h2 id="sizes-title">Passport &amp; visa photo size chart</h2>
         <p class="section__lead">
-          国内证件照普遍按 300dpi 输出，下表把毫米尺寸换算成像素，工具里点选对应规格即可直接输出这个尺寸。
+          Sizes are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+          above to output any of these exactly.
         </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th scope="col">规格</th>
-                <th scope="col">毫米（mm）</th>
-                <th scope="col">像素（300dpi）</th>
-                <th scope="col">常见用途</th>
+                <th scope="col">Document</th>
+                <th scope="col">Size</th>
+                <th scope="col">Pixels (300dpi)</th>
+                <th scope="col">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">一寸</th>
-                <td>25 × 35</td>
-                <td>295 × 413</td>
-                <td>简历、学生证、工作证、驾驶证、各类报名表</td>
+                <th scope="row">US Passport / Visa</th>
+                <td>2×2 in (51×51mm)</td>
+                <td>600×600</td>
+                <td>Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.</td>
               </tr>
               <tr>
-                <th scope="row">小一寸</th>
-                <td>22 × 32</td>
-                <td>260 × 378</td>
-                <td>医保卡、社保卡、部分职业资格考试</td>
+                <th scope="row">DV Lottery</th>
+                <td>600×600 px</td>
+                <td>600×600</td>
+                <td>Digital photo: JPEG ≤240KB, head 50–69% of height.</td>
               </tr>
               <tr>
-                <th scope="row">大一寸</th>
-                <td>33 × 48</td>
-                <td>390 × 567</td>
-                <td>护照、港澳通行证、部分职业资格证书</td>
+                <th scope="row">Schengen Visa</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Head 32–36mm, white or light-gray background.</td>
               </tr>
               <tr>
-                <th scope="row">二寸</th>
-                <td>35 × 49</td>
-                <td>413 × 579</td>
-                <td>毕业证、职称证书、部分签证与入职材料</td>
+                <th scope="row">UK Passport</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Head 29–34mm, plain light background.</td>
               </tr>
               <tr>
-                <th scope="row">护照 / 签证</th>
-                <td>33 × 48</td>
-                <td>390 × 567</td>
-                <td>护照、部分国家签证（个别国家要求 35×45mm，请按使馆说明核对）</td>
+                <th scope="row">Canada Passport</th>
+                <td>50×70mm</td>
+                <td>591×827</td>
+                <td>Head 31–36mm, white background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Japan Passport / Visa</th>
+                <td>35×45mm / 45×45mm</td>
+                <td>413×531 / 531×531</td>
+                <td>Passport uses 35×45; some visas require the 45×45 square.</td>
+              </tr>
+              <tr>
+                <th scope="row">India Passport / Visa</th>
+                <td>35×35mm / 51×51mm</td>
+                <td>413×413 / 600×600</td>
+                <td>Passport is square 35×35; visa matches the US 2×2.</td>
+              </tr>
+              <tr>
+                <th scope="row">China Visa</th>
+                <td>33×48mm</td>
+                <td>390×567</td>
+                <td>Head width 15–22mm, white background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Korea Visa / Australia</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Same as Schengen dimensions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Thailand / Vietnam Visa</th>
+                <td>40×60mm</td>
+                <td>472×709</td>
+                <td>Common for visa-on-arrival applications.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="section__note">
-          不同受理窗口的判定标准可能略有差异：有的要求头部高度占画面 2/3，有的要求头顶留白 3–5 毫米。
-          本工具按人像高度约占画面 75%、顶部留 8% 的通用比例排版，如被退回，可用「自定义」尺寸微调。
+          Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+          of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+          if your photo gets rejected, fine-tune with the Custom size.
         </p>
       </section>
 
-      <!-- 底色怎么选 -->
+      <!-- Background guide -->
       <section class="section" id="bg-guide" aria-labelledby="bg-title">
-        <p class="eyebrow">换底色</p>
-        <h2 id="bg-title">红底、蓝底、白底分别用在哪些证件</h2>
+        <p class="eyebrow">Background</p>
+        <h2 id="bg-title">Which background color do you need?</h2>
         <div class="cards">
           <article class="card">
-            <h3>白底</h3>
+            <h3>White</h3>
             <p>
-              白底证件照最通用，多用于护照、签证、二代身份证、驾驶证、社保卡、居住证、以及大部分在线报名和求职简历。
-              白底对肤色和服装颜色最宽容，穿深色衣服拍摄对比度更好。
+              The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+              all require a plain white (or near-white) background. When in doubt, choose white.
             </p>
           </article>
           <article class="card">
-            <h3>蓝底</h3>
+            <h3>Blue</h3>
             <p>
-              蓝底常见于毕业证、学位证、职称证书、工作证、事业单位入职材料、教师资格与部分考试报名。
-              本工具采用的蓝为常用的证件蓝，接近大多数院校和单位的模板。
+              Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+              The blue used here matches the standard certificate blue used by most institutions.
             </p>
           </article>
           <article class="card">
-            <h3>红底</h3>
+            <h3>Custom</h3>
             <p>
-              红底多用于结婚证、党员材料、以及部分单位的内部证件和保险、医疗相关材料。
-              红底对服装颜色较挑，尽量避开红色、橙色上衣。
+              Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+              matching an existing badge template.
             </p>
           </article>
         </div>
         <p class="section__note">
-          办理前最好先看一遍受理机构的要求：有的明确写「近期免冠彩色证件照，白色背景」，有的只写「同底版照片」。
-          规格与底色选对了，被退回的概率会低很多。
+          Always check the requirements page of the office you're applying to: most say "plain white background,
+          no shadows". Getting size and color right the first time avoids rejections.
         </p>
       </section>
 
-      <!-- 拍摄注意 -->
+      <!-- Shooting tips -->
       <section class="section section--tint" id="tips" aria-labelledby="tips-title">
-        <p class="eyebrow">拍摄要点</p>
-        <h2 id="tips-title">手机自拍也能做出合格的证件照</h2>
+        <p class="eyebrow">Tips</p>
+        <h2 id="tips-title">A phone selfie can pass — here's how</h2>
         <ul class="tips">
-          <li><strong>免冠</strong>：不戴帽子、头巾（宗教原因除外），头发不要遮住眉毛和耳朵。</li>
-          <li><strong>露耳、露肩</strong>：把头发别到耳后，领口以上干净利落，方便抠图边缘贴合。</li>
-          <li><strong>不戴首饰</strong>：耳环、项链、夸张发饰都容易在审核时被要求重拍。</li>
-          <li><strong>光线均匀</strong>：面向窗户或均匀的室内光，避免顶光造成眼窝阴影和脸颊高光。</li>
-          <li><strong>背景干净</strong>：纯色墙面最好；即使是杂乱背景也能抠图，但纯色背景的边缘更干净。</li>
-          <li><strong>姿势端正</strong>：镜头与眼睛齐平，双肩放平，表情自然，不要仰拍或俯拍。</li>
+          <li><strong>No headwear</strong>: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.</li>
+          <li><strong>Show ears and shoulders</strong>: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.</li>
+          <li><strong>No jewelry</strong>: earrings, necklaces and large hair clips often trigger retake requests.</li>
+          <li><strong>Even lighting</strong>: face a window; avoid overhead light that casts eye-socket shadows.</li>
+          <li><strong>Plain background</strong>: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.</li>
+          <li><strong>Straight posture</strong>: camera at eye level, shoulders level, neutral expression — no up or down angles.</li>
+          <li><strong>No glasses</strong>: US passport rules since 2016 reject photos with ordinary glasses.</li>
         </ul>
       </section>
 
-      <!-- 原理与隐私 -->
+      <!-- Privacy -->
       <section class="section" id="privacy" aria-labelledby="privacy-title">
-        <p class="eyebrow">原理与隐私</p>
-        <h2 id="privacy-title">照片不上传，抠图在你的浏览器里完成</h2>
+        <p class="eyebrow">Privacy</p>
+        <h2 id="privacy-title">Your photo never leaves your device</h2>
         <p>
-          本工具使用开源的人像分割模型 u2netp（约 4.4MB），通过 onnxruntime-web 在浏览器的 WebAssembly 运行时中推理。
-          首次打开时只会下载一次模型文件，之后照片的解码、抠图、换底色、尺寸缩放、排版全部在本机完成，
-          没有任何图片数据被发送到服务器，也没有账号、水印和次数限制。
+          This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+          browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+          color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+          sent to a server — there are no accounts, no watermarks and no limits.
         </p>
         <p>
-          你可以在浏览器开发者工具的「网络」面板里核对：除了模型与运行库文件，处理过程中不会产生上传请求。
-          关闭或刷新页面后，浏览器内存中的照片数据随之释放。团队也建议不要在不可信的公共电脑上处理含身份证号等敏感信息的材料。
+          You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+          runtime files, no upload requests occur while processing. Closing the page releases the photo from
+          memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
         </p>
       </section>
 
       <!-- FAQ -->
       <section class="section section--tint" id="faq" aria-labelledby="faq-title">
-        <p class="eyebrow">常见问题</p>
-        <h2 id="faq-title">关于证件照制作</h2>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Passport photo questions</h2>
         <div class="faq">
           <details open>
-            <summary>证件照换底色怎么弄？</summary>
+            <summary>How do I change the background of my photo?</summary>
             <p>
-              上传一张正面免冠照片，工具会用 AI 把人像从背景中分离出来；随后在「底色」里点白底、蓝底、红底或自定义色，
-              预览会立即更新，最后点「下载单张」保存 JPG（选择透明底色时保存 PNG）。
+              Upload a front-facing photo; the AI separates you from the background automatically. Then click
+              White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+              4×6 print sheet for drugstore printing.
             </p>
           </details>
           <details>
-            <summary>一寸照片的尺寸是多少像素？</summary>
+            <summary>What size is a US passport photo?</summary>
             <p>
-              一寸是 25×35 毫米，300dpi 下为 295×413 像素；二寸是 35×49 毫米，即 413×579 像素。
-              小一寸 22×32 毫米为 260×378 像素，大一寸与护照 33×48 毫米为 390×567 像素。
+              2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+              600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
             </p>
           </details>
           <details>
-            <summary>证件照背景颜色有什么要求？</summary>
+            <summary>Is it really free? How is this different from CVS?</summary>
             <p>
-              白底最通用，护照、签证、身份证、驾驶证多用白底；蓝底常见于毕业证、职称证、工作证；红底多用于结婚证和党员材料。
-              以受理机构的具体说明为准。
+              Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+              yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
             </p>
           </details>
           <details>
-            <summary>照片会上传吗？安全吗？</summary>
+            <summary>Are photos uploaded or stored anywhere?</summary>
             <p>
-              不会上传。抠图与合成都在浏览器本地完成，照片不经过任何服务器，关闭页面后内存数据即被释放。
+              No. Background removal and composition run entirely in your browser. Photos never pass through
+              any server and are cleared from memory when you close the page.
             </p>
           </details>
           <details>
-            <summary>能打印吗？怎么排版？</summary>
+            <summary>How do I print the result?</summary>
             <p>
-              可以。点「下载排版打印版」会生成 1800×1200 像素的 6 寸相纸图，4 列 2 行共 8 张，四周留白均匀。
-              把这张图发给冲印店，按 6 寸（15.2×10.2 厘米）冲印后裁开即可，比单张打印更省钱。
+              "Download 4×6 print sheet" produces a 1800×1200px image with your photo tiled in a grid.
+              Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+              far cheaper than paying for individual passport prints.
+            </p>
+          </details>
+          <details>
+            <summary>What are the DV Lottery photo rules?</summary>
+            <p>
+              600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+              The DV Lottery preset lays your portrait out to match these proportions.
             </p>
           </details>
         </div>
@@ -537,83 +602,82 @@
     </main>
 
     <section class="ecosystem" aria-labelledby="ecosystem-title">
-      <p class="eyebrow">Aixuno 工具站群</p>
-      <h2 id="ecosystem-title">还能用这些免费工具</h2>
-      <p class="ecosystem__lead">全部浏览器本地处理，不上传文件，无需注册。</p>
+      <p class="eyebrow">Aixuno tool family</p>
+      <h2 id="ecosystem-title">More free tools you can use</h2>
+      <p class="ecosystem__lead">All processed locally in your browser — no uploads, no sign-up.</p>
       <div class="ecosystem__grid">
         <a class="ecosystem-card" href="https://aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">MD</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>Markdown 转换</h3>
-          <p>AI 回答、Markdown 转 PDF / Word / 图片。</p>
+          <h3>Markdown Converter</h3>
+          <p>Turn AI answers &amp; Markdown into PDF / Word.</p>
         </a>
         <a class="ecosystem-card" href="https://image.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">IMG</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>图片批量处理</h3>
-          <p>批量改尺寸、压缩、格式转换。</p>
+          <h3>Batch Images</h3>
+          <p>Resize, compress, convert in bulk.</p>
         </a>
         <a class="ecosystem-card" href="https://compress.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">ZIP</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>文件压缩</h3>
-          <p>视频、音频、PDF、ZIP 在线压缩。</p>
+          <h3>File Compressor</h3>
+          <p>Video, audio, PDF, ZIP compression.</p>
         </a>
         <a class="ecosystem-card" href="https://pdf.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">PDF</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>PDF 工具</h3>
-          <p>合并、拆分、压缩、加密、OCR。</p>
+          <h3>PDF Tools</h3>
+          <p>Merge, split, compress, sign, OCR.</p>
         </a>
         <a class="ecosystem-card" href="https://bg.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">BG</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>AI 抠图</h3>
-          <p>一键去除图片背景，输出透明 PNG。</p>
+          <h3>AI Background Remover</h3>
+          <p>One-click cutout, transparent PNG.</p>
         </a>
         <a class="ecosystem-card" href="https://scan.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">DOC</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>文档扫描</h3>
-          <p>手机拍照转扫描件，多页合成 PDF。</p>
+          <h3>Document Scanner</h3>
+          <p>Phone camera to clean scans, PDF.</p>
         </a>
         <a class="ecosystem-card" href="https://restore.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">FIX</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>老照片修复</h3>
-          <p>去划痕、上色、清晰化。</p>
+          <h3>Photo Restoration</h3>
+          <p>Scratch removal, colorize, sharpen.</p>
         </a>
         <a class="ecosystem-card" href="https://watermark.aixuno.com/">
           <span class="ecosystem-card__mark" aria-hidden="true">WM</span>
           <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
-          <h3>视频去水印</h3>
-          <p>短视频、图片去水印。</p>
+          <h3>Watermark Remover</h3>
+          <p>Video and photo watermark removal.</p>
         </a>
         <a
           class="ecosystem-card is-current"
           href="https://idphoto.aixuno.com/"
-         
           aria-current="page"
         >
           <span class="ecosystem-card__mark" aria-hidden="true">ID</span>
-          <span class="ecosystem-card__now">当前站</span>
-          <h3>证件照制作</h3>
-          <p>换底色、调尺寸、排版打印。</p>
+          <span class="ecosystem-card__now">Current</span>
+          <h3>Passport Photo Maker</h3>
+          <p>Background, sizes, print sheets.</p>
         </a>
       </div>
     </section>
 
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
-        <p>© 2026 <a href="https://aixuno.com/">Aixuno</a> · 证件照制作</p>
+        <p>© 2026 <a href="https://aixuno.com/">Aixuno</a> · Passport Photo Maker</p>
         <p class="site-footer__links">
-          <a href="https://bg.aixuno.com/">AI 抠图</a>
-          <a href="https://image.aixuno.com/">图片工具</a>
-          <a href="https://aixuno.com/">Markdown 转换</a>
+          <a href="https://bg.aixuno.com/">AI Cutout</a>
+          <a href="https://image.aixuno.com/">Image Tools</a>
+          <a href="https://aixuno.com/">Markdown Converter</a>
         </p>
       </div>
     </footer>
 
-    <script type="module" src="app.js?v=4"></script>
+    <script type="module" src="app.js?v=5"></script>
   </body>
 </html>
