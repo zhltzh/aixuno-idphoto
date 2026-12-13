@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://idphoto.aixuno.com/sitemap.xml
+Sitemap: https://md.aixuno.com/sitemap.xml
 
 # 百度
 User-agent: Baiduspider
@@ -36,4 +36,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://idphoto.aixuno.com/sitemap.xml
+Sitemap: https://md.aixuno.com/sitemap.xml

@@ -77,6 +77,17 @@
     </style>
   </head>
   <body>
+    <script>
+      // 域名迁移桥：主域曾托管 Markdown 转换站（已迁至 md.aixuno.com）。
+      // 旧站特征路径整页转发，保住历史收录与外链流量（Pages 无法做 301，用 JS 跳转兜底）。
+      (function () {
+        var p = location.pathname;
+        if (/^\/(zh|ja|ko|es|fr|de)?\/?(tools|guides|about|contact|privacy|terms|disclaimer|changelog|help|faq|llms)(\/|$)/.test(p)) {
+          location.replace('https://md.aixuno.com' + p + location.search);
+          return;
+        }
+      })();
+    </script>
     <main>
       <p class="code">404</p>
       <h1>这个页面不存在</h1>
@@ -84,7 +95,7 @@
       <a class="button" href="/">返回证件照制作</a>
       <p class="links">
         也可以看看 <a href="https://bg.aixuno.com/">AI 抠图</a> 或
-        <a href="https://aixuno.com/">Markdown 转换工具</a>
+        <a href="https://md.aixuno.com/">Markdown 转换工具</a>
       </p>
     </main>
   </body>

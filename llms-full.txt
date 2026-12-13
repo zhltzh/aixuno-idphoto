@@ -1,6 +1,6 @@
 ## Free Passport Photo Maker — AI Background Change &amp; All Sizes (2×2, 35×45)
 
-URL: https://idphoto.aixuno.com/
+URL: https://md.aixuno.com/
 Summary: Free AI passport photo maker. Upload a selfie, change the background to white/blue, and export compliant photos for US passport &amp; visa (2×2), DV Lottery, Schengen, Canada, Japan and more — plus a 4×6 print sheet. Everything runs in your browser; photos never leave your device.
 
 Free Passport Photo Maker — AI Background Change & All Sizes (2×2, 35×45)
@@ -371,7 +371,7 @@ Markdown Converter
 
 ## 免费证件照制作 - 在线换底色、调尺寸，一寸二寸证件照生成
 
-URL: https://idphoto.aixuno.com/zh/
+URL: https://md.aixuno.com/zh/
 Summary: 上传照片自动抠图，一键换白底、蓝底、红底，支持一寸、二寸、护照签证等标准尺寸，可生成 6 寸相纸排版打印版。全部本地处理，照片不上传服务器。
 
 免费证件照制作 - 在线换底色、调尺寸，一寸二寸证件照生成
@@ -694,7 +694,7 @@ Markdown 转换
 
 ## 無料パスポート写真メーカー — AI背景変更・全サイズ対応（2×2・35×45）
 
-URL: https://idphoto.aixuno.com/ja/
+URL: https://md.aixuno.com/ja/
 Summary: セルフィーをアップロードするだけでAIが背景を白・青に変え、米国パスポート・ビザ（2×2）、DV抽選、シェンゲン、カナダ、日本など15以上の規格の証件写真を生成。4×6印刷シートにも対応。すべてブラウザ内で処理され、写真はアップロードされません。
 
 無料パスポート写真メーカー — AI背景変更・全サイズ対応（2×2・35×45）
@@ -1065,7 +1065,7 @@ Markdown Converter
 
 ## 무료 여권 사진 메이커 — AI 배경 변경·전체 크기 지원(2×2·35×45)
 
-URL: https://idphoto.aixuno.com/ko/
+URL: https://md.aixuno.com/ko/
 Summary: 셀카 한 장 업로드하면 AI가 배경을 흰색·파란색으로 바꾸고, 미국 여권·비자(2×2), DV 추첨, 솅겐, 캐나다, 일본 등 15개 이상 규격의 증명사진을 만들어 줍니다. 4×6 인쇄 시트 지원. 모든 처리는 브라우저 안에서 이뤄지고 사진은 업로드되지 않습니다.
 
 무료 여권 사진 메이커 — AI 배경 변경·전체 크기 지원(2×2·35×45)
@@ -1436,7 +1436,7 @@ Markdown Converter
 
 ## Créateur de Photo Passeport Gratuit — IA, Fond Blanc, Tous Formats (2×2, 35×45)
 
-URL: https://idphoto.aixuno.com/fr/
+URL: https://md.aixuno.com/fr/
 Summary: Envoyez un selfie : l'IA remplace le fond par du blanc ou du bleu et produit une photo conforme pour passeport & visa US (2×2), DV Lottery, Schengen, Canada, Japon et plus — avec planche 4×6 pour impression. Tout se passe dans votre navigateur, aucune photo n'est envoyée.
 
 Créateur de Photo Passeport Gratuit — IA, Fond Blanc, Tous Formats (2×2, 35×45)
@@ -1807,7 +1807,7 @@ Markdown Converter
 
 ## Kostenloser Passfoto-Maker — KI-Hintergrundwechsel & alle Formate (2×2, 35×45)
 
-URL: https://idphoto.aixuno.com/de/
+URL: https://md.aixuno.com/de/
 Summary: Laden Sie ein Selfie hoch: Die KI ersetzt den Hintergrund durch Weiß oder Blau und erzeugt konforme Fotos für US-Pass & Visum (2×2), DV-Lotterie, Schengen, Kanada, Japan u.v.m. — plus 4×6-Druckbogen. Alles läuft im Browser, Fotos werden nie hochgeladen.
 
 Kostenloser Passfoto-Maker — KI-Hintergrundwechsel & alle Formate (2×2, 35×45)
@@ -2178,7 +2178,7 @@ Markdown Converter
 
 ## US Passport Photo Requirements (2×2 in) — Free Online Maker
 
-URL: https://idphoto.aixuno.com/passport-photo/
+URL: https://md.aixuno.com/passport-photo/
 Summary: US passport photo requirements: 2×2 inches (51×51mm), head 1–1⅜ in, white background, no glasses. Make a compliant photo free in your browser — same size works for US visa, Green Card and N-400.
 
 US Passport Photo Requirements (2×2 in) — Free Online Maker
@@ -2268,7 +2268,7 @@ DE FR 日本語 한국어 中文
 
 ## DV Lottery Photo Requirements — 600×600px Free Tool & Checker
 
-URL: https://idphoto.aixuno.com/dv-lottery-photo/
+URL: https://md.aixuno.com/dv-lottery-photo/
 Summary: DV Lottery (Green Card draw) photo requirements: 600×600-pixel square JPEG under 240KB, head 50–69% of height. Make a compliant photo free — every October entry window, photos are the #1 rejection reason.
 
 DV Lottery Photo Requirements — 600×600px Free Tool & Checker
@@ -2355,7 +2355,7 @@ DE FR 日本語 한국어 中文
 
 ## China Visa Photo Requirements — 33×48mm Free Online Maker
 
-URL: https://idphoto.aixuno.com/visa-photo/china/
+URL: https://md.aixuno.com/visa-photo/china/
 Summary: China visa photo requirements: 33×48mm, head width 15–22mm, white background, neutral expression. Make a compliant photo free in your browser — sized exactly for the Chinese visa application.
 
 China Visa Photo Requirements — 33×48mm Free Online Maker
@@ -2438,7 +2438,7 @@ DE FR 日本語 한국어 中文
 
 ## Schengen Visa Photo — 35×45mm Free Online Maker & Requirements
 
-URL: https://idphoto.aixuno.com/visa-photo/schengen/
+URL: https://md.aixuno.com/visa-photo/schengen/
 Summary: Schengen visa photo requirements: 35×45mm, head 32–36mm, plain light background. Free compliant photo maker — valid for all 29 Schengen countries from a single application.
 
 Schengen Visa Photo — 35×45mm Free Online Maker & Requirements
@@ -2523,7 +2523,7 @@ DE FR 日本語 한국어 中文
 
 ## Passport & Visa Photo Sizes — Complete Chart (mm & Pixels, All Countries)
 
-URL: https://idphoto.aixuno.com/passport-photo-size/
+URL: https://md.aixuno.com/passport-photo-size/
 Summary: Complete passport and visa photo size chart: US 2×2, Schengen 35×45, China 33×48, India 51×51, Canada 50×70, Japan, Korea and more — with pixel conversions and a free maker for every format.
 
 Passport & Visa Photo Sizes — Complete Chart (mm & Pixels, All Countries)

@@ -1,8 +1,8 @@
-# 证件照制作（idphoto.aixuno.com）
+# 证件照制作（aixuno.com）
 
 纯静态证件照工具：上传人像照片 → 浏览器本地 AI 抠图 → 选规格与底色 → canvas 合成 → 下载。全部本地处理，照片不上传服务器。
 
-线上地址：<https://idphoto.aixuno.com/>
+线上地址：<https://aixuno.com/>
 
 ## 技术栈
 
@@ -21,7 +21,7 @@ js/remover.js         ONNX 抠图封装（移植自 bg-remover 的 useBgRemover.
 js/idphoto.js         规格定义 + canvas 合成 + 6 寸相纸排版
 public/models/u2netp/u2netp.onnx   人像分割模型（4.4MB）
 public/wasm/          onnxruntime-web 的 WASM 运行文件（自托管）
-CNAME                 idphoto.aixuno.com
+CNAME                 aixuno.com
 robots.txt / sitemap.xml / llms.txt / 404.html
 .nojekyll             防止 GitHub Pages 走 Jekyll
 ```

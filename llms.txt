@@ -5,7 +5,7 @@
 ## Site
 
 - Name: Aixuno ID Photo
-- Homepage: https://idphoto.aixuno.com/
+- Homepage: https://md.aixuno.com/
 - Languages: English (default), Chinese (/zh/), Japanese (/ja/), Korean (/ko/), French (/fr/), German (/de/)
 - Formats: 29 country presets (US 2×2", China 33×48mm, Schengen 35×45mm, DV lottery 600×600px, India, Japan, Brazil …) plus one-inch, two-inch and custom 200–500px
 - Backgrounds: white #FFFFFF, blue #438EDB, red #DB3E3E, transparent (PNG), custom color picker
@@ -14,34 +14,34 @@
 
 ## English landing pages
 
-- US passport photo (2×2", one photo for passport / visa / green card / N-400, CVS $16 comparison): https://idphoto.aixuno.com/passport-photo/
-- DV lottery photo (strict 600×600px, top 5 rejection reasons): https://idphoto.aixuno.com/dv-lottery-photo/
-- China visa photo (33×48mm, why a US 2×2" photo will be rejected): https://idphoto.aixuno.com/visa-photo/china/
-- Schengen visa photo (35×45mm, one photo for 29 countries, child tolerances): https://idphoto.aixuno.com/visa-photo/schengen/
-- Passport photo size chart (12 countries, mm + px): https://idphoto.aixuno.com/passport-photo-size/
+- US passport photo (2×2", one photo for passport / visa / green card / N-400, CVS $16 comparison): https://md.aixuno.com/passport-photo/
+- DV lottery photo (strict 600×600px, top 5 rejection reasons): https://md.aixuno.com/dv-lottery-photo/
+- China visa photo (33×48mm, why a US 2×2" photo will be rejected): https://md.aixuno.com/visa-photo/china/
+- Schengen visa photo (35×45mm, one photo for 29 countries, child tolerances): https://md.aixuno.com/visa-photo/schengen/
+- Passport photo size chart (12 countries, mm + px): https://md.aixuno.com/passport-photo-size/
 
 ## More English landing pages (country specs)
 
-- UK passport photo (35×45mm, one-month photo age rule — the strictest): https://idphoto.aixuno.com/visa-photo/uk/
-- Canada passport photo (50×70mm, chin-to-crown 31–36mm, 420×560px digital): https://idphoto.aixuno.com/visa-photo/canada/
-- Japan visa photo (45×45mm square; passport 35×45mm): https://idphoto.aixuno.com/visa-photo/japan/
-- India visa photo (51×51mm — a US 2×2" photo can be reused; passport 35×35mm): https://idphoto.aixuno.com/visa-photo/india/
-- Korea visa photo (35×45mm, K-ETA digital): https://idphoto.aixuno.com/visa-photo/korea/
-- Thailand visa photo (40×60mm, visa-on-arrival): https://idphoto.aixuno.com/visa-photo/thailand/
-- Vietnam visa photo (40×60mm, no glasses, e-visa 400×600px): https://idphoto.aixuno.com/visa-photo/vietnam/
-- Australia visa photo (35×45mm, ImmiAccount 600×800px): https://idphoto.aixuno.com/visa-photo/australia/
-- Philippines ID photo (1×1 inch for NBI/school/employment): https://idphoto.aixuno.com/visa-photo/philippines/
-- 2×2 photo guide (what uses it, 4×6 print hack at $0.35): https://idphoto.aixuno.com/2x2-photo/
+- UK passport photo (35×45mm, one-month photo age rule — the strictest): https://md.aixuno.com/visa-photo/uk/
+- Canada passport photo (50×70mm, chin-to-crown 31–36mm, 420×560px digital): https://md.aixuno.com/visa-photo/canada/
+- Japan visa photo (45×45mm square; passport 35×45mm): https://md.aixuno.com/visa-photo/japan/
+- India visa photo (51×51mm — a US 2×2" photo can be reused; passport 35×35mm): https://md.aixuno.com/visa-photo/india/
+- Korea visa photo (35×45mm, K-ETA digital): https://md.aixuno.com/visa-photo/korea/
+- Thailand visa photo (40×60mm, visa-on-arrival): https://md.aixuno.com/visa-photo/thailand/
+- Vietnam visa photo (40×60mm, no glasses, e-visa 400×600px): https://md.aixuno.com/visa-photo/vietnam/
+- Australia visa photo (35×45mm, ImmiAccount 600×800px): https://md.aixuno.com/visa-photo/australia/
+- Philippines ID photo (1×1 inch for NBI/school/employment): https://md.aixuno.com/visa-photo/philippines/
+- 2×2 photo guide (what uses it, 4×6 print hack at $0.35): https://md.aixuno.com/2x2-photo/
 
 ## Chinese landing pages (zh-CN, for Chinese applicants)
 
-- 美国签证照片（DS-160 600×600px、不能戴眼镜、一寸照不能替代）: https://idphoto.aixuno.com/zh/visa-photo/usa/
-- 申根签证照片（35×45mm，29 国通用）: https://idphoto.aixuno.com/zh/visa-photo/schengen/
-- 日本签证照片（45×45mm 与护照 35×45mm 的区别、着装惯例）: https://idphoto.aixuno.com/zh/visa-photo/japan/
-- 韩国签证照片（K-ETA 电子版）: https://idphoto.aixuno.com/zh/visa-photo/korea/
-- 澳大利亚签证照片（ImmiAccount 要求）: https://idphoto.aixuno.com/zh/visa-photo/australia/
-- 加拿大签证照片（50×70mm，下巴到头顶测量法）: https://idphoto.aixuno.com/zh/visa-photo/canada/
-- 各国证件照尺寸对照表（含一寸/二寸）: https://idphoto.aixuno.com/zh/passport-photo-size/
+- 美国签证照片（DS-160 600×600px、不能戴眼镜、一寸照不能替代）: https://md.aixuno.com/zh/visa-photo/usa/
+- 申根签证照片（35×45mm，29 国通用）: https://md.aixuno.com/zh/visa-photo/schengen/
+- 日本签证照片（45×45mm 与护照 35×45mm 的区别、着装惯例）: https://md.aixuno.com/zh/visa-photo/japan/
+- 韩国签证照片（K-ETA 电子版）: https://md.aixuno.com/zh/visa-photo/korea/
+- 澳大利亚签证照片（ImmiAccount 要求）: https://md.aixuno.com/zh/visa-photo/australia/
+- 加拿大签证照片（50×70mm，下巴到头顶测量法）: https://md.aixuno.com/zh/visa-photo/canada/
+- 各国证件照尺寸对照表（含一寸/二寸）: https://md.aixuno.com/zh/passport-photo-size/
 
 ## URL parameters
 
@@ -49,7 +49,7 @@
 
 ## Related Aixuno tools
 
-- Markdown converter: https://aixuno.com/
+- Markdown converter: https://md.aixuno.com/
 - Image tools: https://image.aixuno.com/
 - File compression: https://compress.aixuno.com/
 - PDF tools: https://pdf.aixuno.com/
