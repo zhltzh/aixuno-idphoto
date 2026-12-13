@@ -39,3 +39,14 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow
+        run: |
+          sleep 15
+          URLS=$(curl -sfL "https://idphoto.aixuno.com/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | head -2000)
+          if [ -n "${URLS}" ]; then
+            JSON=$(printf '%s\n' "${URLS}" | jq -R . | jq -sc .)
+            curl -s -X POST "https://api.indexnow.org/IndexNow" -H "Content-Type: application/json; charset=utf-8" -d "{\"host\":\"idphoto.aixuno.com\",\"key\":\"3b1cead5e362008c647f35b212814f68\",\"urlList\":${JSON}}" || true
+          else
+            curl -s "https://api.indexnow.org/indexnow?url=https://idphoto.aixuno.com/&key=3b1cead5e362008c647f35b212814f68" || true
+          fi
