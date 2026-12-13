@@ -872,6 +872,18 @@ function bindEvents() {
 
 buildSizeChips();
 
+/* ---------- URL ?size= 参数预选（着陆页 CTA 直达） ---------- */
+(function presetFromUrl() {
+  try {
+    const m = location.search.match(/[?&]size=([a-z0-9_]+)/i);
+    if (m && SIZES[m[1]]) {
+      state.sizeKey = m[1];
+      syncChips(m[1]);
+      try { localStorage.setItem('idphoto-size', m[1]); } catch (e) {}
+    }
+  } catch (e) {}
+})();
+
 /* ---------- 启动预选：localStorage > GeoIP > 语言默认 ---------- */
 (function presetOnBoot() {
   try {

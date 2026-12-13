@@ -78,4 +78,34 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://idphoto.aixuno.com/de/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://idphoto.aixuno.com/" />
   </url>
+  <url>
+    <loc>https://idphoto.aixuno.com/passport-photo/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://idphoto.aixuno.com/dv-lottery-photo/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://idphoto.aixuno.com/visa-photo/china/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://idphoto.aixuno.com/visa-photo/schengen/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://idphoto.aixuno.com/passport-photo-size/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
