@@ -1,31 +1,37 @@
-# 免费证件照制作（idphoto.aixuno.com）
+# Aixuno ID Photo — Free Passport & Visa Photo Maker
 
-> 在浏览器本地用 AI 抠图生成标准证件照的纯静态工具：上传人像照片后自动去背景，选择一寸、二寸、小一寸、大一寸、护照签证或自定义像素尺寸，切换白底、蓝底、红底、透明或自定义底色，并导出单张 JPG 或 6 寸相纸 8 张排版打印版。全部处理在本机完成，照片不上传服务器。
+> Free browser-based ID photo tool: upload a selfie, AI removes the background (u2netp via onnxruntime-web WASM), pick a passport/visa format, switch background color (white, blue, red, transparent or custom), and export a single JPG or a 6-photo 4×2 print sheet at 300 dpi. 29 country-specific formats, 6 interface languages, GeoIP auto-selection, and deep links like ?size=dv_lottery to preselect a format. Nothing is uploaded — all processing is local.
 
-## 功能
+## Site
 
-- AI 抠图：u2netp 人像分割模型，通过 onnxruntime-web（WASM 后端）在浏览器内推理，模型体积约 4.4MB，仅首次加载。
-- 尺寸规格：一寸 295×413、二寸 413×579、小一寸 260×378、大一寸 390×567、护照/签证 390×567、自定义（100–1500px）。
-- 底色：白底 #FFFFFF、蓝底 #438EDB、红底 #DB3E3E、透明、自定义取色。
-- 排版：6 寸相纸 1800×1200（300dpi），4 列 × 2 行共 8 张，四周等距留白。
-- 换规格、换底色仅重新合成，不重复抠图。
+- Name: Aixuno ID Photo
+- Homepage: https://idphoto.aixuno.com/
+- Languages: English (default), Chinese (/zh/), Japanese (/ja/), Korean (/ko/), French (/fr/), German (/de/)
+- Formats: 29 country presets (US 2×2", China 33×48mm, Schengen 35×45mm, DV lottery 600×600px, India, Japan, Brazil …) plus one-inch, two-inch and custom 200–500px
+- Backgrounds: white #FFFFFF, blue #438EDB, red #DB3E3E, transparent (PNG), custom color picker
+- Output: single JPG (quality 95) or 1800×1200 print sheet, 4×2 grid, 300 dpi
+- Privacy: photos never leave the device; the model (~4.4MB ONNX) is downloaded once and runs locally
 
-## 隐私
+## English landing pages
 
-照片不上传。抠图模型与 ONNX Runtime WASM 文件由本站静态托管，浏览器下载后在本地运行；页面不发送任何图片数据。
+- US passport photo (2×2", one photo for passport / visa / green card / N-400, CVS $16 comparison): https://idphoto.aixuno.com/passport-photo/
+- DV lottery photo (strict 600×600px, top 5 rejection reasons): https://idphoto.aixuno.com/dv-lottery-photo/
+- China visa photo (33×48mm, why a US 2×2" photo will be rejected): https://idphoto.aixuno.com/visa-photo/china/
+- Schengen visa photo (35×45mm, one photo for 29 countries, child tolerances): https://idphoto.aixuno.com/visa-photo/schengen/
+- Passport photo size chart (12 countries, mm + px): https://idphoto.aixuno.com/passport-photo-size/
 
-## 技术
+## URL parameters
 
-纯 HTML + CSS + 原生 JavaScript，无框架、无构建步骤，部署于 GitHub Pages。
+- ?size={key} preselects a format (highest priority, persisted to localStorage), e.g. ?size=dv_lottery, ?size=us_passport
 
-## 链接
+## Related Aixuno tools
 
-- 首页：https://idphoto.aixuno.com/
-- 姊妹工具（AI 抠图）：https://bg.aixuno.com/
-- 图片工具：https://image.aixuno.com/
-- 主站：https://aixuno.com/
-
-## 说明
-
-- 证件照比例：人像高度约占画面 75%，水平居中，顶部留 8% 边距（与小程序服务端算法一致）。
-- 输出质量：JPEG quality 95；选择透明底色时输出 PNG。
+- Markdown converter: https://aixuno.com/
+- Image tools: https://image.aixuno.com/
+- File compression: https://compress.aixuno.com/
+- PDF tools: https://pdf.aixuno.com/
+- AI background removal: https://bg.aixuno.com/
+- Document scanner: https://scan.aixuno.com/
+- Old photo restoration: https://restore.aixuno.com/
+- Video watermark removal: https://watermark.aixuno.com/
+- Developer utilities: https://devtools.aixuno.com/

@@ -1,8 +1,377 @@
-# 免费证件照制作（idphoto.aixuno.com）— Full Content
+## Free Passport Photo Maker — AI Background Change &amp; All Sizes (2×2, 35×45)
+
+URL: https://idphoto.aixuno.com/
+Summary: Free AI passport photo maker. Upload a selfie, change the background to white/blue, and export compliant photos for US passport &amp; visa (2×2), DV Lottery, Schengen, Canada, Japan and more — plus a 4×6 print sheet. Everything runs in your browser; photos never leave your device.
+
+Free Passport Photo Maker — AI Background Change & All Sizes (2×2, 35×45)
+
+Skip to the photo maker
+
+Aixuno
+
+MD
+Markdown
+
+IMG
+Images
+
+ZIP
+Compress
+
+PDF
+PDF Tools
+
+BG
+AI Cutout
+
+DOC
+Doc Scanner
+
+FIX
+Photo Restore
+
+WM
+Watermark
+
+ID
+ID Photo
+
+IDPassport Photo Maker
+
+Photo sizes
+Background guide
+FAQ
+
+中文
+·
+EN
+·
+日本語
+·
+한국어
+·
+FR
+·
+DE
+
+Runs in your browser · No sign-up · Unlimited
+
+Free AI
+Passport Photo Maker
+
+Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+Everything is processed locally; your photo never leaves your device.
+
+US 2×2 · DV Lottery · Schengen 35×45 · Canada · Japan · White/Blue background
+
+Click to choose a photo, or drag it here
+Supports JPG / PNG / WebP — face the camera, even lighting, plain background works best
+Processed locally — never uploaded
+
+Family / team batch upload (multiple files)
+
+Batch processing
+
+Clear queue
+
+Download ZIP
+
+Re-upload
+
+Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
+
+Getting ready…
+
+Size
+
+Width px
+Height px
+
+Adjust
+
+Reset
+
+Auto face alignment
+
+Vertical
+
+0%
+
+Horizontal
+
+0%
+
+Scale
+
+100%
+
+Background
+
+Touch-up
+
+Light skin smoothing + brightening
+
+Strength
+
+0
+
+Print sheet
+
+Download photo
+
+Download 4×6 print sheet
+
+Export multi-size ZIP
+
+Back to batch list
+
+Re-upload
+
+Changing size or background only re-composes — no re-cutout needed.
+
+Export multiple sizes
+
+Pick the sizes you need; a ZIP is generated with the current background.
+
+Cancel
+Create ZIP
+
+Photo sizes
+
+Passport & visa photo size chart
+
+Sizes are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+above to output any of these exactly.
+
+Document
+Size
+Pixels (300dpi)
+Notes
+
+US Passport / Visa
+2×2 in (51×51mm)
+600×600
+Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.
+
+DV Lottery
+600×600 px
+600×600
+Digital photo: JPEG ≤240KB, head 50–69% of height.
+
+Schengen Visa
+35×45mm
+413×531
+Head 32–36mm, white or light-gray background.
+
+UK Passport
+35×45mm
+413×531
+Head 29–34mm, plain light background.
+
+Canada Passport
+50×70mm
+591×827
+Head 31–36mm, white background.
+
+Japan Passport / Visa
+35×45mm / 45×45mm
+413×531 / 531×531
+Passport uses 35×45; some visas require the 45×45 square.
+
+India Passport / Visa
+35×35mm / 51×51mm
+413×413 / 600×600
+Passport is square 35×35; visa matches the US 2×2.
+
+China Visa
+33×48mm
+390×567
+Head width 15–22mm, white background.
+
+Korea Visa / Australia
+35×45mm
+413×531
+Same as Schengen dimensions.
+
+Thailand / Vietnam Visa
+40×60mm
+472×709
+Common for visa-on-arrival applications.
+
+Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+if your photo gets rejected, fine-tune with the Custom size.
+
+Background
+
+Which background color do you need?
+
+White
+
+The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+all require a plain white (or near-white) background. When in doubt, choose white.
+
+Blue
+
+Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+The blue used here matches the standard certificate blue used by most institutions.
+
+Custom
+
+Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+matching an existing badge template.
+
+Always check the requirements page of the office you're applying to: most say "plain white background,
+no shadows". Getting size and color right the first time avoids rejections.
+
+Tips
+
+A phone selfie can pass — here's how
+
+No headwear: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.
+
+Show ears and shoulders: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.
+
+No jewelry: earrings, necklaces and large hair clips often trigger retake requests.
+
+Even lighting: face a window; avoid overhead light that casts eye-socket shadows.
+
+Plain background: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.
+
+Straight posture: camera at eye level, shoulders level, neutral expression — no up or down angles.
+
+No glasses: US passport rules since 2016 reject photos with ordinary glasses.
+
+Privacy
+
+Your photo never leaves your device
+
+This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+sent to a server — there are no accounts, no watermarks and no limits.
+
+You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+runtime files, no upload requests occur while processing. Closing the page releases the photo from
+memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+
+FAQ
+
+Passport photo questions
+
+How do I change the background of my photo?
+
+Upload a front-facing photo; the AI separates you from the background automatically. Then click
+White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+4×6 print sheet for drugstore printing.
+
+What size is a US passport photo?
+
+2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+
+Is it really free? How is this different from CVS?
+
+Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+
+Are photos uploaded or stored anywhere?
+
+No. Background removal and composition run entirely in your browser. Photos never pass through
+any server and are cleared from memory when you close the page.
+
+How do I print the result?
+
+"Download 4×6 print sheet" produces a 1800×1200px image with your photo tiled in a grid.
+Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+far cheaper than paying for individual passport prints.
+
+What are the DV Lottery photo rules?
+
+600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+The DV Lottery preset lays your portrait out to match these proportions.
+
+Aixuno tool family
+
+More free tools you can use
+
+All processed locally in your browser — no uploads, no sign-up.
+
+MD
+→
+
+Markdown Converter
+
+Turn AI answers & Markdown into PDF / Word.
+
+IMG
+→
+
+Batch Images
+
+Resize, compress, convert in bulk.
+
+ZIP
+→
+
+File Compressor
+
+Video, audio, PDF, ZIP compression.
+
+PDF
+→
+
+PDF Tools
+
+Merge, split, compress, sign, OCR.
+
+BG
+→
+
+AI Background Remover
+
+One-click cutout, transparent PNG.
+
+DOC
+→
+
+Document Scanner
+
+Phone camera to clean scans, PDF.
+
+FIX
+→
+
+Photo Restoration
+
+Scratch removal, colorize, sharpen.
+
+WM
+→
+
+Watermark Remover
+
+Video and photo watermark removal.
+
+ID
+Current
+
+Passport Photo Maker
+
+Background, sizes, print sheets.
+
+© 2026 Aixuno · Passport Photo Maker
+
+AI Cutout
+Image Tools
+Markdown Converter
+
+---
 
 ## 免费证件照制作 - 在线换底色、调尺寸，一寸二寸证件照生成
 
-URL: https://idphoto.aixuno.com/
+URL: https://idphoto.aixuno.com/zh/
 Summary: 上传照片自动抠图，一键换白底、蓝底、红底，支持一寸、二寸、护照签证等标准尺寸，可生成 6 寸相纸排版打印版。全部本地处理，照片不上传服务器。
 
 免费证件照制作 - 在线换底色、调尺寸，一寸二寸证件照生成
@@ -44,6 +413,10 @@ ID
 底色怎么选
 常见问题
 
+EN
+·
+中文
+
 浏览器本地处理 · 无需注册 · 不限次数
 
 免费在线
@@ -75,7 +448,6 @@ ID
 规格
 
 宽 px
-
 高 px
 
 人像微调
@@ -317,3 +689,1929 @@ ID
 AI 抠图
 图片工具
 Markdown 转换
+
+---
+
+## 無料パスポート写真メーカー — AI背景変更・全サイズ対応（2×2・35×45）
+
+URL: https://idphoto.aixuno.com/ja/
+Summary: セルフィーをアップロードするだけでAIが背景を白・青に変え、米国パスポート・ビザ（2×2）、DV抽選、シェンゲン、カナダ、日本など15以上の規格の証件写真を生成。4×6印刷シートにも対応。すべてブラウザ内で処理され、写真はアップロードされません。
+
+無料パスポート写真メーカー — AI背景変更・全サイズ対応（2×2・35×45）
+
+写真メーカーへスキップ
+
+Aixuno
+
+MD
+Markdown
+
+IMG
+Images
+
+ZIP
+Compress
+
+PDF
+PDF Tools
+
+BG
+AI Cutout
+
+DOC
+Doc Scanner
+
+FIX
+Photo Restore
+
+WM
+Watermark
+
+ID
+ID Photo
+
+IDパスポート写真メーカー
+
+写真サイズ
+背景色ガイド
+よくある質問
+
+EN
+·
+中文
+·
+日本語
+·
+한국어
+·
+FR
+·
+DE
+
+ブラウザ内で処理 · 登録不要 · 回数無制限
+
+無料AI
+パスポート写真メーカー
+
+セルフィーをアップロードするだけで、数秒で規格に適合したパスポート・ビザ写真が完成。背景は自動で置き換え、
+15以上の国のサイズに対応。1枚ダウンロードも、ドラッグストアで印刷できる4×6シート出力も可能です。
+すべてはブラウザ内で処理され、写真が端末の外に出ることはありません。
+
+米国2×2 · DV抽選 · シェンゲン35×45 · カナダ · 日本 · 白/青背景
+
+クリックして写真を選択、またはここにドラッグ
+JPG / PNG / WebP 対応。正面を向き、光が均一な写真が最適です
+端末内で処理・アップロードされません
+
+家族・チームの一括アップロード（複数選択可）
+
+一括処理
+
+キューをクリア
+
+ZIPをダウンロード
+
+再アップロード
+
+現在のサイズ・背景・調整内容で1枚ずつ生成し、メモリ使用量を抑えます。
+
+準備中…
+
+サイズ
+
+Width px
+Height px
+
+微調整
+
+リセット
+
+顔の自動配置
+
+縦位置
+
+0%
+
+横位置
+
+0%
+
+拡大率
+
+100%
+
+背景色
+
+レタッチ
+
+軽い肌補正（滑らか＋明るく）
+
+強さ
+
+0
+
+印刷シート
+
+写真をダウンロード
+
+4×6印刷シートをダウンロード
+
+複数サイズZIPを出力
+
+一覧に戻る
+
+再アップロード
+
+サイズや背景の変更は再合成のみで、切り抜きのやり直しは不要です。
+
+複数サイズを出力
+
+必要なサイズを選ぶと、現在の背景でZIPが生成されます。
+
+キャンセル
+ZIPを作成
+
+写真サイズ
+
+パスポート・ビザ写真のサイズ一覧
+
+サイズs are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+above to output any of these exactly.
+
+書類
+サイズ
+ピクセル（300dpi）
+備考
+
+US Passport / Visa
+2×2 in (51×51mm)
+600×600
+グリーンカード（I-485）とN-400にも使用可。頭部1〜1⅜インチ、白背景、眼鏡不可。
+
+DV Lottery
+600×600 px
+600×600
+デジタル写真：JPEG 240KB以下、頭部が高さの50〜69%。
+
+Schengen Visa
+35×45mm
+413×531
+頭部32〜36mm、白または淡いグレー背景。
+
+UK Passport
+35×45mm
+413×531
+頭部29〜34mm、明るい単色背景。
+
+Canada Passport
+50×70mm
+591×827
+頭部31〜36mm、白背景。
+
+Japan Passport / Visa
+35×45mm / 45×45mm
+413×531 / 531×531
+パスポートは35×45。一部のビザは45×45正方形が必要。
+
+India Passport / Visa
+35×35mm / 51×51mm
+413×413 / 600×600
+パスポートは35×35正方形、ビザは米国と同じ2×2。
+
+China Visa
+33×48mm
+390×567
+頭部幅15〜22mm、白背景。
+
+Korea Visa / Australia
+35×45mm
+413×531
+シェンゲンと同じ寸法。
+
+Thailand / Vietnam Visa
+40×60mm
+472×709
+アライバルビザ申請で一般的。
+
+Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+if your photo gets rejected, fine-tune with the Custom size.
+
+背景色
+
+どの背景色が必要ですか？
+
+White
+
+ほぼすべてのパスポート・ビザの標準。米国・シェンゲン・英国・カナダ・日本・中国・インドは
+すべて単色の白（またはほぼ白）背景を要求します。迷ったら白を選んでください。
+
+Blue
+
+一部の学校・職場や中国の証明書（卒業証書、資格証）で使用されます。
+ここの青は多くの機関で使われる標準的な証明書ブルーに合わせています。
+
+Custom
+
+カラーピッカーで任意の色を指定できます。特殊な要件（淡いグレー、クリーム色）や
+既存の証明書テンプレートに合わせる場合に便利です。
+
+申請先の要件ページを必ず確認してください。多くは「単色白背景、影なし」と書かれています。
+サイズと色を最初から正しく選べば、差し戻しを避けられます。
+
+撮影のコツ
+
+スマホのセルフィーでも合格できます。コツはこちら
+
+帽子・頭巾なし：宗教上の例外を除き、帽子やスカーフは外しましょう。髪が眉や耳にかからないように。
+
+耳と肩を見せる：髪を耳の後ろに。襟元がきれいだとAIの切り抜きもきれいになります。
+
+アクセサリーなし：イヤリングやネックレスは撮り直しを求められる原因に。
+
+均一な光：窓を向いて撮影。上部からの光は目元に影を作ります。
+
+単色背景：壁など単色が最適。AIは散らかった背景も処理できますが、単色の方がよりきれいです。
+
+姿勢を正しく：カメラは目の高さ、肩は水平、自然な表情で。見上げ・見下ろしは避けましょう。
+
+眼鏡不可：2016年以降の米国パスポート規則では普通の眼鏡は不可。
+
+プライバシー
+
+写真が端末の外に出ることはありません
+
+This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+sent to a server — there are no accounts, no watermarks and no limits.
+
+You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+runtime files, no upload requests occur while processing. Closing the page releases the photo from
+memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+
+FAQ
+
+パスポート写真のよくある質問
+
+写真の背景を変えるには？
+
+Upload a front-facing photo; the AI separates you from the background automatically. Then click
+White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+4×6 print sheet for drugstore printing.
+
+米国パスポート写真のサイズは？
+
+2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+
+本当に無料？CVSとの違いは？
+
+Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+
+写真はアップロード・保存されますか？
+
+No. 背景色 removal and composition run entirely in your browser. Photos never pass through
+any server and are cleared from memory when you close the page.
+
+結果を印刷するには？
+
+"4×6印刷シートをダウンロード" produces a 1800×1200px image with your photo tiled in a grid.
+Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+far cheaper than paying for individual passport prints.
+
+DV抽選の写真規定は？
+
+600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+The DV Lottery preset lays your portrait out to match these proportions.
+
+Aixuno tool family
+
+他にも使える無料ツール
+
+All processed locally in your browser — no uploads, no sign-up.
+
+MD
+→
+
+Markdown Converter
+
+Turn AI answers & Markdown into PDF / Word.
+
+IMG
+→
+
+Batch Images
+
+Resize, compress, convert in bulk.
+
+ZIP
+→
+
+File Compressor
+
+Video, audio, PDF, ZIP compression.
+
+PDF
+→
+
+PDF Tools
+
+Merge, split, compress, sign, OCR.
+
+BG
+→
+
+AI 背景色 Remover
+
+One-click cutout, transparent PNG.
+
+DOC
+→
+
+書類 Scanner
+
+Phone camera to clean scans, PDF.
+
+FIX
+→
+
+Photo Restoration
+
+Scratch removal, colorize, sharpen.
+
+WM
+→
+
+Watermark Remover
+
+Video and photo watermark removal.
+
+ID
+Current
+
+Passport Photo Maker
+
+背景色, sizes, print sheets.
+
+© 2026 Aixuno · パスポート写真メーカー
+
+AI Cutout
+Image Tools
+Markdown Converter
+
+---
+
+## 무료 여권 사진 메이커 — AI 배경 변경·전체 크기 지원(2×2·35×45)
+
+URL: https://idphoto.aixuno.com/ko/
+Summary: 셀카 한 장 업로드하면 AI가 배경을 흰색·파란색으로 바꾸고, 미국 여권·비자(2×2), DV 추첨, 솅겐, 캐나다, 일본 등 15개 이상 규격의 증명사진을 만들어 줍니다. 4×6 인쇄 시트 지원. 모든 처리는 브라우저 안에서 이뤄지고 사진은 업로드되지 않습니다.
+
+무료 여권 사진 메이커 — AI 배경 변경·전체 크기 지원(2×2·35×45)
+
+사진 만들기로 건너뛰기
+
+Aixuno
+
+MD
+Markdown
+
+IMG
+Images
+
+ZIP
+Compress
+
+PDF
+PDF Tools
+
+BG
+AI Cutout
+
+DOC
+Doc Scanner
+
+FIX
+Photo Restore
+
+WM
+Watermark
+
+ID
+ID Photo
+
+ID여권 사진 메이커
+
+사진 크기
+배경 가이드
+자주 묻는 질문
+
+EN
+·
+中文
+·
+日本語
+·
+한국어
+·
+FR
+·
+DE
+
+브라우저에서 처리 · 가입 불필요 · 무제한
+
+무료 AI
+여권 사진 메이커
+
+Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+Everything is processed locally; your photo never leaves your device.
+
+미국 2×2 · DV 추첨 · 솅겐 35×45 · 캐나다 · 일본 · 흰색/파란 배경
+
+클릭해서 사진을 선택하거나 여기로 끌어오세요
+JPG / PNG / WebP 지원. 정면을 향하고 고른 조명, 단색 배경이 가장 좋습니다
+기기 내 처리 · 업로드 없음
+
+가족/팀 일괄 업로드(다중 선택)
+
+일괄 처리
+
+대기열 지우기
+
+ZIP 다운로드
+
+다시 업로드
+
+Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
+
+준비 중…
+
+크기
+
+Width px
+Height px
+
+조정
+
+초기화
+
+얼굴 자동 정렬
+
+세로 위치
+
+0%
+
+가로 위치
+
+0%
+
+배율
+
+100%
+
+배경색
+
+보정
+
+가벼운 피부 보정(매끄럽게+밝게)
+
+강도
+
+0
+
+인쇄 시트
+
+사진 다운로드
+
+4×6 인쇄 시트 다운로드
+
+여러 크기 ZIP 내보내기
+
+목록으로 돌아가기
+
+다시 업로드
+
+Changing size or background only re-composes — no re-cutout needed.
+
+여러 크기 내보내기
+
+필요한 크기를 선택하면 현재 배경으로 ZIP이 생성됩니다.
+
+취소
+ZIP 만들기
+
+사진 크기
+
+Passport & visa photo size chart
+
+크기s are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+above to output any of these exactly.
+
+서류
+크기
+픽셀(300dpi)
+참고
+
+US Passport / Visa
+2×2 in (51×51mm)
+600×600
+Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.
+
+DV Lottery
+600×600 px
+600×600
+Digital photo: JPEG ≤240KB, head 50–69% of height.
+
+Schengen Visa
+35×45mm
+413×531
+Head 32–36mm, white or light-gray background.
+
+UK Passport
+35×45mm
+413×531
+Head 29–34mm, plain light background.
+
+Canada Passport
+50×70mm
+591×827
+Head 31–36mm, white background.
+
+Japan Passport / Visa
+35×45mm / 45×45mm
+413×531 / 531×531
+Passport uses 35×45; some visas require the 45×45 square.
+
+India Passport / Visa
+35×35mm / 51×51mm
+413×413 / 600×600
+Passport is square 35×35; visa matches the US 2×2.
+
+China Visa
+33×48mm
+390×567
+Head width 15–22mm, white background.
+
+Korea Visa / Australia
+35×45mm
+413×531
+Same as Schengen dimensions.
+
+Thailand / Vietnam Visa
+40×60mm
+472×709
+Common for visa-on-arrival applications.
+
+Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+if your photo gets rejected, fine-tune with the Custom size.
+
+배경색
+
+Which background color do you need?
+
+White
+
+The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+all require a plain white (or near-white) background. When in doubt, choose white.
+
+Blue
+
+Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+The blue used here matches the standard certificate blue used by most institutions.
+
+Custom
+
+Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+matching an existing badge template.
+
+Always check the requirements page of the office you're applying to: most say "plain white background,
+no shadows". Getting size and color right the first time avoids rejections.
+
+Tips
+
+A phone selfie can pass — here's how
+
+No headwear: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.
+
+Show ears and shoulders: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.
+
+No jewelry: earrings, necklaces and large hair clips often trigger retake requests.
+
+Even lighting: face a window; avoid overhead light that casts eye-socket shadows.
+
+Plain background: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.
+
+Straight posture: camera at eye level, shoulders level, neutral expression — no up or down angles.
+
+No glasses: US passport rules since 2016 reject photos with ordinary glasses.
+
+프라이버시
+
+사진은 기기를 떠나지 않습니다
+
+This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+sent to a server — there are no accounts, no watermarks and no limits.
+
+You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+runtime files, no upload requests occur while processing. Closing the page releases the photo from
+memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+
+FAQ
+
+여권 사진 질문
+
+사진 배경은 어떻게 바꾸나요?
+
+Upload a front-facing photo; the AI separates you from the background automatically. Then click
+White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+4×6 print sheet for drugstore printing.
+
+미국 여권 사진 크기는?
+
+2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+
+정말 무료인가요? CVS와 다른 점은?
+
+Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+
+사진이 업로드되거나 저장되나요?
+
+No. 배경색 removal and composition run entirely in your browser. Photos never pass through
+any server and are cleared from memory when you close the page.
+
+결과물은 어떻게 인쇄하나요?
+
+"4×6 인쇄 시트 다운로드" produces a 1800×1200px image with your photo tiled in a grid.
+Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+far cheaper than paying for individual passport prints.
+
+DV 추첨 사진 규정은?
+
+600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+The DV Lottery preset lays your portrait out to match these proportions.
+
+Aixuno tool family
+
+더 많은 무료 도구
+
+All processed locally in your browser — no uploads, no sign-up.
+
+MD
+→
+
+Markdown Converter
+
+Turn AI answers & Markdown into PDF / Word.
+
+IMG
+→
+
+Batch Images
+
+Resize, compress, convert in bulk.
+
+ZIP
+→
+
+File Compressor
+
+Video, audio, PDF, ZIP compression.
+
+PDF
+→
+
+PDF Tools
+
+Merge, split, compress, sign, OCR.
+
+BG
+→
+
+AI 배경색 Remover
+
+One-click cutout, transparent PNG.
+
+DOC
+→
+
+서류 Scanner
+
+Phone camera to clean scans, PDF.
+
+FIX
+→
+
+Photo Restoration
+
+Scratch removal, colorize, sharpen.
+
+WM
+→
+
+Watermark Remover
+
+Video and photo watermark removal.
+
+ID
+Current
+
+Passport Photo Maker
+
+배경색, sizes, print sheets.
+
+© 2026 Aixuno · 여권 사진 메이커
+
+AI Cutout
+Image Tools
+Markdown Converter
+
+---
+
+## Créateur de Photo Passeport Gratuit — IA, Fond Blanc, Tous Formats (2×2, 35×45)
+
+URL: https://idphoto.aixuno.com/fr/
+Summary: Envoyez un selfie : l'IA remplace le fond par du blanc ou du bleu et produit une photo conforme pour passeport & visa US (2×2), DV Lottery, Schengen, Canada, Japon et plus — avec planche 4×6 pour impression. Tout se passe dans votre navigateur, aucune photo n'est envoyée.
+
+Créateur de Photo Passeport Gratuit — IA, Fond Blanc, Tous Formats (2×2, 35×45)
+
+Aller à l'outil
+
+Aixuno
+
+MD
+Markdown
+
+IMG
+Images
+
+ZIP
+Compress
+
+PDF
+PDF Tools
+
+BG
+AI Cutout
+
+DOC
+Doc Scanner
+
+FIX
+Photo Restore
+
+WM
+Watermark
+
+ID
+ID Photo
+
+IDPhoto Passeport
+
+Formats
+Guide du fond
+FAQ
+
+EN
+·
+中文
+·
+日本語
+·
+한국어
+·
+FR
+·
+DE
+
+Dans votre navigateur · Sans inscription · Illimité
+
+Gratuit — IA
+Photo Passeport
+
+Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+Everything is processed locally; your photo never leaves your device.
+
+US 2×2 · DV Lottery · Schengen 35×45 · Canada · Japon · Fond blanc/bleu
+
+Cliquez pour choisir une photo, ou glissez-la ici
+JPG / PNG / WebP — face caméra, lumière uniforme, fond uni de préférence
+Traitement local — jamais envoyé
+
+Envoi par lots famille / équipe (fichiers multiples)
+
+Traitement par lots
+
+Vider la file
+
+Télécharger le ZIP
+
+Re-charger
+
+Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
+
+Préparation…
+
+Format
+
+Width px
+Height px
+
+Ajuster
+
+Réinitialiser
+
+Alignement auto du visage
+
+Vertical
+
+0%
+
+Horizontal
+
+0%
+
+Échelle
+
+100%
+
+Fond
+
+Retouche
+
+Lissage léger + éclaircissement
+
+Intensité
+
+0
+
+Planche d'impression
+
+Télécharger la photo
+
+Planche 4×6
+
+ZIP multi-formats
+
+Retour à la liste
+
+Re-charger
+
+Changing size or background only re-composes — no re-cutout needed.
+
+Exporter plusieurs formats
+
+Pick the sizes you need; a ZIP is generated with the current background.
+
+Annuler
+Créer le ZIP
+
+Formats de photo
+
+Passport & visa photo size chart
+
+Formats are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+above to output any of these exactly.
+
+Document
+Format
+Pixels (300dpi)
+Remarques
+
+US Passport / Visa
+2×2 in (51×51mm)
+600×600
+Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.
+
+DV Lottery
+600×600 px
+600×600
+Digital photo: JPEG ≤240KB, head 50–69% of height.
+
+Schengen Visa
+35×45mm
+413×531
+Head 32–36mm, white or light-gray background.
+
+UK Passport
+35×45mm
+413×531
+Head 29–34mm, plain light background.
+
+Canada Passport
+50×70mm
+591×827
+Head 31–36mm, white background.
+
+Japan Passport / Visa
+35×45mm / 45×45mm
+413×531 / 531×531
+Passport uses 35×45; some visas require the 45×45 square.
+
+India Passport / Visa
+35×35mm / 51×51mm
+413×413 / 600×600
+Passport is square 35×35; visa matches the US 2×2.
+
+China Visa
+33×48mm
+390×567
+Head width 15–22mm, white background.
+
+Korea Visa / Australia
+35×45mm
+413×531
+Same as Schengen dimensions.
+
+Thailand / Vietnam Visa
+40×60mm
+472×709
+Common for visa-on-arrival applications.
+
+Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+if your photo gets rejected, fine-tune with the Custom size.
+
+Fond
+
+Which background color do you need?
+
+White
+
+The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+all require a plain white (or near-white) background. When in doubt, choose white.
+
+Blue
+
+Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+The blue used here matches the standard certificate blue used by most institutions.
+
+Custom
+
+Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+matching an existing badge template.
+
+Always check the requirements page of the office you're applying to: most say "plain white background,
+no shadows". Getting size and color right the first time avoids rejections.
+
+Tips
+
+A phone selfie can pass — here's how
+
+No headwear: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.
+
+Show ears and shoulders: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.
+
+No jewelry: earrings, necklaces and large hair clips often trigger retake requests.
+
+Even lighting: face a window; avoid overhead light that casts eye-socket shadows.
+
+Plain background: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.
+
+Straight posture: camera at eye level, shoulders level, neutral expression — no up or down angles.
+
+No glasses: US passport rules since 2016 reject photos with ordinary glasses.
+
+Confidentialité
+
+Votre photo ne quitte jamais votre appareil
+
+This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+sent to a server — there are no accounts, no watermarks and no limits.
+
+You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+runtime files, no upload requests occur while processing. Closing the page releases the photo from
+memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+
+FAQ
+
+Questions sur la photo d'identité
+
+Comment changer le fond de ma photo ?
+
+Upload a front-facing photo; the AI separates you from the background automatically. Then click
+White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+4×6 print sheet for drugstore printing.
+
+Quelle taille pour une photo de passeport US ?
+
+2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+
+Est-ce vraiment gratuit ? Différence avec CVS ?
+
+Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+
+Les photos sont-elles envoyées ou stockées ?
+
+No. Fond removal and composition run entirely in your browser. Photos never pass through
+any server and are cleared from memory when you close the page.
+
+Comment imprimer le résultat ?
+
+"Planche 4×6" produces a 1800×1200px image with your photo tiled in a grid.
+Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+far cheaper than paying for individual passport prints.
+
+Quelles sont les règles photo de la DV Lottery ?
+
+600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+The DV Lottery preset lays your portrait out to match these proportions.
+
+Aixuno tool family
+
+D'autres outils gratuits
+
+All processed locally in your browser — no uploads, no sign-up.
+
+MD
+→
+
+Markdown Converter
+
+Turn AI answers & Markdown into PDF / Word.
+
+IMG
+→
+
+Batch Images
+
+Resize, compress, convert in bulk.
+
+ZIP
+→
+
+File Compressor
+
+Video, audio, PDF, ZIP compression.
+
+PDF
+→
+
+PDF Tools
+
+Merge, split, compress, sign, OCR.
+
+BG
+→
+
+AI Fond Remover
+
+One-click cutout, transparent PNG.
+
+DOC
+→
+
+Document Scanner
+
+Phone camera to clean scans, PDF.
+
+FIX
+→
+
+Photo Restoration
+
+Scratch removal, colorize, sharpen.
+
+WM
+→
+
+Watermark Remover
+
+Video and photo watermark removal.
+
+ID
+Current
+
+Passport Photo Maker
+
+Fond, sizes, print sheets.
+
+© 2026 Aixuno · Photo Passeport
+
+AI Cutout
+Image Tools
+Markdown Converter
+
+---
+
+## Kostenloser Passfoto-Maker — KI-Hintergrundwechsel & alle Formate (2×2, 35×45)
+
+URL: https://idphoto.aixuno.com/de/
+Summary: Laden Sie ein Selfie hoch: Die KI ersetzt den Hintergrund durch Weiß oder Blau und erzeugt konforme Fotos für US-Pass & Visum (2×2), DV-Lotterie, Schengen, Kanada, Japan u.v.m. — plus 4×6-Druckbogen. Alles läuft im Browser, Fotos werden nie hochgeladen.
+
+Kostenloser Passfoto-Maker — KI-Hintergrundwechsel & alle Formate (2×2, 35×45)
+
+Zum Werkzeug springen
+
+Aixuno
+
+MD
+Markdown
+
+IMG
+Images
+
+ZIP
+Compress
+
+PDF
+PDF Tools
+
+BG
+AI Cutout
+
+DOC
+Doc Scanner
+
+FIX
+Photo Restore
+
+WM
+Watermark
+
+ID
+ID Photo
+
+IDPassfoto-Maker
+
+Bildgrößen
+Hintergrund-Guide
+FAQ
+
+EN
+·
+中文
+·
+日本語
+·
+한국어
+·
+FR
+·
+DE
+
+Läuft im Browser · Keine Anmeldung · Unbegrenzt
+
+Kostenlose KI
+Passfoto-Erstellung
+
+Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+Everything is processed locally; your photo never leaves your device.
+
+US 2×2 · DV-Lotterie · Schengen 35×45 · Kanada · Japan · Weiß-/Blau-Hintergrund
+
+Klicken Sie, um ein Foto auszuwählen, oder ziehen Sie es hierher
+JPG / PNG / WebP — frontal, gleichmäßiges Licht, einfarbiger Hintergrund ideal
+Lokal verarbeitet — nie hochgeladen
+
+Familien-/Team-Stapelupload (mehrere Dateien)
+
+Stapelverarbeitung
+
+Warteschlange leeren
+
+ZIP herunterladen
+
+Neu hochladen
+
+Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
+
+Wird vorbereitet…
+
+Größe
+
+Width px
+Height px
+
+Anpassen
+
+Zurücksetzen
+
+Automatische Gesichtsausrichtung
+
+Vertikal
+
+0%
+
+Horizontal
+
+0%
+
+Skalierung
+
+100%
+
+Hintergrund
+
+Retusche
+
+Leichte Glättung + Aufhellung
+
+Stärke
+
+0
+
+Druckbogen
+
+Foto herunterladen
+
+4×6-Druckbogen
+
+Mehrgrößen-ZIP
+
+Zurück zur Liste
+
+Neu hochladen
+
+Changing size or background only re-composes — no re-cutout needed.
+
+Mehrere Größen exportieren
+
+Pick the sizes you need; a ZIP is generated with the current background.
+
+Abbrechen
+ZIP erstellen
+
+Bildgrößen
+
+Passport & visa photo size chart
+
+Größes are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+above to output any of these exactly.
+
+Dokument
+Größe
+Pixel (300dpi)
+Hinweise
+
+US Passport / Visa
+2×2 in (51×51mm)
+600×600
+Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.
+
+DV Lottery
+600×600 px
+600×600
+Digital photo: JPEG ≤240KB, head 50–69% of height.
+
+Schengen Visa
+35×45mm
+413×531
+Head 32–36mm, white or light-gray background.
+
+UK Passport
+35×45mm
+413×531
+Head 29–34mm, plain light background.
+
+Canada Passport
+50×70mm
+591×827
+Head 31–36mm, white background.
+
+Japan Passport / Visa
+35×45mm / 45×45mm
+413×531 / 531×531
+Passport uses 35×45; some visas require the 45×45 square.
+
+India Passport / Visa
+35×35mm / 51×51mm
+413×413 / 600×600
+Passport is square 35×35; visa matches the US 2×2.
+
+China Visa
+33×48mm
+390×567
+Head width 15–22mm, white background.
+
+Korea Visa / Australia
+35×45mm
+413×531
+Same as Schengen dimensions.
+
+Thailand / Vietnam Visa
+40×60mm
+472×709
+Common for visa-on-arrival applications.
+
+Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+if your photo gets rejected, fine-tune with the Custom size.
+
+Hintergrund
+
+Which background color do you need?
+
+White
+
+The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+all require a plain white (or near-white) background. When in doubt, choose white.
+
+Blue
+
+Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+The blue used here matches the standard certificate blue used by most institutions.
+
+Custom
+
+Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+matching an existing badge template.
+
+Always check the requirements page of the office you're applying to: most say "plain white background,
+no shadows". Getting size and color right the first time avoids rejections.
+
+Tips
+
+A phone selfie can pass — here's how
+
+No headwear: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.
+
+Show ears and shoulders: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.
+
+No jewelry: earrings, necklaces and large hair clips often trigger retake requests.
+
+Even lighting: face a window; avoid overhead light that casts eye-socket shadows.
+
+Plain background: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.
+
+Straight posture: camera at eye level, shoulders level, neutral expression — no up or down angles.
+
+No glasses: US passport rules since 2016 reject photos with ordinary glasses.
+
+Datenschutz
+
+Ihr Foto verlässt Ihr Gerät nie
+
+This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+sent to a server — there are no accounts, no watermarks and no limits.
+
+You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+runtime files, no upload requests occur while processing. Closing the page releases the photo from
+memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+
+FAQ
+
+Fragen zum Passfoto
+
+Wie ändere ich den Hintergrund meines Fotos?
+
+Upload a front-facing photo; the AI separates you from the background automatically. Then click
+White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+4×6 print sheet for drugstore printing.
+
+Welche Größe hat ein US-Passfoto?
+
+2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+
+Wirklich kostenlos? Unterschied zu CVS?
+
+Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+
+Werden Fotos hochgeladen oder gespeichert?
+
+No. Hintergrund removal and composition run entirely in your browser. Photos never pass through
+any server and are cleared from memory when you close the page.
+
+Wie drucke ich das Ergebnis?
+
+"4×6-Druckbogen" produces a 1800×1200px image with your photo tiled in a grid.
+Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+far cheaper than paying for individual passport prints.
+
+Welche Fotoregeln gelten für die DV-Lotterie?
+
+600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+The DV Lottery preset lays your portrait out to match these proportions.
+
+Aixuno tool family
+
+Weitere kostenlose Tools
+
+All processed locally in your browser — no uploads, no sign-up.
+
+MD
+→
+
+Markdown Converter
+
+Turn AI answers & Markdown into PDF / Word.
+
+IMG
+→
+
+Batch Images
+
+Resize, compress, convert in bulk.
+
+ZIP
+→
+
+File Compressor
+
+Video, audio, PDF, ZIP compression.
+
+PDF
+→
+
+PDF Tools
+
+Merge, split, compress, sign, OCR.
+
+BG
+→
+
+AI Hintergrund Remover
+
+One-click cutout, transparent PNG.
+
+DOC
+→
+
+Dokument Scanner
+
+Phone camera to clean scans, PDF.
+
+FIX
+→
+
+Photo Restoration
+
+Scratch removal, colorize, sharpen.
+
+WM
+→
+
+Watermark Remover
+
+Video and photo watermark removal.
+
+ID
+Current
+
+Passport Photo Maker
+
+Hintergrund, sizes, print sheets.
+
+© 2026 Aixuno · Passfoto-Maker
+
+AI Cutout
+Image Tools
+Markdown Converter
+
+---
+
+## US Passport Photo Requirements (2×2 in) — Free Online Maker
+
+URL: https://idphoto.aixuno.com/passport-photo/
+Summary: US passport photo requirements: 2×2 inches (51×51mm), head 1–1⅜ in, white background, no glasses. Make a compliant photo free in your browser — same size works for US visa, Green Card and N-400.
+
+US Passport Photo Requirements (2×2 in) — Free Online Maker
+
+Skip to content
+
+IDID Photo
+BGAI Cutout
+PDFPDF Tools
+MDMarkdown
+
+IDPassport Photo Maker
+
+All sizes
+FAQ
+
+Requirements · Free maker · No uploads
+
+US Passport Photo — 2×2 Inches (51×51mm)
+
+The complete US passport photo specification — size, head height, background and expression rules — plus a free maker that produces a compliant photo in your browser. The same 2×2 photo also works for US visas (DS-160), Green Card applications and N-400 naturalization.
+
+2×2 in · 600×600px · White background · Head 25–35mm
+
+Make a US passport photo — free
+
+Specification at a glance
+
+Size2×2 inches (51×51mm), square
+
+Head height1–1⅜ inches (25–35mm) from top of hair to chin
+
+Eye position1⅛–1⅜ inches from the bottom of the photo
+
+BackgroundPlain white or off-white, no shadows
+
+Digital size600×600 pixels at 300dpi (for DS-160 online submission)
+
+Age of photoTaken within the last 6 months
+
+Also valid forUS visa (DS-160) · Green Card (I-485) · N-400 naturalization
+
+One photo covers four applications: passport, visa, Green Card and naturalization all use the identical 2×2 specification.
+
+Requirements
+
+Official rules you must follow
+
+Neutral expression: both eyes open, mouth closed, no smiling or frowning.
+
+No glasses: ordinary eyeglasses are rejected since 2016 (medical exceptions need a signed statement).
+
+No headwear: hats and head coverings are not allowed unless religious, and the full face must remain visible.
+
+Uniform lighting: no shadows on the face or behind the head.
+
+Everyday clothes: avoid uniforms and camouflage; ordinary street clothes are fine.
+
+The State Department rejects applications for photo violations more often than any other reason. The maker on this site enforces the head-height ratio automatically, which covers the most common failure.
+
+FAQ
+
+US passport photo questions
+
+Can I wear glasses in a US passport photo?
+No. Since 2016 the State Department rejects photos with ordinary eyeglasses due to glare issues. Only medically necessary glasses with a signed doctor's statement are accepted.
+
+Can I use the same photo for my US visa?
+Yes. The DS-160 visa application uses the identical 2×2-inch specification, so one compliant photo works for both your passport and visa.
+
+How much does a passport photo cost at CVS or Walgreens?
+Around $16.99 at most drugstores. You can make the same compliant photo here for free and print a 4×6 sheet at any photo kiosk for about $0.35.
+
+What pixel size is needed for the DS-160 online form?
+600×600 pixels minimum (square JPEG). The tool outputs exactly 600×600 at 300dpi, ready for upload.
+
+Are baby photos held to the same rules?
+Largely yes (white background, no pacifier), but babies may lie on a white blanket with eyes open — the head-height ratio still applies.
+
+Make a US passport photo — free
+
+© 2026 Aixuno · Passport Photo Maker
+
+DE FR 日本語 한국어 中文
+
+---
+
+## DV Lottery Photo Requirements — 600×600px Free Tool & Checker
+
+URL: https://idphoto.aixuno.com/dv-lottery-photo/
+Summary: DV Lottery (Green Card draw) photo requirements: 600×600-pixel square JPEG under 240KB, head 50–69% of height. Make a compliant photo free — every October entry window, photos are the #1 rejection reason.
+
+DV Lottery Photo Requirements — 600×600px Free Tool & Checker
+
+Skip to content
+
+IDID Photo
+BGAI Cutout
+PDFPDF Tools
+MDMarkdown
+
+IDPassport Photo Maker
+
+All sizes
+FAQ
+
+Green Card draw · Strict specs · Free maker
+
+DV Lottery Photo — 600×600 Pixels
+
+The DV Lottery has the strictest digital photo rules of any US application: exact pixel dimensions, file size, head ratio and eye position. This page gives the complete spec plus a free maker that lays out your portrait to match — every entry season, non-compliant photos are the top reason entries are disqualified.
+
+600×600px · JPEG ≤240KB · Head 50–69% · 24-bit color
+
+Make a DV Lottery photo — free
+
+Official specification
+
+DimensionsExactly 600×600 pixels, square
+
+File formatJPEG, 24-bit color, under 240KB
+
+Head height50–69% of the image height (300–414 pixels from crown to chin)
+
+Eye positionBetween 338 and 418 pixels from the bottom of the image
+
+BackgroundPlain white or off-white
+
+GlassesNot allowed (since 2016)
+
+Age of photoWithin the last 6 months
+
+Unlike passport photos, the DV Lottery image is digital-only — you upload the file during the online entry, nothing is printed.
+
+Requirements
+
+Why DV photos get rejected
+
+Wrong pixel count: even 599×601 fails. Crop to exactly 600×600.
+
+File too large: re-save as JPEG with higher compression to get under 240KB.
+
+Head too small or too large: the 50–69% rule is checked automatically by the entry system.
+
+Glasses glare: remove glasses entirely.
+
+Old photo: reuse of a previous year's photo is detected and disqualifies the entry.
+
+The DV entry window typically opens in early October and closes in early November. A rejected photo means a rejected entry — there is no way to fix it after submission.
+
+FAQ
+
+DV Lottery photo questions
+
+Can I use my passport photo for the DV Lottery?
+Only if it meets the DV-specific rules: 600×600 pixels, under 240KB, head 50–69%. A printed 2×2 passport photo scanned in usually fails the pixel and compression requirements — generate a native digital photo instead.
+
+What does "head 50–69%" mean exactly?
+Measure from the top of your hair to your chin: that distance must be 300–414 pixels on a 600×600 image. The tool's DV preset positions your portrait to hit this range.
+
+Does the whole family need photos?
+Yes — spouse and every child listed on the entry each need a compliant photo, including babies. Batch mode handles a whole family in one upload.
+
+Is the photo checked before submission?
+The official entry form validates dimensions at upload, but head ratio and recency are checked later during processing. Fix everything before you submit.
+
+Make a DV Lottery photo — free
+
+© 2026 Aixuno · Passport Photo Maker
+
+DE FR 日本語 한국어 中文
+
+---
+
+## China Visa Photo Requirements — 33×48mm Free Online Maker
+
+URL: https://idphoto.aixuno.com/visa-photo/china/
+Summary: China visa photo requirements: 33×48mm, head width 15–22mm, white background, neutral expression. Make a compliant photo free in your browser — sized exactly for the Chinese visa application.
+
+China Visa Photo Requirements — 33×48mm Free Online Maker
+
+Skip to content
+
+IDID Photo
+BGAI Cutout
+PDFPDF Tools
+MDMarkdown
+
+IDPassport Photo Maker
+
+All sizes
+FAQ
+
+Chinese visa · 33×48mm · Free maker
+
+China Visa Photo — 33×48mm
+
+Applying for a Chinese visa (L, M, Q or Z category)? The photo specification is 33×48mm — smaller than the US 2×2 — with its own head-width rule. This page lists the full spec, and the maker produces an exact 33×48mm photo with the correct head proportions.
+
+33×48mm · Head width 15–22mm · White background
+
+Make a China visa photo — free
+
+Specification at a glance
+
+Size33×48mm (3.3×4.8cm)
+
+Head width15–22mm between the temples
+
+Head heightAbout 28–33mm (roughly 2/3 of the photo height)
+
+BackgroundPlain white, no borders or shadows
+
+ExpressionNeutral, eyes open, mouth closed
+
+Digital copyMany centers also want a 33×48mm digital JPEG for the online form
+
+Note: China visa photos are NOT the same as US 2×2 photos — reusing an American passport photo will get your application returned.
+
+Requirements
+
+Rules that get applications returned
+
+Wrong size: 33×48mm is strictly enforced; a 2×2-inch US photo does not substitute.
+
+Head too wide: keep head width within 15–22mm — fill the frame, but not edge-to-edge.
+
+Tinted background: must be pure white; gray or cream tints are rejected.
+
+Face angle: both ears visible or naturally covered by hair; no side tilt.
+
+Glasses: remove them — frames and glare are the most common return reason.
+
+FAQ
+
+China visa photo questions
+
+Can I use a US passport photo for a China visa?
+No. China requires 33×48mm while US passport photos are 51×51mm square — different formats. Generate a separate 33×48 photo instead of cropping.
+
+What background color does a China visa photo need?
+Plain white. Unlike some Chinese domestic certificates that accept blue, visa applications require white with no borders.
+
+Do children need the same photo format?
+Yes, same 33×48mm. Infants lying on a white sheet are acceptable with eyes open.
+
+How recent must the photo be?
+Within 6 months, matching your current appearance — beards, hair changes and glasses matter.
+
+Make a China visa photo — free
+
+© 2026 Aixuno · Passport Photo Maker
+
+DE FR 日本語 한국어 中文
+
+---
+
+## Schengen Visa Photo — 35×45mm Free Online Maker & Requirements
+
+URL: https://idphoto.aixuno.com/visa-photo/schengen/
+Summary: Schengen visa photo requirements: 35×45mm, head 32–36mm, plain light background. Free compliant photo maker — valid for all 29 Schengen countries from a single application.
+
+Schengen Visa Photo — 35×45mm Free Online Maker & Requirements
+
+Skip to content
+
+IDID Photo
+BGAI Cutout
+PDFPDF Tools
+MDMarkdown
+
+IDPassport Photo Maker
+
+All sizes
+FAQ
+
+29 countries · 35×45mm · Free maker
+
+Schengen Visa Photo — 35×45mm
+
+One Schengen visa covers 29 European countries, and they all share one photo specification: 35×45mm with the head between 32 and 36mm. The maker outputs the exact format with correct head proportion for any embassy or VFS center.
+
+35×45mm · Head 32–36mm · White or light-gray background
+
+Make a Schengen visa photo — free
+
+Specification (ICAO standard)
+
+Size35×45mm
+
+Head height32–36mm from crown to chin (70–80% of frame)
+
+BackgroundPlain white or light gray, uniform
+
+FaceFull front view, neutral expression, eyes open and clearly visible
+
+GlassesAllowed only if eyes remain fully visible — no tinted lenses, no glare
+
+Age of photoWithin the last 6 months
+
+ValiditySame photo works for all 29 Schengen states
+
+The 35×45 format is also the UK passport and most European national ID size — one photo, many uses.
+
+Requirements
+
+Common rejection reasons
+
+Head too small: the 32–36mm rule is the most common failure — the maker enforces it automatically.
+
+Shadows on background: use even frontal light.
+
+Hair covering the face: eyebrows and eyes must stay visible.
+
+Photo too old: 6 months maximum, even if your look hasn't changed.
+
+Headwear: only religious, with the full face from chin to crown visible.
+
+FAQ
+
+Schengen visa photo questions
+
+Can one photo be used for all Schengen countries?
+Yes. All 29 Schengen states use the same 35×45mm ICAO-derived standard, so one compliant photo works wherever you submit.
+
+Is a Schengen photo the same as a UK passport photo?
+Yes — 35×45mm with similar head-height rules. One photo typically satisfies both.
+
+Can I smile slightly in a Schengen photo?
+Keep a neutral expression with a closed mouth. A slight natural look is tolerated, but visible smiling is often rejected by stricter embassies.
+
+Do children follow different rules?
+Children under 10 have relaxed head-height tolerance, but the size and background rules still apply.
+
+Make a Schengen visa photo — free
+
+© 2026 Aixuno · Passport Photo Maker
+
+DE FR 日本語 한국어 中文
+
+---
+
+## Passport & Visa Photo Sizes — Complete Chart (mm & Pixels, All Countries)
+
+URL: https://idphoto.aixuno.com/passport-photo-size/
+Summary: Complete passport and visa photo size chart: US 2×2, Schengen 35×45, China 33×48, India 51×51, Canada 50×70, Japan, Korea and more — with pixel conversions and a free maker for every format.
+
+Passport & Visa Photo Sizes — Complete Chart (mm & Pixels, All Countries)
+
+Skip to content
+
+IDID Photo
+BGAI Cutout
+PDFPDF Tools
+MDMarkdown
+
+IDPassport Photo Maker
+
+All sizes
+FAQ
+
+Size chart · mm & pixels · Free maker
+
+Passport Photo Sizes — Every Country
+
+Photo dimensions are the #1 reason applications get returned. This chart lists the exact millimeter and pixel size for every major passport and visa format — click through to the free maker for any of them.
+
+US 2×2 · Schengen 35×45 · China 33×48 · India 51×51 · Canada 50×70
+
+Open the free photo maker
+
+Photo size chart (300dpi pixels)
+
+US Passport / Visa2×2 in · 51×51mm · 600×600px — also Green Card & N-400
+
+DV Lottery600×600px digital · JPEG ≤240KB · head 50–69%
+
+Schengen Visa / UK35×45mm · 413×531px · head 32–36mm
+
+China Visa33×48mm · 390×567px · head width 15–22mm
+
+India Passport35×35mm square · 413×413px
+
+India Visa51×51mm · 600×600px (same as US 2×2)
+
+Canada Passport50×70mm · 591×827px · head 31–36mm
+
+Japan Passport35×45mm · 413×531px
+
+Japan Visa (45×45)45×45mm square · 531×531px
+
+Korea Visa / Australia / NZ35×45mm · 413×531px
+
+Thailand / Vietnam Visa40×60mm · 472×709px
+
+Philippines ID1×1 in · 300×300px
+
+All pixel values assume 300dpi output — the tool renders every preset at exactly these dimensions.
+
+Requirements
+
+Which size do you need?
+
+US applications: everything is 2×2 (passport, visa, Green Card, N-400) except the DV Lottery's 600×600px digital format.
+
+Europe: nearly everything is 35×45mm — one photo covers Schengen, UK and most national IDs.
+
+China visas: the odd one out at 33×48mm — smaller than everything else.
+
+Canada: taller format at 50×70mm.
+
+Not on the list? Use the Custom size in the maker — enter any millimeter or pixel dimensions.
+
+FAQ
+
+Photo size questions
+
+Can I crop a 2×2 photo to 35×45 for a Schengen visa?
+Not cleanly — 2×2 is square while 35×45 is portrait; cropping cuts into the head. Generate a native 35×45 from the original photo instead.
+
+What does 300dpi mean and why does it matter?
+Print resolution: 300 dots per inch is the embassy standard for sharp printing. At 300dpi, a 35×45mm photo is exactly 413×531 pixels.
+
+Do all countries require white backgrounds?
+Most do (US, China, India, Canada). Schengen and UK accept white or light gray. When in doubt, choose white.
+
+One photo, multiple applications?
+Often yes within the same format: one 2×2 covers all US applications; one 35×45 covers Schengen + UK + Australia. Different formats need different exports — batch mode handles that in one upload.
+
+Open the free photo maker
+
+© 2026 Aixuno · Passport Photo Maker
+
+DE FR 日本語 한국어 中文
+
+---
