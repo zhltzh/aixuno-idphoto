@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>무료 여권 사진 메이커 — AI 배경 변경·전체 크기 지원(2×2·35×45)</title>
+    <meta
+      name="description"
+      content="셀카 한 장 업로드하면 AI가 배경을 흰색·파란색으로 바꾸고, 미국 여권·비자(2×2), DV 추첨, 솅겐, 캐나다, 일본 등 15개 이상 규격의 증명사진을 만들어 줍니다. 4×6 인쇄 시트 지원. 모든 처리는 브라우저 안에서 이뤄지고 사진은 업로드되지 않습니다."
+    />
+    <link rel="canonical" href="https://idphoto.aixuno.com/ko/" />
+    <link rel="alternate" hreflang="en" href="https://idphoto.aixuno.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://idphoto.aixuno.com/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://idphoto.aixuno.com/ja/" />
+    <link rel="alternate" hreflang="ko" href="https://idphoto.aixuno.com/ko/" />
+    <link rel="alternate" hreflang="fr" href="https://idphoto.aixuno.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://idphoto.aixuno.com/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://idphoto.aixuno.com/" />
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#1f6feb" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aixuno" />
+    <meta property="og:locale" content="ko_KO" />
+    <meta property="og:title" content="Free Passport Photo Maker — AI 배경색 Change &amp; All 크기s" />
+    <meta
+      property="og:description"
+      content="셀카 한 장 업로드하면 AI가 배경을 흰색·파란색으로 바꾸고, 미국 여권·비자(2×2), DV 추첨, 솅겐, 캐나다, 일본 등 15개 이상 규격의 증명사진을 만들어 줍니다. 4×6 인쇄 시트 지원. 모든 처리는 브라우저 안에서 이뤄지고 사진은 업로드되지 않습니다."
+    />
+    <meta property="og:url" content="https://idphoto.aixuno.com/ko/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../styles.css?v=4" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "여권 사진 메이커(무료)",
+            "url": "https://idphoto.aixuno.com/",
+            "description": "AI 배경 제거·흰색/파란 배경 변경, 미국(2×2)·DV 추첨·솅겐·캐나다·일본 등 규격 지원, 4×6 인쇄 시트 출력까지 브라우저 안에서 처리하는 무료 도구. 사진은 업로드되지 않습니다.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "ko",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+            "featureList": [
+              "브라우저 안에서 AI 배경 제거",
+              "원클릭 흰색/파란 배경",
+              "미국 2×2, DV 추첨, 솅겐 35×45, 캐나다 50×70, 일본 등",
+              "여러 장 배치 4×6 인쇄 시트",
+              "사진은 서버로 업로드되지 않음"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I change the background of my passport photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "정면 사진을 업로드하면 AI가 브라우저 안에서 배경을 분리합니다. 흰색·파란색·사용자 지정색을 클릭하면 미리보기가 즉시 바뀝니다. 단일 사진이나 인쇄 시트로 다운로드하세요."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the US passport photo size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "2×2인치(51×51mm) 정방형. 머리(정수리부터 턱까지)는 1~1⅜인치(25~35mm), 단색 흰 배경. 300dpi에서 600×600픽셀이며, 미국 비자·그린카드·N-400에도 같은 크기를 씁니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this really free? What's the catch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "완전 무료, 워터마크 없음, 가입 불필요. 약국에서는 같은 사진에 약 16달러를 받지만, 여기서 직접 만들고 4×6 시트를 약 0.35달러에 인쇄할 수 있습니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "사진이 업로드되나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "아니요. AI 모델은 WebAssembly로 브라우저 안에서 작동합니다. 사진은 내내 기기 메모리에 머물다가 페이지를 닫으면 지워집니다. 애초에 업로드 과정 자체가 없습니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "약국에서 인쇄할 수 있나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "네. '인쇄 시트 다운로드'를 누르면 사진이 여러 장 배치된 4×6인치(1800×1200px) 이미지가 나옵니다. CVS·Walgreens·Walmart에서 일반 4×6 사진으로 약 0.35달러에 인쇄한 뒤 잘라 쓰세요."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "DV 추첨 사진 요건은?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "DV 추첨(그린카드)은 240KB 이하의 600×600픽셀 정방형 JPEG이며, 머리가 이미지 높이의 50~69%를 차지해야 합니다. DV 추첨 프리셋을 쓰면 이 비율에 맞게 배치됩니다."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://idphoto.aixuno.com/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">사진 만들기로 건너뛰기</a>
+
+    <nav class="site-net" aria-label="Aixuno tools">
+      <div class="site-net__inner">
+        <span class="site-net__label">Aixuno</span>
+        <a class="site-net__item" href="https://aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">MD</span>
+          <span class="site-net__label">Markdown</span>
+        </a>
+        <a class="site-net__item" href="https://image.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">IMG</span>
+          <span class="site-net__label">Images</span>
+        </a>
+        <a class="site-net__item" href="https://compress.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">ZIP</span>
+          <span class="site-net__label">Compress</span>
+        </a>
+        <a class="site-net__item" href="https://pdf.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">PDF</span>
+          <span class="site-net__label">PDF Tools</span>
+        </a>
+        <a class="site-net__item" href="https://bg.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">BG</span>
+          <span class="site-net__label">AI Cutout</span>
+        </a>
+        <a class="site-net__item" href="https://scan.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">DOC</span>
+          <span class="site-net__label">Doc Scanner</span>
+        </a>
+        <a class="site-net__item" href="https://restore.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">FIX</span>
+          <span class="site-net__label">Photo Restore</span>
+        </a>
+        <a class="site-net__item" href="https://watermark.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">WM</span>
+          <span class="site-net__label">Watermark</span>
+        </a>
+        <a class="site-net__item is-current" href="https://idphoto.aixuno.com/" aria-current="page">
+          <span class="site-net__mark" aria-hidden="true">ID</span>
+          <span class="site-net__label">ID Photo</span>
+        </a>
+      </div>
+    </nav>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/ko/"><span class="brand__mark">ID</span>여권 사진 메이커</a>
+        <nav class="nav" aria-label="On this site">
+          <a href="#sizes">사진 크기</a>
+          <a href="#bg-guide">배경 가이드</a>
+          <a href="#faq">자주 묻는 질문</a>
+        </nav>
+                <div class="lang-switch" aria-label="Language">
+          <a href="/" lang="en">EN</a>
+          <span aria-hidden="true">·</span>
+          <a href="/zh/" lang="zh">中文</a>
+          <span aria-hidden="true">·</span>
+          <a href="/ja/" lang="ja">日本語</a>
+          <span aria-hidden="true">·</span>
+          <span aria-current="true">한국어</span>
+          <span aria-hidden="true">·</span>
+          <a href="/fr/" lang="fr">FR</a>
+          <span aria-hidden="true">·</span>
+          <a href="/de/" lang="de">DE</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>브라우저에서 처리 · 가입 불필요 · 무제한</p>
+        <h1>무료 AI<br /><span class="grad">여권 사진 메이커</span></h1>
+        <p class="hero__lead">
+          Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+          correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+          Everything is processed locally; your photo never leaves your device.
+        </p>
+        <p class="hero__meta">미국 2×2 · DV 추첨 · 솅겐 35×45 · 캐나다 · 일본 · 흰색/파란 배경</p>
+      </section>
+
+      <section class="tool wrap" id="tool" aria-label="Passport photo maker">
+        <!-- Upload -->
+        <div class="panel" id="upload-panel">
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Click to choose a photo, or drag one here"
+          >
+            <svg class="dropzone__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="17" cy="20" r="3.5" fill="currentColor" />
+              <path d="M10 33l9-9 7 7 5-4 7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <strong>클릭해서 사진을 선택하거나 여기로 끌어오세요</strong>
+            <span>JPG / PNG / WebP 지원. 정면을 향하고 고른 조명, 단색 배경이 가장 좋습니다</span>
+            <span class="dropzone__hint">기기 내 처리 · 업로드 없음</span>
+          </div>
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+          <p class="upload__batch">
+            <button type="button" class="link-button" id="batch-pick">가족/팀 일괄 업로드(다중 선택)</button>
+          </p>
+          <input
+            type="file"
+            id="batch-file-input"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+        </div>
+
+        <!-- Batch queue -->
+        <div class="panel batch" id="batch-panel" hidden>
+          <div class="control__head">
+            <h2 class="control__title">일괄 처리</h2>
+            <button type="button" class="link-button" id="batch-clear">대기열 지우기</button>
+          </div>
+          <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
+          <div class="actions">
+            <button type="button" class="button button--primary" id="batch-download" disabled>
+              ZIP 다운로드
+            </button>
+            <button type="button" class="button button--ghost" id="batch-back">다시 업로드</button>
+          </div>
+          <p class="actions__note" id="batch-note">
+            Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
+          </p>
+        </div>
+
+        <!-- Processing -->
+        <div class="panel status" id="progress-panel" hidden aria-live="polite">
+          <div class="spinner" id="progress-icon" aria-hidden="true"></div>
+          <p id="progress-text">준비 중…</p>
+        </div>
+
+        <!-- Result -->
+        <div class="panel result" id="result-panel" hidden>
+          <div class="result__preview">
+            <canvas id="preview" aria-label="Photo preview"></canvas>
+            <p class="result__meta" id="result-meta"></p>
+          </div>
+
+          <div class="result__controls">
+            <div class="control">
+              <h2 class="control__title">크기</h2>
+              <div class="chips" id="size-list"></div>
+              <div class="custom-size" id="custom-size-row" hidden>
+                <label>Width <input type="number" id="custom-width" min="100" max="1500" step="1" value="295" /> px</label>
+                <label>Height <input type="number" id="custom-height" min="100" max="1500" step="1" value="413" /> px</label>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control__head">
+                <h2 class="control__title">조정</h2>
+                <button type="button" class="link-button" id="adjust-reset">초기화</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="face-align" checked />
+                <span>얼굴 자동 정렬</span>
+              </label>
+              <div class="slider-row">
+                <label for="adjust-offset-y">세로 위치</label>
+                <input
+                  type="range"
+                  id="adjust-offset-y"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="세로 위치 position, positive moves down"
+                />
+                <output id="adjust-offset-y-value" for="adjust-offset-y">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-offset-x">가로 위치</label>
+                <input
+                  type="range"
+                  id="adjust-offset-x"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="가로 위치 position, positive moves right"
+                />
+                <output id="adjust-offset-x-value" for="adjust-offset-x">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-scale">배율</label>
+                <input
+                  type="range"
+                  id="adjust-scale"
+                  min="70"
+                  max="130"
+                  step="1"
+                  value="100"
+                  aria-label="Portrait scale, 100% is default"
+                />
+                <output id="adjust-scale-value" for="adjust-scale">100%</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">배경색</h2>
+              <div class="swatches" id="bg-list"></div>
+              <input type="color" id="bg-custom" value="#438edb" aria-label="배경색 직접 지정" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">보정</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>가벼운 피부 보정(매끄럽게+밝게)</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">강도</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="보정 strength"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">인쇄 시트</h2>
+              <div class="chips" id="paper-list"></div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                사진 다운로드
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                4×6 인쇄 시트 다운로드
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                여러 크기 ZIP 내보내기
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                목록으로 돌아가기
+              </button>
+              <button type="button" class="button button--ghost" id="restart">다시 업로드</button>
+            </div>
+            <p class="actions__note">Changing size or background only re-composes — no re-cutout needed.</p>
+          </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">여러 크기 내보내기</h2>
+            <p class="batch-dialog__lead">필요한 크기를 선택하면 현재 배경으로 ZIP이 생성됩니다.</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">취소</button>
+              <button type="button" class="button button--primary" id="batch-confirm">ZIP 만들기</button>
+            </div>
+          </dialog>
+        </div>
+
+        <noscript>
+          <p class="panel status">This tool needs JavaScript and WebAssembly — please enable them and reload.</p>
+        </noscript>
+      </section>
+
+      <!-- 사진 크기 -->
+      <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
+        <p class="eyebrow">사진 크기</p>
+        <h2 id="sizes-title">Passport &amp; visa photo size chart</h2>
+        <p class="section__lead">
+          크기s are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+          above to output any of these exactly.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">서류</th>
+                <th scope="col">크기</th>
+                <th scope="col">픽셀(300dpi)</th>
+                <th scope="col">참고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">US Passport / Visa</th>
+                <td>2×2 in (51×51mm)</td>
+                <td>600×600</td>
+                <td>Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.</td>
+              </tr>
+              <tr>
+                <th scope="row">DV Lottery</th>
+                <td>600×600 px</td>
+                <td>600×600</td>
+                <td>Digital photo: JPEG ≤240KB, head 50–69% of height.</td>
+              </tr>
+              <tr>
+                <th scope="row">Schengen Visa</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Head 32–36mm, white or light-gray background.</td>
+              </tr>
+              <tr>
+                <th scope="row">UK Passport</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Head 29–34mm, plain light background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Canada Passport</th>
+                <td>50×70mm</td>
+                <td>591×827</td>
+                <td>Head 31–36mm, white background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Japan Passport / Visa</th>
+                <td>35×45mm / 45×45mm</td>
+                <td>413×531 / 531×531</td>
+                <td>Passport uses 35×45; some visas require the 45×45 square.</td>
+              </tr>
+              <tr>
+                <th scope="row">India Passport / Visa</th>
+                <td>35×35mm / 51×51mm</td>
+                <td>413×413 / 600×600</td>
+                <td>Passport is square 35×35; visa matches the US 2×2.</td>
+              </tr>
+              <tr>
+                <th scope="row">China Visa</th>
+                <td>33×48mm</td>
+                <td>390×567</td>
+                <td>Head width 15–22mm, white background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Korea Visa / Australia</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Same as Schengen dimensions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Thailand / Vietnam Visa</th>
+                <td>40×60mm</td>
+                <td>472×709</td>
+                <td>Common for visa-on-arrival applications.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section__note">
+          Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+          of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+          if your photo gets rejected, fine-tune with the Custom size.
+        </p>
+      </section>
+
+      <!-- 배경색 guide -->
+      <section class="section" id="bg-guide" aria-labelledby="bg-title">
+        <p class="eyebrow">배경색</p>
+        <h2 id="bg-title">Which background color do you need?</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>White</h3>
+            <p>
+              The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+              all require a plain white (or near-white) background. When in doubt, choose white.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Blue</h3>
+            <p>
+              Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+              The blue used here matches the standard certificate blue used by most institutions.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Custom</h3>
+            <p>
+              Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+              matching an existing badge template.
+            </p>
+          </article>
+        </div>
+        <p class="section__note">
+          Always check the requirements page of the office you're applying to: most say "plain white background,
+          no shadows". Getting size and color right the first time avoids rejections.
+        </p>
+      </section>
+
+      <!-- Shooting tips -->
+      <section class="section section--tint" id="tips" aria-labelledby="tips-title">
+        <p class="eyebrow">Tips</p>
+        <h2 id="tips-title">A phone selfie can pass — here's how</h2>
+        <ul class="tips">
+          <li><strong>No headwear</strong>: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.</li>
+          <li><strong>Show ears and shoulders</strong>: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.</li>
+          <li><strong>No jewelry</strong>: earrings, necklaces and large hair clips often trigger retake requests.</li>
+          <li><strong>Even lighting</strong>: face a window; avoid overhead light that casts eye-socket shadows.</li>
+          <li><strong>Plain background</strong>: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.</li>
+          <li><strong>Straight posture</strong>: camera at eye level, shoulders level, neutral expression — no up or down angles.</li>
+          <li><strong>No glasses</strong>: US passport rules since 2016 reject photos with ordinary glasses.</li>
+        </ul>
+      </section>
+
+      <!-- 프라이버시 -->
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <p class="eyebrow">프라이버시</p>
+        <h2 id="privacy-title">사진은 기기를 떠나지 않습니다</h2>
+        <p>
+          This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+          browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+          color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+          sent to a server — there are no accounts, no watermarks and no limits.
+        </p>
+        <p>
+          You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+          runtime files, no upload requests occur while processing. Closing the page releases the photo from
+          memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">여권 사진 질문</h2>
+        <div class="faq">
+          <details open>
+            <summary>사진 배경은 어떻게 바꾸나요?</summary>
+            <p>
+              Upload a front-facing photo; the AI separates you from the background automatically. Then click
+              White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+              4×6 print sheet for drugstore printing.
+            </p>
+          </details>
+          <details>
+            <summary>미국 여권 사진 크기는?</summary>
+            <p>
+              2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+              600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+            </p>
+          </details>
+          <details>
+            <summary>정말 무료인가요? CVS와 다른 점은?</summary>
+            <p>
+              Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+              yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+            </p>
+          </details>
+          <details>
+            <summary>사진이 업로드되거나 저장되나요?</summary>
+            <p>
+              No. 배경색 removal and composition run entirely in your browser. Photos never pass through
+              any server and are cleared from memory when you close the page.
+            </p>
+          </details>
+          <details>
+            <summary>결과물은 어떻게 인쇄하나요?</summary>
+            <p>
+              "4×6 인쇄 시트 다운로드" produces a 1800×1200px image with your photo tiled in a grid.
+              Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+              far cheaper than paying for individual passport prints.
+            </p>
+          </details>
+          <details>
+            <summary>DV 추첨 사진 규정은?</summary>
+            <p>
+              600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+              The DV Lottery preset lays your portrait out to match these proportions.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="ecosystem" aria-labelledby="ecosystem-title">
+      <p class="eyebrow">Aixuno tool family</p>
+      <h2 id="ecosystem-title">더 많은 무료 도구</h2>
+      <p class="ecosystem__lead">All processed locally in your browser — no uploads, no sign-up.</p>
+      <div class="ecosystem__grid">
+        <a class="ecosystem-card" href="https://aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">MD</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Markdown Converter</h3>
+          <p>Turn AI answers &amp; Markdown into PDF / Word.</p>
+        </a>
+        <a class="ecosystem-card" href="https://image.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">IMG</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Batch Images</h3>
+          <p>Resize, compress, convert in bulk.</p>
+        </a>
+        <a class="ecosystem-card" href="https://compress.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">ZIP</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>File Compressor</h3>
+          <p>Video, audio, PDF, ZIP compression.</p>
+        </a>
+        <a class="ecosystem-card" href="https://pdf.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">PDF</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>PDF Tools</h3>
+          <p>Merge, split, compress, sign, OCR.</p>
+        </a>
+        <a class="ecosystem-card" href="https://bg.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">BG</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>AI 배경색 Remover</h3>
+          <p>One-click cutout, transparent PNG.</p>
+        </a>
+        <a class="ecosystem-card" href="https://scan.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">DOC</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>서류 Scanner</h3>
+          <p>Phone camera to clean scans, PDF.</p>
+        </a>
+        <a class="ecosystem-card" href="https://restore.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">FIX</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Photo Restoration</h3>
+          <p>Scratch removal, colorize, sharpen.</p>
+        </a>
+        <a class="ecosystem-card" href="https://watermark.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">WM</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Watermark Remover</h3>
+          <p>Video and photo watermark removal.</p>
+        </a>
+        <a
+          class="ecosystem-card is-current"
+          href="https://idphoto.aixuno.com/"
+          aria-current="page"
+        >
+          <span class="ecosystem-card__mark" aria-hidden="true">ID</span>
+          <span class="ecosystem-card__now">Current</span>
+          <h3>Passport Photo Maker</h3>
+          <p>배경색, sizes, print sheets.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>© 2026 <a href="https://aixuno.com/">Aixuno</a> · 여권 사진 메이커</p>
+        <p class="site-footer__links">
+          <a href="https://bg.aixuno.com/">AI Cutout</a>
+          <a href="https://image.aixuno.com/">Image Tools</a>
+          <a href="https://aixuno.com/">Markdown Converter</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="../app.js?v=5"></script>
+  </body>
+</html>

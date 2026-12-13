@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Créateur de Photo Passeport Gratuit — IA, Fond Blanc, Tous Formats (2×2, 35×45)</title>
+    <meta
+      name="description"
+      content="Envoyez un selfie : l'IA remplace le fond par du blanc ou du bleu et produit une photo conforme pour passeport & visa US (2×2), DV Lottery, Schengen, Canada, Japon et plus — avec planche 4×6 pour impression. Tout se passe dans votre navigateur, aucune photo n'est envoyée."
+    />
+    <link rel="canonical" href="https://idphoto.aixuno.com/fr/" />
+    <link rel="alternate" hreflang="en" href="https://idphoto.aixuno.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://idphoto.aixuno.com/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://idphoto.aixuno.com/ja/" />
+    <link rel="alternate" hreflang="ko" href="https://idphoto.aixuno.com/ko/" />
+    <link rel="alternate" hreflang="fr" href="https://idphoto.aixuno.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://idphoto.aixuno.com/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://idphoto.aixuno.com/" />
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#1f6feb" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aixuno" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Free Passport Photo Maker — AI Fond Change &amp; All Formats" />
+    <meta
+      property="og:description"
+      content="Envoyez un selfie : l'IA remplace le fond par du blanc ou du bleu et produit une photo conforme pour passeport & visa US (2×2), DV Lottery, Schengen, Canada, Japon et plus — avec planche 4×6 pour impression. Tout se passe dans votre navigateur, aucune photo n'est envoyée."
+    />
+    <meta property="og:url" content="https://idphoto.aixuno.com/fr/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../styles.css?v=4" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Créateur de photo passeport (gratuit)",
+            "url": "https://idphoto.aixuno.com/",
+            "description": "Outil IA de photo d'identité entièrement dans votre navigateur : suppression du fond, remplacement blanc/bleu, formats conformes US (2×2), DV Lottery, Schengen, Canada, Japon, planche 4×6. Aucun envoi, gratuit.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "fr",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+            "featureList": [
+              "Suppression du fond par IA dans le navigateur",
+              "Fond blanc/bleu en un clic",
+              "Passeport US 2×2, DV Lottery, Schengen 35×45, Canada 50×70, Japon…",
+              "Planche 4×6 avec plusieurs photos",
+              "Aucune photo envoyée à un serveur"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I change the background of my passport photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Envoyez une photo de face. L'IA vous détouré dans votre navigateur, puis cliquez sur Blanc, Bleu ou une couleur personnalisée — l'aperçu se met à jour instantanément. Téléchargez la photo ou la planche d'impression."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the US passport photo size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Carré de 2×2 pouces (51×51mm), tête entre 1 et 1⅜ pouces (25–35mm) du sommet du crâne au menton, fond blanc uni. À 300dpi : 600×600 pixels — la même taille convient aux visas US, Green Card et N-400."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this really free? What's the catch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Totalement gratuit, sans filigrane ni inscription. Les pharmacies facturent environ 16 $ pour la même photo — ici vous la créez vous-même et imprimez une planche 4×6 pour environ 0,35 $."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mes photos sont-elles envoyées quelque part ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non. Le modèle IA tourne dans votre navigateur via WebAssembly. Les photos restent en mémoire sur votre appareil et sont effacées à la fermeture de la page — l'envoi n'existe tout simplement pas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Puis-je imprimer le résultat en pharmacie ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. « Planche d'impression » produit une image 4×6 pouces (1800×1200px) avec votre photo répétée. Imprimez-la comme une photo 4×6 classique (environ 0,35 $) puis découpez les vignettes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Et les exigences photo de la DV Lottery ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "La DV Lottery exige un JPEG carré de 600×600 pixels de moins de 240 Ko, la tête occupant 50–69 % de la hauteur. Le préréglage DV Lottery respecte ces proportions."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://idphoto.aixuno.com/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller à l'outil</a>
+
+    <nav class="site-net" aria-label="Aixuno tools">
+      <div class="site-net__inner">
+        <span class="site-net__label">Aixuno</span>
+        <a class="site-net__item" href="https://aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">MD</span>
+          <span class="site-net__label">Markdown</span>
+        </a>
+        <a class="site-net__item" href="https://image.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">IMG</span>
+          <span class="site-net__label">Images</span>
+        </a>
+        <a class="site-net__item" href="https://compress.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">ZIP</span>
+          <span class="site-net__label">Compress</span>
+        </a>
+        <a class="site-net__item" href="https://pdf.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">PDF</span>
+          <span class="site-net__label">PDF Tools</span>
+        </a>
+        <a class="site-net__item" href="https://bg.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">BG</span>
+          <span class="site-net__label">AI Cutout</span>
+        </a>
+        <a class="site-net__item" href="https://scan.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">DOC</span>
+          <span class="site-net__label">Doc Scanner</span>
+        </a>
+        <a class="site-net__item" href="https://restore.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">FIX</span>
+          <span class="site-net__label">Photo Restore</span>
+        </a>
+        <a class="site-net__item" href="https://watermark.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">WM</span>
+          <span class="site-net__label">Watermark</span>
+        </a>
+        <a class="site-net__item is-current" href="https://idphoto.aixuno.com/" aria-current="page">
+          <span class="site-net__mark" aria-hidden="true">ID</span>
+          <span class="site-net__label">ID Photo</span>
+        </a>
+      </div>
+    </nav>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/fr/"><span class="brand__mark">ID</span>Photo Passeport</a>
+        <nav class="nav" aria-label="On this site">
+          <a href="#sizes">Formats</a>
+          <a href="#bg-guide">Guide du fond</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+                <div class="lang-switch" aria-label="Language">
+          <a href="/" lang="en">EN</a>
+          <span aria-hidden="true">·</span>
+          <a href="/zh/" lang="zh">中文</a>
+          <span aria-hidden="true">·</span>
+          <a href="/ja/" lang="ja">日本語</a>
+          <span aria-hidden="true">·</span>
+          <a href="/ko/" lang="ko">한국어</a>
+          <span aria-hidden="true">·</span>
+          <span aria-current="true">FR</span>
+          <span aria-hidden="true">·</span>
+          <a href="/de/" lang="de">DE</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Dans votre navigateur · Sans inscription · Illimité</p>
+        <h1>Gratuit — IA<br /><span class="grad">Photo Passeport</span></h1>
+        <p class="hero__lead">
+          Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
+          correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
+          Everything is processed locally; your photo never leaves your device.
+        </p>
+        <p class="hero__meta">US 2×2 · DV Lottery · Schengen 35×45 · Canada · Japon · Fond blanc/bleu</p>
+      </section>
+
+      <section class="tool wrap" id="tool" aria-label="Passport photo maker">
+        <!-- Upload -->
+        <div class="panel" id="upload-panel">
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Click to choose a photo, or drag one here"
+          >
+            <svg class="dropzone__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="17" cy="20" r="3.5" fill="currentColor" />
+              <path d="M10 33l9-9 7 7 5-4 7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <strong>Cliquez pour choisir une photo, ou glissez-la ici</strong>
+            <span>JPG / PNG / WebP — face caméra, lumière uniforme, fond uni de préférence</span>
+            <span class="dropzone__hint">Traitement local — jamais envoyé</span>
+          </div>
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+          <p class="upload__batch">
+            <button type="button" class="link-button" id="batch-pick">Envoi par lots famille / équipe (fichiers multiples)</button>
+          </p>
+          <input
+            type="file"
+            id="batch-file-input"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+        </div>
+
+        <!-- Batch queue -->
+        <div class="panel batch" id="batch-panel" hidden>
+          <div class="control__head">
+            <h2 class="control__title">Traitement par lots</h2>
+            <button type="button" class="link-button" id="batch-clear">Vider la file</button>
+          </div>
+          <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
+          <div class="actions">
+            <button type="button" class="button button--primary" id="batch-download" disabled>
+              Télécharger le ZIP
+            </button>
+            <button type="button" class="button button--ghost" id="batch-back">Re-charger</button>
+          </div>
+          <p class="actions__note" id="batch-note">
+            Photos are generated one by one with the current size, background and adjustments to keep memory usage low.
+          </p>
+        </div>
+
+        <!-- Processing -->
+        <div class="panel status" id="progress-panel" hidden aria-live="polite">
+          <div class="spinner" id="progress-icon" aria-hidden="true"></div>
+          <p id="progress-text">Préparation…</p>
+        </div>
+
+        <!-- Result -->
+        <div class="panel result" id="result-panel" hidden>
+          <div class="result__preview">
+            <canvas id="preview" aria-label="Photo preview"></canvas>
+            <p class="result__meta" id="result-meta"></p>
+          </div>
+
+          <div class="result__controls">
+            <div class="control">
+              <h2 class="control__title">Format</h2>
+              <div class="chips" id="size-list"></div>
+              <div class="custom-size" id="custom-size-row" hidden>
+                <label>Width <input type="number" id="custom-width" min="100" max="1500" step="1" value="295" /> px</label>
+                <label>Height <input type="number" id="custom-height" min="100" max="1500" step="1" value="413" /> px</label>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control__head">
+                <h2 class="control__title">Ajuster</h2>
+                <button type="button" class="link-button" id="adjust-reset">Réinitialiser</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="face-align" checked />
+                <span>Alignement auto du visage</span>
+              </label>
+              <div class="slider-row">
+                <label for="adjust-offset-y">Vertical</label>
+                <input
+                  type="range"
+                  id="adjust-offset-y"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="Vertical position, positive moves down"
+                />
+                <output id="adjust-offset-y-value" for="adjust-offset-y">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-offset-x">Horizontal</label>
+                <input
+                  type="range"
+                  id="adjust-offset-x"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="Horizontal position, positive moves right"
+                />
+                <output id="adjust-offset-x-value" for="adjust-offset-x">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-scale">Échelle</label>
+                <input
+                  type="range"
+                  id="adjust-scale"
+                  min="70"
+                  max="130"
+                  step="1"
+                  value="100"
+                  aria-label="Portrait scale, 100% is default"
+                />
+                <output id="adjust-scale-value" for="adjust-scale">100%</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">Fond</h2>
+              <div class="swatches" id="bg-list"></div>
+              <input type="color" id="bg-custom" value="#438edb" aria-label="Couleur de fond personnalisée" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">Retouche</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>Lissage léger + éclaircissement</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">Intensité</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="Retouche strength"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">Planche d'impression</h2>
+              <div class="chips" id="paper-list"></div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                Télécharger la photo
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                Planche 4×6
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                ZIP multi-formats
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                Retour à la liste
+              </button>
+              <button type="button" class="button button--ghost" id="restart">Re-charger</button>
+            </div>
+            <p class="actions__note">Changing size or background only re-composes — no re-cutout needed.</p>
+          </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">Exporter plusieurs formats</h2>
+            <p class="batch-dialog__lead">Pick the sizes you need; a ZIP is generated with the current background.</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">Annuler</button>
+              <button type="button" class="button button--primary" id="batch-confirm">Créer le ZIP</button>
+            </div>
+          </dialog>
+        </div>
+
+        <noscript>
+          <p class="panel status">This tool needs JavaScript and WebAssembly — please enable them and reload.</p>
+        </noscript>
+      </section>
+
+      <!-- Formats de photo -->
+      <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
+        <p class="eyebrow">Formats de photo</p>
+        <h2 id="sizes-title">Passport &amp; visa photo size chart</h2>
+        <p class="section__lead">
+          Formats are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+          above to output any of these exactly.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">Format</th>
+                <th scope="col">Pixels (300dpi)</th>
+                <th scope="col">Remarques</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">US Passport / Visa</th>
+                <td>2×2 in (51×51mm)</td>
+                <td>600×600</td>
+                <td>Also valid for Green Card (I-485) and N-400. Head 1–1⅜ in, white background, no glasses.</td>
+              </tr>
+              <tr>
+                <th scope="row">DV Lottery</th>
+                <td>600×600 px</td>
+                <td>600×600</td>
+                <td>Digital photo: JPEG ≤240KB, head 50–69% of height.</td>
+              </tr>
+              <tr>
+                <th scope="row">Schengen Visa</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Head 32–36mm, white or light-gray background.</td>
+              </tr>
+              <tr>
+                <th scope="row">UK Passport</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Head 29–34mm, plain light background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Canada Passport</th>
+                <td>50×70mm</td>
+                <td>591×827</td>
+                <td>Head 31–36mm, white background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Japan Passport / Visa</th>
+                <td>35×45mm / 45×45mm</td>
+                <td>413×531 / 531×531</td>
+                <td>Passport uses 35×45; some visas require the 45×45 square.</td>
+              </tr>
+              <tr>
+                <th scope="row">India Passport / Visa</th>
+                <td>35×35mm / 51×51mm</td>
+                <td>413×413 / 600×600</td>
+                <td>Passport is square 35×35; visa matches the US 2×2.</td>
+              </tr>
+              <tr>
+                <th scope="row">China Visa</th>
+                <td>33×48mm</td>
+                <td>390×567</td>
+                <td>Head width 15–22mm, white background.</td>
+              </tr>
+              <tr>
+                <th scope="row">Korea Visa / Australia</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>Same as Schengen dimensions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Thailand / Vietnam Visa</th>
+                <td>40×60mm</td>
+                <td>472×709</td>
+                <td>Common for visa-on-arrival applications.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section__note">
+          Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+          of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+          if your photo gets rejected, fine-tune with the Custom size.
+        </p>
+      </section>
+
+      <!-- Fond guide -->
+      <section class="section" id="bg-guide" aria-labelledby="bg-title">
+        <p class="eyebrow">Fond</p>
+        <h2 id="bg-title">Which background color do you need?</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>White</h3>
+            <p>
+              The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
+              all require a plain white (or near-white) background. When in doubt, choose white.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Blue</h3>
+            <p>
+              Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
+              The blue used here matches the standard certificate blue used by most institutions.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Custom</h3>
+            <p>
+              Any exact color via the color picker — useful for rare requirements (light gray, cream) or
+              matching an existing badge template.
+            </p>
+          </article>
+        </div>
+        <p class="section__note">
+          Always check the requirements page of the office you're applying to: most say "plain white background,
+          no shadows". Getting size and color right the first time avoids rejections.
+        </p>
+      </section>
+
+      <!-- Shooting tips -->
+      <section class="section section--tint" id="tips" aria-labelledby="tips-title">
+        <p class="eyebrow">Tips</p>
+        <h2 id="tips-title">A phone selfie can pass — here's how</h2>
+        <ul class="tips">
+          <li><strong>No headwear</strong>: skip hats and headscarves (religious exceptions apply); keep hair off your eyebrows and ears.</li>
+          <li><strong>Show ears and shoulders</strong>: tuck hair behind your ears; a clean neckline helps the AI cut clean edges.</li>
+          <li><strong>No jewelry</strong>: earrings, necklaces and large hair clips often trigger retake requests.</li>
+          <li><strong>Even lighting</strong>: face a window; avoid overhead light that casts eye-socket shadows.</li>
+          <li><strong>Plain background</strong>: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.</li>
+          <li><strong>Straight posture</strong>: camera at eye level, shoulders level, neutral expression — no up or down angles.</li>
+          <li><strong>No glasses</strong>: US passport rules since 2016 reject photos with ordinary glasses.</li>
+        </ul>
+      </section>
+
+      <!-- Confidentialité -->
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <p class="eyebrow">Confidentialité</p>
+        <h2 id="privacy-title">Votre photo ne quitte jamais votre appareil</h2>
+        <p>
+          This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+          browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+          color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+          sent to a server — there are no accounts, no watermarks and no limits.
+        </p>
+        <p>
+          You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+          runtime files, no upload requests occur while processing. Closing the page releases the photo from
+          memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions sur la photo d'identité</h2>
+        <div class="faq">
+          <details open>
+            <summary>Comment changer le fond de ma photo ?</summary>
+            <p>
+              Upload a front-facing photo; the AI separates you from the background automatically. Then click
+              White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+              4×6 print sheet for drugstore printing.
+            </p>
+          </details>
+          <details>
+            <summary>Quelle taille pour une photo de passeport US ?</summary>
+            <p>
+              2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+              600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+            </p>
+          </details>
+          <details>
+            <summary>Est-ce vraiment gratuit ? Différence avec CVS ?</summary>
+            <p>
+              Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+              yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+            </p>
+          </details>
+          <details>
+            <summary>Les photos sont-elles envoyées ou stockées ?</summary>
+            <p>
+              No. Fond removal and composition run entirely in your browser. Photos never pass through
+              any server and are cleared from memory when you close the page.
+            </p>
+          </details>
+          <details>
+            <summary>Comment imprimer le résultat ?</summary>
+            <p>
+              "Planche 4×6" produces a 1800×1200px image with your photo tiled in a grid.
+              Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+              far cheaper than paying for individual passport prints.
+            </p>
+          </details>
+          <details>
+            <summary>Quelles sont les règles photo de la DV Lottery ?</summary>
+            <p>
+              600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+              The DV Lottery preset lays your portrait out to match these proportions.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="ecosystem" aria-labelledby="ecosystem-title">
+      <p class="eyebrow">Aixuno tool family</p>
+      <h2 id="ecosystem-title">D'autres outils gratuits</h2>
+      <p class="ecosystem__lead">All processed locally in your browser — no uploads, no sign-up.</p>
+      <div class="ecosystem__grid">
+        <a class="ecosystem-card" href="https://aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">MD</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Markdown Converter</h3>
+          <p>Turn AI answers &amp; Markdown into PDF / Word.</p>
+        </a>
+        <a class="ecosystem-card" href="https://image.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">IMG</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Batch Images</h3>
+          <p>Resize, compress, convert in bulk.</p>
+        </a>
+        <a class="ecosystem-card" href="https://compress.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">ZIP</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>File Compressor</h3>
+          <p>Video, audio, PDF, ZIP compression.</p>
+        </a>
+        <a class="ecosystem-card" href="https://pdf.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">PDF</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>PDF Tools</h3>
+          <p>Merge, split, compress, sign, OCR.</p>
+        </a>
+        <a class="ecosystem-card" href="https://bg.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">BG</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>AI Fond Remover</h3>
+          <p>One-click cutout, transparent PNG.</p>
+        </a>
+        <a class="ecosystem-card" href="https://scan.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">DOC</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Document Scanner</h3>
+          <p>Phone camera to clean scans, PDF.</p>
+        </a>
+        <a class="ecosystem-card" href="https://restore.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">FIX</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Photo Restoration</h3>
+          <p>Scratch removal, colorize, sharpen.</p>
+        </a>
+        <a class="ecosystem-card" href="https://watermark.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">WM</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Watermark Remover</h3>
+          <p>Video and photo watermark removal.</p>
+        </a>
+        <a
+          class="ecosystem-card is-current"
+          href="https://idphoto.aixuno.com/"
+          aria-current="page"
+        >
+          <span class="ecosystem-card__mark" aria-hidden="true">ID</span>
+          <span class="ecosystem-card__now">Current</span>
+          <h3>Passport Photo Maker</h3>
+          <p>Fond, sizes, print sheets.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>© 2026 <a href="https://aixuno.com/">Aixuno</a> · Photo Passeport</p>
+        <p class="site-footer__links">
+          <a href="https://bg.aixuno.com/">AI Cutout</a>
+          <a href="https://image.aixuno.com/">Image Tools</a>
+          <a href="https://aixuno.com/">Markdown Converter</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="../app.js?v=5"></script>
+  </body>
+</html>

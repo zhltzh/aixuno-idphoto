@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>無料パスポート写真メーカー — AI背景変更・全サイズ対応（2×2・35×45）</title>
+    <meta
+      name="description"
+      content="セルフィーをアップロードするだけでAIが背景を白・青に変え、米国パスポート・ビザ（2×2）、DV抽選、シェンゲン、カナダ、日本など15以上の規格の証件写真を生成。4×6印刷シートにも対応。すべてブラウザ内で処理され、写真はアップロードされません。"
+    />
+    <link rel="canonical" href="https://idphoto.aixuno.com/ja/" />
+    <link rel="alternate" hreflang="en" href="https://idphoto.aixuno.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://idphoto.aixuno.com/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://idphoto.aixuno.com/ja/" />
+    <link rel="alternate" hreflang="ko" href="https://idphoto.aixuno.com/ko/" />
+    <link rel="alternate" hreflang="fr" href="https://idphoto.aixuno.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://idphoto.aixuno.com/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://idphoto.aixuno.com/" />
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#1f6feb" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aixuno" />
+    <meta property="og:locale" content="ja_JA" />
+    <meta property="og:title" content="Free Passport Photo Maker — AI 背景色 Change &amp; All サイズs" />
+    <meta
+      property="og:description"
+      content="セルフィーをアップロードするだけでAIが背景を白・青に変え、米国パスポート・ビザ（2×2）、DV抽選、シェンゲン、カナダ、日本など15以上の規格の証件写真を生成。4×6印刷シートにも対応。すべてブラウザ内で処理され、写真はアップロードされません。"
+    />
+    <meta property="og:url" content="https://idphoto.aixuno.com/ja/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../styles.css?v=4" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "パスポート写真メーカー（無料）",
+            "url": "https://idphoto.aixuno.com/",
+            "description": "AIによる背景除去・白/青背景への変更、米国（2×2）・DV抽選・シェンゲン・カナダ・日本などの規格対応、4×6印刷シート出力をすべてブラウザ内で行う無料ツール。写真はアップロードされません。",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+            "featureList": [
+              "ブラウザ内でAI背景除去",
+              "ワンクリックで白/青背景",
+              "米国2×2、DV抽選、シェンゲン35×45、カナダ50×70、日本など",
+              "複数枚レイアウトの4×6印刷シート",
+              "写真はサーバーにアップロードされない"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I change the background of my passport photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "正面を向いた写真をアップロードすると、AIがブラウザ内で背景を切り抜きます。白・青・カスタム色をクリックすればプレビューが即座に更新されます。1枚または印刷シートをダウンロードできます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the US passport photo size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "2×2インチ（51×51mm）の正方形。頭部（髪のてっぺんからあごまで）は1〜1⅜インチ（25〜35mm）、単色の白背景。300dpiでは600×600ピクセルで、米国ビザ・グリーンカード・N-400にも同じサイズが使えます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "本当に無料ですか？条件は？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "完全無料、透かしなし、登録不要。ドラッグストアは同じ写真に約16ドル請求しますが、ここで自分で作り、4×6シートを約0.35ドルで印刷できます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "写真はどこかにアップロードされますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "いいえ。AIモデルはWebAssemblyでブラウザ内で動きます。写真はずっと端末のメモリ内にあり、ページを閉じれば消去されます。そもそもアップロードという工程が存在しません。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ドラッグストアで印刷できますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "はい。「印刷シートをダウンロード」で4×6インチ（1800×1200px）の画像が得られます。CVS・Walgreens・Walmartで通常の4×6写真として約0.35ドルで印刷し、切り分けてください。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "DV抽選の写真要件は？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "DV抽選（グリーンカード）は240KB以下の600×600ピクセル正方形JPEGで、頭部が画像の高さの50〜69%を占める必要があります。DV抽選プリセットを使えばこの比率でレイアウトされます。"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://idphoto.aixuno.com/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">写真メーカーへスキップ</a>
+
+    <nav class="site-net" aria-label="Aixuno tools">
+      <div class="site-net__inner">
+        <span class="site-net__label">Aixuno</span>
+        <a class="site-net__item" href="https://aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">MD</span>
+          <span class="site-net__label">Markdown</span>
+        </a>
+        <a class="site-net__item" href="https://image.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">IMG</span>
+          <span class="site-net__label">Images</span>
+        </a>
+        <a class="site-net__item" href="https://compress.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">ZIP</span>
+          <span class="site-net__label">Compress</span>
+        </a>
+        <a class="site-net__item" href="https://pdf.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">PDF</span>
+          <span class="site-net__label">PDF Tools</span>
+        </a>
+        <a class="site-net__item" href="https://bg.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">BG</span>
+          <span class="site-net__label">AI Cutout</span>
+        </a>
+        <a class="site-net__item" href="https://scan.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">DOC</span>
+          <span class="site-net__label">Doc Scanner</span>
+        </a>
+        <a class="site-net__item" href="https://restore.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">FIX</span>
+          <span class="site-net__label">Photo Restore</span>
+        </a>
+        <a class="site-net__item" href="https://watermark.aixuno.com/">
+          <span class="site-net__mark" aria-hidden="true">WM</span>
+          <span class="site-net__label">Watermark</span>
+        </a>
+        <a class="site-net__item is-current" href="https://idphoto.aixuno.com/" aria-current="page">
+          <span class="site-net__mark" aria-hidden="true">ID</span>
+          <span class="site-net__label">ID Photo</span>
+        </a>
+      </div>
+    </nav>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/ja/"><span class="brand__mark">ID</span>パスポート写真メーカー</a>
+        <nav class="nav" aria-label="On this site">
+          <a href="#sizes">写真サイズ</a>
+          <a href="#bg-guide">背景色ガイド</a>
+          <a href="#faq">よくある質問</a>
+        </nav>
+                <div class="lang-switch" aria-label="Language">
+          <a href="/" lang="en">EN</a>
+          <span aria-hidden="true">·</span>
+          <a href="/zh/" lang="zh">中文</a>
+          <span aria-hidden="true">·</span>
+          <span aria-current="true">日本語</span>
+          <span aria-hidden="true">·</span>
+          <a href="/ko/" lang="ko">한국어</a>
+          <span aria-hidden="true">·</span>
+          <a href="/fr/" lang="fr">FR</a>
+          <span aria-hidden="true">·</span>
+          <a href="/de/" lang="de">DE</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>ブラウザ内で処理 · 登録不要 · 回数無制限</p>
+        <h1>無料AI<br /><span class="grad">パスポート写真メーカー</span></h1>
+        <p class="hero__lead">
+          セルフィーをアップロードするだけで、数秒で規格に適合したパスポート・ビザ写真が完成。背景は自動で置き換え、
+          15以上の国のサイズに対応。1枚ダウンロードも、ドラッグストアで印刷できる4×6シート出力も可能です。
+          すべてはブラウザ内で処理され、写真が端末の外に出ることはありません。
+        </p>
+        <p class="hero__meta">米国2×2 · DV抽選 · シェンゲン35×45 · カナダ · 日本 · 白/青背景</p>
+      </section>
+
+      <section class="tool wrap" id="tool" aria-label="Passport photo maker">
+        <!-- Upload -->
+        <div class="panel" id="upload-panel">
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Click to choose a photo, or drag one here"
+          >
+            <svg class="dropzone__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="17" cy="20" r="3.5" fill="currentColor" />
+              <path d="M10 33l9-9 7 7 5-4 7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <strong>クリックして写真を選択、またはここにドラッグ</strong>
+            <span>JPG / PNG / WebP 対応。正面を向き、光が均一な写真が最適です</span>
+            <span class="dropzone__hint">端末内で処理・アップロードされません</span>
+          </div>
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+          <p class="upload__batch">
+            <button type="button" class="link-button" id="batch-pick">家族・チームの一括アップロード（複数選択可）</button>
+          </p>
+          <input
+            type="file"
+            id="batch-file-input"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+        </div>
+
+        <!-- Batch queue -->
+        <div class="panel batch" id="batch-panel" hidden>
+          <div class="control__head">
+            <h2 class="control__title">一括処理</h2>
+            <button type="button" class="link-button" id="batch-clear">キューをクリア</button>
+          </div>
+          <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
+          <div class="actions">
+            <button type="button" class="button button--primary" id="batch-download" disabled>
+              ZIPをダウンロード
+            </button>
+            <button type="button" class="button button--ghost" id="batch-back">再アップロード</button>
+          </div>
+          <p class="actions__note" id="batch-note">
+            現在のサイズ・背景・調整内容で1枚ずつ生成し、メモリ使用量を抑えます。
+          </p>
+        </div>
+
+        <!-- Processing -->
+        <div class="panel status" id="progress-panel" hidden aria-live="polite">
+          <div class="spinner" id="progress-icon" aria-hidden="true"></div>
+          <p id="progress-text">準備中…</p>
+        </div>
+
+        <!-- Result -->
+        <div class="panel result" id="result-panel" hidden>
+          <div class="result__preview">
+            <canvas id="preview" aria-label="Photo preview"></canvas>
+            <p class="result__meta" id="result-meta"></p>
+          </div>
+
+          <div class="result__controls">
+            <div class="control">
+              <h2 class="control__title">サイズ</h2>
+              <div class="chips" id="size-list"></div>
+              <div class="custom-size" id="custom-size-row" hidden>
+                <label>Width <input type="number" id="custom-width" min="100" max="1500" step="1" value="295" /> px</label>
+                <label>Height <input type="number" id="custom-height" min="100" max="1500" step="1" value="413" /> px</label>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control__head">
+                <h2 class="control__title">微調整</h2>
+                <button type="button" class="link-button" id="adjust-reset">リセット</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="face-align" checked />
+                <span>顔の自動配置</span>
+              </label>
+              <div class="slider-row">
+                <label for="adjust-offset-y">縦位置</label>
+                <input
+                  type="range"
+                  id="adjust-offset-y"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="縦位置 position, positive moves down"
+                />
+                <output id="adjust-offset-y-value" for="adjust-offset-y">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-offset-x">横位置</label>
+                <input
+                  type="range"
+                  id="adjust-offset-x"
+                  min="-30"
+                  max="30"
+                  step="1"
+                  value="0"
+                  aria-label="横位置 position, positive moves right"
+                />
+                <output id="adjust-offset-x-value" for="adjust-offset-x">0%</output>
+              </div>
+              <div class="slider-row">
+                <label for="adjust-scale">拡大率</label>
+                <input
+                  type="range"
+                  id="adjust-scale"
+                  min="70"
+                  max="130"
+                  step="1"
+                  value="100"
+                  aria-label="Portrait scale, 100% is default"
+                />
+                <output id="adjust-scale-value" for="adjust-scale">100%</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">背景色</h2>
+              <div class="swatches" id="bg-list"></div>
+              <input type="color" id="bg-custom" value="#438edb" aria-label="背景色をカスタム" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">レタッチ</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>軽い肌補正（滑らか＋明るく）</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">強さ</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="レタッチ strength"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">印刷シート</h2>
+              <div class="chips" id="paper-list"></div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                写真をダウンロード
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                4×6印刷シートをダウンロード
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                複数サイズZIPを出力
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                一覧に戻る
+              </button>
+              <button type="button" class="button button--ghost" id="restart">再アップロード</button>
+            </div>
+            <p class="actions__note">サイズや背景の変更は再合成のみで、切り抜きのやり直しは不要です。</p>
+          </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">複数サイズを出力</h2>
+            <p class="batch-dialog__lead">必要なサイズを選ぶと、現在の背景でZIPが生成されます。</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">キャンセル</button>
+              <button type="button" class="button button--primary" id="batch-confirm">ZIPを作成</button>
+            </div>
+          </dialog>
+        </div>
+
+        <noscript>
+          <p class="panel status">このツールにはJavaScriptとWebAssemblyが必要です。有効化して再読み込みしてください。</p>
+        </noscript>
+      </section>
+
+      <!-- 写真サイズ -->
+      <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
+        <p class="eyebrow">写真サイズ</p>
+        <h2 id="sizes-title">パスポート・ビザ写真のサイズ一覧</h2>
+        <p class="section__lead">
+          サイズs are rendered at 300dpi, so millimeters convert to pixels directly. Click a preset in the tool
+          above to output any of these exactly.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">書類</th>
+                <th scope="col">サイズ</th>
+                <th scope="col">ピクセル（300dpi）</th>
+                <th scope="col">備考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">US Passport / Visa</th>
+                <td>2×2 in (51×51mm)</td>
+                <td>600×600</td>
+                <td>グリーンカード（I-485）とN-400にも使用可。頭部1〜1⅜インチ、白背景、眼鏡不可。</td>
+              </tr>
+              <tr>
+                <th scope="row">DV Lottery</th>
+                <td>600×600 px</td>
+                <td>600×600</td>
+                <td>デジタル写真：JPEG 240KB以下、頭部が高さの50〜69%。</td>
+              </tr>
+              <tr>
+                <th scope="row">Schengen Visa</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>頭部32〜36mm、白または淡いグレー背景。</td>
+              </tr>
+              <tr>
+                <th scope="row">UK Passport</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>頭部29〜34mm、明るい単色背景。</td>
+              </tr>
+              <tr>
+                <th scope="row">Canada Passport</th>
+                <td>50×70mm</td>
+                <td>591×827</td>
+                <td>頭部31〜36mm、白背景。</td>
+              </tr>
+              <tr>
+                <th scope="row">Japan Passport / Visa</th>
+                <td>35×45mm / 45×45mm</td>
+                <td>413×531 / 531×531</td>
+                <td>パスポートは35×45。一部のビザは45×45正方形が必要。</td>
+              </tr>
+              <tr>
+                <th scope="row">India Passport / Visa</th>
+                <td>35×35mm / 51×51mm</td>
+                <td>413×413 / 600×600</td>
+                <td>パスポートは35×35正方形、ビザは米国と同じ2×2。</td>
+              </tr>
+              <tr>
+                <th scope="row">China Visa</th>
+                <td>33×48mm</td>
+                <td>390×567</td>
+                <td>頭部幅15〜22mm、白背景。</td>
+              </tr>
+              <tr>
+                <th scope="row">Korea Visa / Australia</th>
+                <td>35×45mm</td>
+                <td>413×531</td>
+                <td>シェンゲンと同じ寸法。</td>
+              </tr>
+              <tr>
+                <th scope="row">Thailand / Vietnam Visa</th>
+                <td>40×60mm</td>
+                <td>472×709</td>
+                <td>アライバルビザ申請で一般的。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section__note">
+          Acceptance standards vary slightly by office — some require the head at 2/3 of frame height, others 3–5mm
+          of space above the hair. This tool composes with the portrait at roughly 75% height and 8% top margin;
+          if your photo gets rejected, fine-tune with the Custom size.
+        </p>
+      </section>
+
+      <!-- 背景色 guide -->
+      <section class="section" id="bg-guide" aria-labelledby="bg-title">
+        <p class="eyebrow">背景色</p>
+        <h2 id="bg-title">どの背景色が必要ですか？</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>White</h3>
+            <p>
+              ほぼすべてのパスポート・ビザの標準。米国・シェンゲン・英国・カナダ・日本・中国・インドは
+              すべて単色の白（またはほぼ白）背景を要求します。迷ったら白を選んでください。
+            </p>
+          </article>
+          <article class="card">
+            <h3>Blue</h3>
+            <p>
+              一部の学校・職場や中国の証明書（卒業証書、資格証）で使用されます。
+              ここの青は多くの機関で使われる標準的な証明書ブルーに合わせています。
+            </p>
+          </article>
+          <article class="card">
+            <h3>Custom</h3>
+            <p>
+              カラーピッカーで任意の色を指定できます。特殊な要件（淡いグレー、クリーム色）や
+              既存の証明書テンプレートに合わせる場合に便利です。
+            </p>
+          </article>
+        </div>
+        <p class="section__note">
+          申請先の要件ページを必ず確認してください。多くは「単色白背景、影なし」と書かれています。
+          サイズと色を最初から正しく選べば、差し戻しを避けられます。
+        </p>
+      </section>
+
+      <!-- Shooting tips -->
+      <section class="section section--tint" id="tips" aria-labelledby="tips-title">
+        <p class="eyebrow">撮影のコツ</p>
+        <h2 id="tips-title">スマホのセルフィーでも合格できます。コツはこちら</h2>
+        <ul class="tips">
+          <li><strong>帽子・頭巾なし</strong>：宗教上の例外を除き、帽子やスカーフは外しましょう。髪が眉や耳にかからないように。</li>
+          <li><strong>耳と肩を見せる</strong>：髪を耳の後ろに。襟元がきれいだとAIの切り抜きもきれいになります。</li>
+          <li><strong>アクセサリーなし</strong>：イヤリングやネックレスは撮り直しを求められる原因に。</li>
+          <li><strong>均一な光</strong>：窓を向いて撮影。上部からの光は目元に影を作ります。</li>
+          <li><strong>単色背景</strong>：壁など単色が最適。AIは散らかった背景も処理できますが、単色の方がよりきれいです。</li>
+          <li><strong>姿勢を正しく</strong>：カメラは目の高さ、肩は水平、自然な表情で。見上げ・見下ろしは避けましょう。</li>
+          <li><strong>眼鏡不可</strong>：2016年以降の米国パスポート規則では普通の眼鏡は不可。</li>
+        </ul>
+      </section>
+
+      <!-- プライバシー -->
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <p class="eyebrow">プライバシー</p>
+        <h2 id="privacy-title">写真が端末の外に出ることはありません</h2>
+        <p>
+          This tool runs the open-source u2netp portrait model (about 4.4MB) with onnxruntime-web inside your
+          browser's WebAssembly runtime. The model file downloads once; after that, decoding, background removal,
+          color replacement, resizing and print-sheet layout all happen on your machine. No image data is ever
+          sent to a server — there are no accounts, no watermarks and no limits.
+        </p>
+        <p>
+          You can verify this yourself in your browser's developer-tools Network panel: beyond the model and
+          runtime files, no upload requests occur while processing. Closing the page releases the photo from
+          memory. We still recommend avoiding shared public computers for documents with sensitive ID numbers.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">パスポート写真のよくある質問</h2>
+        <div class="faq">
+          <details open>
+            <summary>写真の背景を変えるには？</summary>
+            <p>
+              Upload a front-facing photo; the AI separates you from the background automatically. Then click
+              White, Blue or a custom color — the preview updates instantly. Download the single photo, or the
+              4×6 print sheet for drugstore printing.
+            </p>
+          </details>
+          <details>
+            <summary>米国パスポート写真のサイズは？</summary>
+            <p>
+              2×2 inches (51×51mm), head 1–1⅜ inches from hair top to chin, plain white background —
+              600×600 pixels at 300dpi. The same photo works for US visas, Green Card and N-400.
+            </p>
+          </details>
+          <details>
+            <summary>本当に無料？CVSとの違いは？</summary>
+            <p>
+              Free, no watermark, no sign-up. Drugstores charge about $16 to take the photo; here you make it
+              yourself and print the 4×6 sheet for roughly $0.35, cutting the copies apart yourself.
+            </p>
+          </details>
+          <details>
+            <summary>写真はアップロード・保存されますか？</summary>
+            <p>
+              No. 背景色 removal and composition run entirely in your browser. Photos never pass through
+              any server and are cleared from memory when you close the page.
+            </p>
+          </details>
+          <details>
+            <summary>結果を印刷するには？</summary>
+            <p>
+              "4×6印刷シートをダウンロード" produces a 1800×1200px image with your photo tiled in a grid.
+              Print it as a regular 4×6 photo at CVS, Walgreens or Walmart, then cut the photos apart —
+              far cheaper than paying for individual passport prints.
+            </p>
+          </details>
+          <details>
+            <summary>DV抽選の写真規定は？</summary>
+            <p>
+              600×600-pixel square JPEG under 240KB with the head taking 50–69% of the height.
+              The DV Lottery preset lays your portrait out to match these proportions.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="ecosystem" aria-labelledby="ecosystem-title">
+      <p class="eyebrow">Aixuno tool family</p>
+      <h2 id="ecosystem-title">他にも使える無料ツール</h2>
+      <p class="ecosystem__lead">All processed locally in your browser — no uploads, no sign-up.</p>
+      <div class="ecosystem__grid">
+        <a class="ecosystem-card" href="https://aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">MD</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Markdown Converter</h3>
+          <p>Turn AI answers &amp; Markdown into PDF / Word.</p>
+        </a>
+        <a class="ecosystem-card" href="https://image.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">IMG</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Batch Images</h3>
+          <p>Resize, compress, convert in bulk.</p>
+        </a>
+        <a class="ecosystem-card" href="https://compress.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">ZIP</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>File Compressor</h3>
+          <p>Video, audio, PDF, ZIP compression.</p>
+        </a>
+        <a class="ecosystem-card" href="https://pdf.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">PDF</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>PDF Tools</h3>
+          <p>Merge, split, compress, sign, OCR.</p>
+        </a>
+        <a class="ecosystem-card" href="https://bg.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">BG</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>AI 背景色 Remover</h3>
+          <p>One-click cutout, transparent PNG.</p>
+        </a>
+        <a class="ecosystem-card" href="https://scan.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">DOC</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>書類 Scanner</h3>
+          <p>Phone camera to clean scans, PDF.</p>
+        </a>
+        <a class="ecosystem-card" href="https://restore.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">FIX</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Photo Restoration</h3>
+          <p>Scratch removal, colorize, sharpen.</p>
+        </a>
+        <a class="ecosystem-card" href="https://watermark.aixuno.com/">
+          <span class="ecosystem-card__mark" aria-hidden="true">WM</span>
+          <span class="ecosystem-card__arrow" aria-hidden="true">→</span>
+          <h3>Watermark Remover</h3>
+          <p>Video and photo watermark removal.</p>
+        </a>
+        <a
+          class="ecosystem-card is-current"
+          href="https://idphoto.aixuno.com/"
+          aria-current="page"
+        >
+          <span class="ecosystem-card__mark" aria-hidden="true">ID</span>
+          <span class="ecosystem-card__now">Current</span>
+          <h3>Passport Photo Maker</h3>
+          <p>背景色, sizes, print sheets.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>© 2026 <a href="https://aixuno.com/">Aixuno</a> · パスポート写真メーカー</p>
+        <p class="site-footer__links">
+          <a href="https://bg.aixuno.com/">AI Cutout</a>
+          <a href="https://image.aixuno.com/">Image Tools</a>
+          <a href="https://aixuno.com/">Markdown Converter</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="../app.js?v=5"></script>
+  </body>
+</html>
