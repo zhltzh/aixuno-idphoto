@@ -1,6 +1,8 @@
 # Aixuno ID Photo — Free Passport & Visa Photo Maker
 
-> Free browser-based ID photo tool: upload a selfie, AI removes the background (u2netp via onnxruntime-web WASM), pick a passport/visa format, switch background color (white, blue, red, transparent or custom), and export a single JPG or a 6-photo 4×2 print sheet at 300 dpi. 29 country-specific formats, 6 interface languages, GeoIP auto-selection, and deep links like ?size=dv_lottery to preselect a format. Nothing is uploaded — all processing is local.
+Free browser-based ID photo tool: upload a selfie, AI removes the background (u2netp via onnxruntime-web WASM), pick a passport/visa format, switch background color (white, blue, red, transparent or custom), and export a single JPG or a 6-photo 4×2 print sheet at 300 dpi. 29 country-specific formats, 6 interface languages, GeoIP auto-selection, and deep links like ?size=dv_lottery to preselect a format. Nothing is uploaded — all processing is local.
+
+> Full text of every page (24 pages): https://aixuno.com/llms-full.txt
 
 ## Site
 
