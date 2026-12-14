@@ -684,28 +684,10 @@
 
     <script type="module" src="app.js?v=5"></script>
 <script>
-/* 语言协商：中文/日/韩/法/德浏览器首次直达根时引导到对应语言版。
-   保护：爬虫不跳（SEO 稳定）；站内 referrer 不跳（用户手动切语言不循环）。 */
-(function () {
-  try {
-    var ua = navigator.userAgent;
-    if (/bot|crawler|spider|slurp|bingpreview|headless/i.test(ua)) return;
-    var ref = document.referrer || '';
-    if (ref.indexOf('idphoto.aixuno.com') > -1) return;
-    if (localStorage.getItem('idphoto-pref')) return;
-    var langs = (navigator.languages && navigator.languages.length)
-      ? navigator.languages
-      : [navigator.language || 'en'];
-    for (var i = 0; i < langs.length; i++) {
-      var l = String(langs[i] || '').toLowerCase();
-      if (l.indexOf('zh') === 0) { location.replace('/zh/'); return; }
-      if (l.indexOf('ja') === 0) { location.replace('/ja/'); return; }
-      if (l.indexOf('ko') === 0) { location.replace('/ko/'); return; }
-      if (l.indexOf('fr') === 0) { location.replace('/fr/'); return; }
-      if (l.indexOf('de') === 0) { location.replace('/de/'); return; }
-    }
-  } catch (e) {}
-})();
+/* 主站定位为海外英文旗舰站：根路径固定英文版，不做语言协商。
+   其他语言（/zh/ /ja/ /ko/ /fr/ /de/）通过页面上的语言切换链接直达。
+   （原协商脚本会把中文浏览器跳转到 /zh/，且 referrer 保护仍指向旧域名，
+   导致中文用户点 English 后被拉回中文版，无法切换。） */
 </script>
   </body>
 </html>
