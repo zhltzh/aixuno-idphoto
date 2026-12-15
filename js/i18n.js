@@ -7,6 +7,14 @@
  */
 
 export const I18N = {
+  ar: {
+    sizes: { india_oci: 'بطاقة OCI الهندية', mexico_carnet: 'المكسيك 4×4', brazil_3x4: 'البرازيل 3×4', russia_3x4: 'روسيا 3.5×4.5', custom: 'مخصص', custom_sub: 'بكسلاتك' },
+    groups: { common: 'شائع', intl: 'جوازات وتأشيرات', latam: 'أمريكا اللاتينية / روسيا' },
+    bgs: { white: 'خلفية بيضاء', blue: 'خلفية زرقاء', red: 'خلفية حمراء', custom: 'لون مخصص' },
+    ui: { custom: 'مخصص', progress: 'جارٍ المعالجة…', ready: 'تم', download: 'تنزيل', reset: 'إعادة تعيين' },
+    geo: { hint: (country) => `تم اختيار مقاس ${country} — يمكنك تغييره أدناه في أي وقت.`, fallback: 'اختر المقاس المناسب أدناه.' },
+  },
+
   en: {
     sizes: {
       one_inch: '1-inch', two_inch: '2-inch', small_one: 'Small 1-inch', big_one: 'Large 1-inch',
@@ -229,6 +237,7 @@ export const COUNTRY_PRESET = {
   BR: 'brazil_3x4',
   RU: 'russia_3x4',
   IN: 'india_passport',
+  SA: 'thailand_visa', AE: 'thailand_visa', QA: 'thailand_visa', KW: 'thailand_visa', BH: 'thailand_visa', OM: 'thailand_visa',
   CN: 'one_inch', HK: 'one_inch', MO: 'one_inch', TW: 'one_inch',
   SG: 'one_inch', MY: 'one_inch',
 };
@@ -240,6 +249,7 @@ export const COUNTRY_NAME = {
   PL: 'Poland', SE: 'Sweden', NO: 'Norway', DK: 'Denmark', FI: 'Finland', CZ: 'Czechia',
   JP: 'Japan', KR: 'Korea', TH: 'Thailand', VN: 'Vietnam', AU: 'Australia', NZ: 'New Zealand',
   PH: 'Philippines', MX: 'Mexico', BR: 'Brazil', RU: 'Russia',
+  SA: 'Saudi Arabia', AE: 'UAE', QA: 'Qatar', KW: 'Kuwait',
   CN: 'China', HK: 'Hong Kong', MO: 'Macau', TW: 'Taiwan', SG: 'Singapore', MY: 'Malaysia',
 };
 
