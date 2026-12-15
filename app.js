@@ -394,7 +394,9 @@ async function handleFile(file) {
     }
     if (detection && detection.score >= 0.5) {
       state.face = toFaceAnchor(detection);
-    } else if (detection && detection.score >= 0.25) {
+    } else if (detection && detection.score >= 0.2) {
+      // 低置信候选：宁放勿杀——回退轮廓估算正常出片（老版行为），
+      // 用户传真人被卡体验远差于偶尔放过一张海报脸
       state.face = estimateFace(cutout, state.bounds);
     } else if (detectorOk) {
       throw new Error(T.ui.no_face);
@@ -625,7 +627,7 @@ async function processBatch() {
         detOk = false;
       }
       if (det && det.score >= 0.5) item.face = toFaceAnchor(det);
-      else if (det && det.score >= 0.25) item.face = estimateFace(item.cutout, item.bounds);
+      else if (det && det.score >= 0.2) item.face = estimateFace(item.cutout, item.bounds);
       else if (detOk) throw new Error(T.ui.no_face);
       else item.face = estimateFace(item.cutout, item.bounds);
       item.status = 'done';

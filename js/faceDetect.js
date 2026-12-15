@@ -20,8 +20,8 @@
 import { ensureOrt } from './remover.js';
 
 const MODEL_URL = new URL('./public/models/yunet/yunet-v2.onnx', document.baseURI).href;
-const SCORE_THRESHOLD = 0.35; // 内部粗筛：低于此直接丢弃。最终放行/拦截由调用方三档决策
-const ACCEPT_SCORE = 0.5;     // ≥此值直接采用锚点；0.35-0.5 之间也返回（调用方决定是否降级）
+const SCORE_THRESHOLD = 0.1; // 内部粗筛：低于此丢弃。放行/拦截与锚点采用由 app.js 三档决策
+const ACCEPT_SCORE = 0.5;   // ≥此值建议直接采用锚点（app.js 侧决策线，双处保持一致）
 const INPUT_SIZE = 640; // 2023mar 导出为固定 640×640 输入（运行时报 Got 192 Expected: 640 证实）
 
 let sessionPromise = null;
