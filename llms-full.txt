@@ -1,13 +1,13 @@
 # Aixuno ID Photo — Full Site Text
 
-> Complete text of all pages on idphoto.aixuno.com (the free browser-based passport & visa photo maker). Summary version: https://idphoto.aixuno.com/llms.txt
+> Complete text of all pages on aixuno.com (the free browser-based passport & visa photo maker). Summary version: https://aixuno.com/llms.txt
 
 
 ---
 
 ## Home — Free Passport Photo Maker (EN)
 
-URL: https://idphoto.aixuno.com/
+URL: https://aixuno.com/
 
 Skip to the photo maker 
 
@@ -350,7 +350,7 @@ Background, sizes, print sheets.
 
 ## 主页 — 免费证件照制作 (ZH)
 
-URL: https://idphoto.aixuno.com/zh/
+URL: https://aixuno.com/zh/
 
 跳到证件照制作 
 
@@ -640,7 +640,7 @@ AI 回答、Markdown 转 PDF / Word / 图片。
 
 ## US Passport Photo — 2×2 Inches
 
-URL: https://idphoto.aixuno.com/passport-photo/
+URL: https://aixuno.com/passport-photo/
 
 Skip to content 
 
@@ -720,7 +720,7 @@ Largely yes (white background, no pacifier), but babies may lie on a white blank
 
 ## DV Lottery Photo — 600×600 Pixels
 
-URL: https://idphoto.aixuno.com/dv-lottery-photo/
+URL: https://aixuno.com/dv-lottery-photo/
 
 Skip to content 
 
@@ -796,7 +796,7 @@ The official entry form validates dimensions at upload, but head ratio and recen
 
 ## China Visa Photo — 33×48mm
 
-URL: https://idphoto.aixuno.com/visa-photo/china/
+URL: https://aixuno.com/visa-photo/china/
 
 Skip to content 
 
@@ -868,7 +868,7 @@ Within 6 months, matching your current appearance — beards, hair changes and g
 
 ## Schengen Visa Photo — 35×45mm
 
-URL: https://idphoto.aixuno.com/visa-photo/schengen/
+URL: https://aixuno.com/visa-photo/schengen/
 
 Skip to content 
 
@@ -942,7 +942,7 @@ Children under 10 have relaxed head-height tolerance, but the size and backgroun
 
 ## UK Passport Photo — 35×45mm
 
-URL: https://idphoto.aixuno.com/visa-photo/uk/
+URL: https://aixuno.com/visa-photo/uk/
 
 Skip to content 
 
@@ -1006,7 +1006,7 @@ Plain cream, white or light grey. Dark or patterned backgrounds are rejected.
 
 ## Canada Passport Photo — 50×70mm
 
-URL: https://idphoto.aixuno.com/visa-photo/canada/
+URL: https://aixuno.com/visa-photo/canada/
 
 Skip to content 
 
@@ -1069,7 +1069,7 @@ At least 420×560 pixels, JPEG, under 4MB. The maker outputs 591×827px at 300dp
 
 ## Japan Visa Photo — 45×45mm
 
-URL: https://idphoto.aixuno.com/visa-photo/japan/
+URL: https://aixuno.com/visa-photo/japan/
 
 Skip to content 
 
@@ -1132,7 +1132,7 @@ Plain white. Light gray or blue are not accepted for Japanese applications.
 
 ## India Visa & Passport Photo
 
-URL: https://idphoto.aixuno.com/visa-photo/india/
+URL: https://aixuno.com/visa-photo/india/
 
 Skip to content 
 
@@ -1195,7 +1195,7 @@ Yes, same formats; photos of infants may be taken lying on a white sheet with ey
 
 ## Korea Visa Photo — 35×45mm
 
-URL: https://idphoto.aixuno.com/visa-photo/korea/
+URL: https://aixuno.com/visa-photo/korea/
 
 Skip to content 
 
@@ -1258,7 +1258,7 @@ Yes — religious head coverings are accepted with the full face from chin to cr
 
 ## Thailand Visa Photo — 40×60mm
 
-URL: https://idphoto.aixuno.com/visa-photo/thailand/
+URL: https://aixuno.com/visa-photo/thailand/
 
 Skip to content 
 
@@ -1319,7 +1319,7 @@ It is close but not the same format (35×45 vs 40×60) — export the Thai size 
 
 ## Vietnam Visa Photo — 40×60mm
 
-URL: https://idphoto.aixuno.com/visa-photo/vietnam/
+URL: https://aixuno.com/visa-photo/vietnam/
 
 Skip to content 
 
@@ -1382,7 +1382,7 @@ No — Vietnamese applications are strict: photos with glasses are rejected. Rem
 
 ## Australia Visa Photo — 35×45mm
 
-URL: https://idphoto.aixuno.com/visa-photo/australia/
+URL: https://aixuno.com/visa-photo/australia/
 
 Skip to content 
 
@@ -1445,7 +1445,7 @@ Yes on a plain white sheet with eyes open; head-ratio tolerances are relaxed for
 
 ## Philippines ID Photo — 1×1 Inch
 
-URL: https://idphoto.aixuno.com/visa-photo/philippines/
+URL: https://aixuno.com/visa-photo/philippines/
 
 Skip to content 
 
@@ -1506,7 +1506,7 @@ Typically 35×45mm — same as the passport format preset.
 
 ## 2×2 Photo — The US Standard
 
-URL: https://idphoto.aixuno.com/2x2-photo/
+URL: https://aixuno.com/2x2-photo/
 
 Skip to content 
 
@@ -1570,7 +1570,7 @@ US passport, US visa (DS-160), Green Card, N-400 naturalization, DV Lottery (dig
 
 ## Passport Photo Sizes — Every Country
 
-URL: https://idphoto.aixuno.com/passport-photo-size/
+URL: https://aixuno.com/passport-photo-size/
 
 Skip to content 
 
@@ -1654,7 +1654,7 @@ Often yes within the same format: one 2×2 covers all US applications; one 35×4
 
 ## 美国签证照片 — 2×2 英寸 (ZH)
 
-URL: https://idphoto.aixuno.com/zh/visa-photo/usa/
+URL: https://aixuno.com/zh/visa-photo/usa/
 
 跳到主要内容 
 
@@ -1730,7 +1730,7 @@ DS-160 在线提交电子版即可；面签时建议带 1 张 2×2 打印版备�
 
 ## 申根签证照片 — 35×45mm (ZH)
 
-URL: https://idphoto.aixuno.com/zh/visa-photo/schengen/
+URL: https://aixuno.com/zh/visa-photo/schengen/
 
 跳到主要内容 
 
@@ -1800,7 +1800,7 @@ URL: https://idphoto.aixuno.com/zh/visa-photo/schengen/
 
 ## 日本签证照片 — 45×45mm (ZH)
 
-URL: https://idphoto.aixuno.com/zh/visa-photo/japan/
+URL: https://aixuno.com/zh/visa-photo/japan/
 
 跳到主要内容 
 
@@ -1866,7 +1866,7 @@ URL: https://idphoto.aixuno.com/zh/visa-photo/japan/
 
 ## 韩国签证照片 — 35×45mm (ZH)
 
-URL: https://idphoto.aixuno.com/zh/visa-photo/korea/
+URL: https://aixuno.com/zh/visa-photo/korea/
 
 跳到主要内容 
 
@@ -1931,7 +1931,7 @@ URL: https://idphoto.aixuno.com/zh/visa-photo/korea/
 
 ## 澳大利亚签证照片 — 35×45mm (ZH)
 
-URL: https://idphoto.aixuno.com/zh/visa-photo/australia/
+URL: https://aixuno.com/zh/visa-photo/australia/
 
 跳到主要内容 
 
@@ -1992,7 +1992,7 @@ ImmiAccount 在线申请上传电子版（600×800px 以上 JPEG，5MB 内），
 
 ## 加拿大签证照片 — 50×70mm (ZH)
 
-URL: https://idphoto.aixuno.com/zh/visa-photo/canada/
+URL: https://aixuno.com/zh/visa-photo/canada/
 
 跳到主要内容 
 
@@ -2051,7 +2051,7 @@ URL: https://idphoto.aixuno.com/zh/visa-photo/canada/
 
 ## 签证/证件照尺寸对照表 (ZH)
 
-URL: https://idphoto.aixuno.com/zh/passport-photo-size/
+URL: https://aixuno.com/zh/passport-photo-size/
 
 跳到主要内容 
 
