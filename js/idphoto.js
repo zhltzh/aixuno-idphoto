@@ -45,7 +45,21 @@ export const SIZES = {
   vietnam_visa: { width: 472, height: 709, label: '越南签证', mm: '40×60mm', face: { eye: 0.35, chin: 0.72 } },
   australia: { width: 413, height: 531, label: '澳大利亚', mm: '35×45mm', face: { eye: 0.37, chin: 0.78 } },
   philippines: { width: 300, height: 300, label: '菲律宾', mm: '25×25mm', face: { eye: 0.36, chin: 0.76 } },
-};
+
+  // 国际特型规格（300dpi 换算；face 参数：眼睛/下巴占画面高度比例）
+  it_ci: { width: 531, height: 591, label: '意大利CI', mm: '45×50mm', face: { eye: 0.36, chin: 0.74 } },
+  es_dni: { width: 378, height: 307, label: '西班牙DNI', mm: '32×26mm', face: { eye: 0.40, chin: 0.78 } },
+  at_sq: { width: 531, height: 531, label: '奥地利', mm: '45×45mm', face: { eye: 0.36, chin: 0.76 } },
+  gr_id: { width: 472, height: 709, label: '希腊', mm: '40×60mm', face: { eye: 0.35, chin: 0.72 } },
+  co_45: { width: 472, height: 591, label: '哥伦比亚', mm: '40×50mm', face: { eye: 0.36, chin: 0.74 } },
+  my_kad: { width: 295, height: 378, label: '马来MyKad', mm: '25×32mm', face: { eye: 0.37, chin: 0.76 } },
+  bd_nid: { width: 295, height: 378, label: '孟加拉NID', mm: '25×32mm', face: { eye: 0.37, chin: 0.76 } },
+  tr_bio: { width: 591, height: 709, label: '土耳其', mm: '50×60mm', face: { eye: 0.35, chin: 0.72 } },
+  india_oci: { width: 600, height: 600, label: '印度OCI卡', mm: '51×51mm', face: { eye: 0.32, chin: 0.66 } },
+  india_visa_digital: { width: 600, height: 600, label: '印度电子签', mm: 'Digital 600×600', face: { eye: 0.32, chin: 0.66 } },
+  mexico_carnet: { width: 472, height: 472, label: '墨西哥证件4×4', mm: '4×4cm', face: { eye: 0.34, chin: 0.70 } },
+  brazil_3x4: { width: 354, height: 472, label: '巴西3×4', mm: '3×4cm', face: { eye: 0.36, chin: 0.75 } },
+  russia_3x4: { width: 354, height: 472, label: '俄罗斯3.5×4.5', mm: '35×45mm', face: { eye: 0.36, chin: 0.76 } },};
 
 /** 规格分组，UI 按组渲染 chips，避免 13 个规格挤成一片 */
 export const SIZE_GROUPS = [
@@ -57,7 +71,9 @@ export const SIZE_GROUPS = [
     'japan_passport', 'japan_visa_sq', 'korea_visa', 'india_passport',
     'thailand_visa', 'vietnam_visa', 'australia', 'philippines',
   ] },
-];
+  { key: 'latam', label: '拉美/俄罗斯', items: ['mexico_carnet', 'brazil_3x4', 'russia_3x4'] },
+  { key: 'eu', label: '欧洲特型', items: ['it_ci', 'es_dni', 'at_sq', 'gr_id', 'co_45'] },
+  { key: 'seasia', label: '东南亚/中东', items: ['my_kad', 'bd_nid', 'tr_bio', 'india_oci', 'india_visa_digital'] },];
 
 export const BG_COLORS = {
   white: { rgb: [255, 255, 255], label: '白底' },
