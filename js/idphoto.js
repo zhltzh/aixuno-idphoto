@@ -10,6 +10,12 @@
  *        另支持 5 寸相纸（2×2）与 A4（按 10mm 边距自动排）
  */
 
+/**
+ * 各国构图参数 face: {eye, chin}（照片高度百分比，眼线/下巴位置）
+ * 由官方头高（头顶→下巴）范围中值 + 顶部留白换算：
+ *   chin = 顶部留白 + 头高；eye = 顶部留白 + 0.42×头高（成人眼线在头内位置）
+ * 未标注的规格使用默认构图（眼 38% / 下巴 72%）
+ */
 export const SIZES = {
   // 常用
   one_inch: { width: 295, height: 413, label: '一寸', mm: '25×35mm' },
@@ -22,23 +28,23 @@ export const SIZES = {
   teacher_cert: { width: 295, height: 413, label: '教师资格证', mm: '25×35mm' },
   student_id: { width: 260, height: 378, label: '学生证', mm: '22×32mm' },
   // 签证
-  passport: { width: 390, height: 567, label: '护照/签证', mm: '33×48mm' },
-  us_visa: { width: 600, height: 600, label: '美国签证', mm: '51×51mm' },
-  japan_visa: { width: 413, height: 531, label: '日本签证', mm: '35×45mm' },
-  schengen_visa: { width: 413, height: 531, label: '申根签证', mm: '35×45mm' },
+  passport: { width: 390, height: 567, label: '护照/签证', mm: '33×48mm', face: { eye: 0.37, chin: 0.73 } },
+  us_visa: { width: 600, height: 600, label: '美国签证', mm: '51×51mm', face: { eye: 0.32, chin: 0.66 } },
+  japan_visa: { width: 413, height: 531, label: '日本签证', mm: '35×45mm', face: { eye: 0.36, chin: 0.77 } },
+  schengen_visa: { width: 413, height: 531, label: '申根签证', mm: '35×45mm', face: { eye: 0.37, chin: 0.78 } },
   hk_macau: { width: 413, height: 531, label: '港澳通行证', mm: '33×48mm' },
   // 国际护照/签证（像素按 300dpi 换算）
-  dv_lottery: { width: 600, height: 600, label: '绿卡抽签', mm: '600×600px' },
-  canada: { width: 591, height: 827, label: '加拿大', mm: '50×70mm' },
-  uk_passport: { width: 413, height: 531, label: '英国护照', mm: '35×45mm' },
-  india_passport: { width: 413, height: 413, label: '印度护照', mm: '35×35mm' },
-  japan_passport: { width: 413, height: 531, label: '日本护照', mm: '35×45mm' },
-  japan_visa_sq: { width: 531, height: 531, label: '日本签证', mm: '45×45mm' },
-  korea_visa: { width: 413, height: 531, label: '韩国签证', mm: '35×45mm' },
-  thailand_visa: { width: 472, height: 709, label: '泰国签证', mm: '40×60mm' },
-  vietnam_visa: { width: 472, height: 709, label: '越南签证', mm: '40×60mm' },
-  australia: { width: 413, height: 531, label: '澳大利亚', mm: '35×45mm' },
-  philippines: { width: 300, height: 300, label: '菲律宾', mm: '25×25mm' },
+  dv_lottery: { width: 600, height: 600, label: '绿卡抽签', mm: '600×600px', face: { eye: 0.32, chin: 0.66 } },
+  canada: { width: 591, height: 827, label: '加拿大', mm: '50×70mm', face: { eye: 0.32, chin: 0.60 } },
+  uk_passport: { width: 413, height: 531, label: '英国护照', mm: '35×45mm', face: { eye: 0.37, chin: 0.78 } },
+  india_passport: { width: 413, height: 413, label: '印度护照', mm: '35×35mm', face: { eye: 0.31, chin: 0.60 } },
+  japan_passport: { width: 413, height: 531, label: '日本护照', mm: '35×45mm', face: { eye: 0.36, chin: 0.80 } },
+  japan_visa_sq: { width: 531, height: 531, label: '日本签证', mm: '45×45mm', face: { eye: 0.36, chin: 0.78 } },
+  korea_visa: { width: 413, height: 531, label: '韩国签证', mm: '35×45mm', face: { eye: 0.36, chin: 0.75 } },
+  thailand_visa: { width: 472, height: 709, label: '泰国签证', mm: '40×60mm', face: { eye: 0.35, chin: 0.72 } },
+  vietnam_visa: { width: 472, height: 709, label: '越南签证', mm: '40×60mm', face: { eye: 0.35, chin: 0.72 } },
+  australia: { width: 413, height: 531, label: '澳大利亚', mm: '35×45mm', face: { eye: 0.37, chin: 0.78 } },
+  philippines: { width: 300, height: 300, label: '菲律宾', mm: '25×25mm', face: { eye: 0.36, chin: 0.76 } },
 };
 
 /** 规格分组，UI 按组渲染 chips，避免 13 个规格挤成一片 */
@@ -183,7 +189,13 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
   const targetW = size.width;
   const targetH = size.height;
 
-  // 人脸对齐：眼睛压到 38% 高度、下巴压到 72% 高度，水平按头中心居中
+  // 构图比例：各规格可带 face: {eye, chin}（照片高度百分比），
+  // 按各国官方头高范围换算（头顶留白 + 头高 ⇒ 眼线/下巴位置）；
+  // 未定义的规格沿用默认（眼 38% / 下巴 72%，等效头高约 62%）
+  const eyeRatio = (size.face && size.face.eye) || FACE_EYE_RATIO;
+  const chinRatio = (size.face && size.face.chin) || FACE_CHIN_RATIO;
+
+  // 人脸对齐：眼睛压到 eyeRatio 高度、下巴压到 chinRatio 高度，水平按双眼中心居中
   // 微调偏移在（缩放后的）人脸对齐结果上叠加，所以「人脸对齐 + 滑块」不会互相打架
   const useFace = face && face.chinY > face.eyeY + 1;
   let scale;
@@ -192,9 +204,9 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
 
   if (useFace) {
     const faceH = face.chinY - face.eyeY;
-    scale = (targetH * (FACE_CHIN_RATIO - FACE_EYE_RATIO)) / faceH * zoom;
+    scale = (targetH * (chinRatio - eyeRatio)) / faceH * zoom;
     pasteX = Math.round(targetW / 2 - (face.centerX - box.x) * scale + targetW * offsetX);
-    pasteY = Math.round(targetH * FACE_EYE_RATIO - (face.eyeY - box.y) * scale + targetH * offsetY);
+    pasteY = Math.round(targetH * eyeRatio - (face.eyeY - box.y) * scale + targetH * offsetY);
   } else {
     // 回退：人像高度 = 目标高度 × 0.75 × 缩放，水平居中，顶部留 8%
     const newH = targetH * PERSON_HEIGHT_RATIO * zoom;

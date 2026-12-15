@@ -21,6 +21,9 @@ export const I18N = {
     bgs: { white: 'White', blue: 'Blue', red: 'Red', custom: 'Custom color' },
     papers: { six: '4×6 print', five: '5-inch paper', a4: 'A4 sheet' },
     ui: {
+      no_face: 'No face detected. Please upload a clear, front-facing photo of a person.',
+      e_format: 'Please upload a photo in JPG, PNG or WebP format.',
+      e_size: 'Photo exceeds the {max}MB limit, please compress it first.',
       custom: 'Custom', progress: 'Processing…', ready: 'Ready',
       reset: 'Reset', restart: 'Start over',
       downloadSingle: 'Download photo', downloadLayout: 'Download print sheet',
@@ -47,6 +50,9 @@ export const I18N = {
     bgs: { white: '白底', blue: '蓝底', red: '红底', custom: '自定义颜色' },
     papers: { six: '6寸相纸', five: '5寸相纸', a4: 'A4纸' },
     ui: {
+      no_face: '未检测到人脸：请上传包含人脸的清晰正面照片',
+      e_format: '请上传 JPG、PNG 或 WebP 格式的照片',
+      e_size: '照片不能超过 {max}MB，请压缩后再上传',
       custom: '自定义', progress: '正在处理…', ready: '完成',
       reset: '重置', restart: '重新开始',
       downloadSingle: '下载证件照', downloadLayout: '下载排版打印版',
@@ -73,6 +79,9 @@ export const I18N = {
     bgs: { white: '白背景', blue: '青背景', red: '赤背景', custom: '自由色' },
     papers: { six: '6インチ台紙', five: '5インチ台紙', a4: 'A4用紙' },
     ui: {
+      no_face: '顔が検出されませんでした。人物が写った鮮明な正面の写真をアップロードしてください。',
+      e_format: 'JPG・PNG・WebP 形式の写真をアップロードしてください。',
+      e_size: `写真が {max}MB を超えています。圧縮してからアップロードしてください。`,
       custom: 'カスタム', progress: '処理中…', ready: '完了',
       reset: 'リセット', restart: '最初から',
       downloadSingle: '証明写真を保存', downloadLayout: '印刷用を保存',
@@ -99,6 +108,9 @@ export const I18N = {
     bgs: { white: '흰 배경', blue: '파란 배경', red: '빨간 배경', custom: '사용자 색' },
     papers: { six: '6인치 인화지', five: '5인치 인화지', a4: 'A4 용지' },
     ui: {
+      no_face: '얼굴이 감지되지 않았습니다. 인물이 잘 보이는 정면 사진을 업로드해 주세요.',
+      e_format: 'JPG, PNG 또는 WebP 형식의 사진을 업로드해 주세요.',
+      e_size: `사진이 {max}MB를 초과합니다. 압축 후 다시 시도해 주세요.`,
       custom: '사용자 지정', progress: '처리 중…', ready: '완료',
       reset: '초기화', restart: '처음으로',
       downloadSingle: '사진 저장', downloadLayout: '인쇄용 저장',
@@ -125,6 +137,9 @@ export const I18N = {
     bgs: { white: 'Fond blanc', blue: 'Fond bleu', red: 'Fond rouge', custom: 'Couleur libre' },
     papers: { six: 'Tirage 4×6', five: 'Papier 5 pouces', a4: 'Feuille A4' },
     ui: {
+      no_face: "Aucun visage détecté. Veuillez télécharger une photo frontale nette d'une personne.",
+      e_format: "Veuillez télécharger une photo au format JPG, PNG ou WebP.",
+      e_size: `La photo dépasse {max} Mo, veuillez la compresser d'abord.`,
       custom: 'Personnalisé', progress: 'Traitement…', ready: 'Terminé',
       reset: 'Réinitialiser', restart: 'Recommencer',
       downloadSingle: 'Télécharger la photo', downloadLayout: 'Télécharger la planche',
@@ -151,6 +166,9 @@ export const I18N = {
     bgs: { white: 'Weißer Hintergrund', blue: 'Blauer Hintergrund', red: 'Roter Hintergrund', custom: 'Eigene Farbe' },
     papers: { six: '4×6-Abzug', five: '5-Zoll-Papier', a4: 'A4-Blatt' },
     ui: {
+      no_face: 'Kein Gesicht erkannt. Bitte laden Sie ein klares Frontfoto einer Person hoch.',
+      e_format: 'Bitte laden Sie ein Foto im JPG-, PNG- oder WebP-Format hoch.',
+      e_size: `Das Foto überschreitet {max}MB, bitte zuerst komprimieren.`,
       custom: 'Benutzerdefiniert', progress: 'Verarbeitung…', ready: 'Fertig',
       reset: 'Zurücksetzen', restart: 'Neu beginnen',
       downloadSingle: 'Foto herunterladen', downloadLayout: 'Druckbogen herunterladen',

@@ -1,5 +1,6 @@
 import { segment, friendlyMessage } from './js/remover.js';
 import { estimateFace } from './js/face.js';
+import { detectFace, toFaceAnchor } from './js/faceDetect.js';
 import {
   SIZES,
   SIZE_GROUPS,
@@ -337,11 +338,11 @@ async function handleFile(file) {
   if (!file) return;
 
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-    showStatus('error', '请上传 JPG、PNG 或 WebP 格式的照片');
+    showStatus('error', T.ui.e_format);
     return;
   }
   if (file.size > MAX_FILE_MB * 1024 * 1024) {
-    showStatus('error', `照片不能超过 ${MAX_FILE_MB}MB，请压缩后再上传`);
+    showStatus('error', T.ui.e_size.replace('{max}', String(MAX_FILE_MB)));
     return;
   }
   if (state.busy) return;
@@ -359,8 +360,22 @@ async function handleFile(file) {
     state.cutout = cutout;
     // 边界框只算一次，之后拖动滑块直接复用
     state.bounds = findAlphaBounds(cutout);
-    // 人脸锚点同样只估一次；失败时为 null，compose 自动退回边界框方案
-    state.face = estimateFace(cutout, state.bounds);
+    // 人脸锚点：优先 YuNet 真实检测（双眼/脸框，232KB 模型），全身照也能按脸正确定位；
+    // 模型正常返回 0 张脸 → 明确拦截提示；模型加载失败（网络）→ 回退轮廓估算，不阻塞
+    let detection = null;
+    let detectorOk = true;
+    try {
+      detection = await detectFace(cutout, (text) => showStatus('busy', text));
+    } catch (err) {
+      detectorOk = false;
+    }
+    if (detection) {
+      state.face = toFaceAnchor(detection);
+    } else if (detectorOk) {
+      throw new Error(T.ui.no_face);
+    } else {
+      state.face = estimateFace(cutout, state.bounds);
+    }
     // 换新照片重置微调与美颜
     state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
     state.beauty = { enabled: false, strength: 0 };
@@ -371,6 +386,8 @@ async function handleFile(file) {
     showStatus('busy', '正在生成证件照…');
     el.progress.hidden = true;
     el.result.hidden = false;
+    // 生成后把结果面板滚入视野：控制面板（规格/底色/微调）就在结果旁，不再"藏"着
+    el.result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     el.backToBatch.hidden = state.batch.length === 0;
     render();
   } catch (err) {
@@ -558,8 +575,18 @@ async function processBatch() {
     try {
       item.cutout = await segment(item.file);
       item.bounds = findAlphaBounds(item.cutout);
-      if (!item.bounds) throw new Error('未检测到人像');
-      item.face = estimateFace(item.cutout, item.bounds);
+      if (!item.bounds) throw new Error(T.ui.no_face);
+      // 批量同样用真实人脸检测：非人物照片标失败而非产出错误构图
+      let det = null;
+      let detOk = true;
+      try {
+        det = await detectFace(item.cutout);
+      } catch (e) {
+        detOk = false;
+      }
+      if (det) item.face = toFaceAnchor(det);
+      else if (detOk) throw new Error(T.ui.no_face);
+      else item.face = estimateFace(item.cutout, item.bounds);
       item.status = 'done';
     } catch (err) {
       item.status = 'error';
