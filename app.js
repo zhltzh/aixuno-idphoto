@@ -360,17 +360,42 @@ async function handleFile(file) {
     state.cutout = cutout;
     // 边界框只算一次，之后拖动滑块直接复用
     state.bounds = findAlphaBounds(cutout);
-    // 人脸锚点：优先 YuNet 真实检测（双眼/脸框，232KB 模型），全身照也能按脸正确定位；
-    // 模型正常返回 0 张脸 → 明确拦截提示；模型加载失败（网络）→ 回退轮廓估算，不阻塞
+    // 人脸锚点：优先 YuNet 真实检测。**在原图上检测**（非抠图）——抠图可能吃掉
+    // 脸缘/把帽子与脸粘连，原图上下文完整、检出率高得多；结果按
+    // cutout/原图 缩放比映射到合成坐标系。
+    // 三档决策（修复正常照片被误拦）：
+    //   score ≥ 0.5  → 用真实锚点（双眼+脸框）
+    //   0.25 ≤ score < 0.5 → 检测不确定：回退轮廓估算（老行为），不拦截
+    //   score < 0.25 或模型无结果 → 判定非人物照片，明确提示
+    // 模型/运行库加载失败（网络）→ 同样回退轮廓估算，绝不阻塞
     let detection = null;
     let detectorOk = true;
     try {
-      detection = await detectFace(cutout, (text) => showStatus('busy', text));
+      showStatus('busy', '正在检测人脸…');
+      const bmp = await createImageBitmap(file);
+      const origCanvas = document.createElement('canvas');
+      origCanvas.width = bmp.width;
+      origCanvas.height = bmp.height;
+      origCanvas.getContext('2d').drawImage(bmp, 0, 0);
+      bmp.close();
+      detection = await detectFace(origCanvas, (text) => showStatus('busy', text));
+      if (detection) {
+        // 原图坐标 → cutout 坐标（两者等比）
+        const k = cutout.width / origCanvas.width;
+        detection = {
+          ...detection,
+          box: { x: detection.box.x * k, y: detection.box.y * k, w: detection.box.w * k, h: detection.box.h * k },
+          rightEye: { x: detection.rightEye.x * k, y: detection.rightEye.y * k },
+          leftEye: { x: detection.leftEye.x * k, y: detection.leftEye.y * k },
+        };
+      }
     } catch (err) {
       detectorOk = false;
     }
-    if (detection) {
+    if (detection && detection.score >= 0.5) {
       state.face = toFaceAnchor(detection);
+    } else if (detection && detection.score >= 0.25) {
+      state.face = estimateFace(cutout, state.bounds);
     } else if (detectorOk) {
       throw new Error(T.ui.no_face);
     } else {
@@ -576,15 +601,31 @@ async function processBatch() {
       item.cutout = await segment(item.file);
       item.bounds = findAlphaBounds(item.cutout);
       if (!item.bounds) throw new Error(T.ui.no_face);
-      // 批量同样用真实人脸检测：非人物照片标失败而非产出错误构图
+      // 批量同样在原图上做真实人脸检测 + 三档决策（单张同款逻辑）
       let det = null;
       let detOk = true;
       try {
-        det = await detectFace(item.cutout);
+        const bmp = await createImageBitmap(item.file);
+        const oc = document.createElement('canvas');
+        oc.width = bmp.width;
+        oc.height = bmp.height;
+        oc.getContext('2d').drawImage(bmp, 0, 0);
+        bmp.close();
+        det = await detectFace(oc);
+        if (det) {
+          const k = item.cutout.width / oc.width;
+          det = {
+            ...det,
+            box: { x: det.box.x * k, y: det.box.y * k, w: det.box.w * k, h: det.box.h * k },
+            rightEye: { x: det.rightEye.x * k, y: det.rightEye.y * k },
+            leftEye: { x: det.leftEye.x * k, y: det.leftEye.y * k },
+          };
+        }
       } catch (e) {
         detOk = false;
       }
-      if (det) item.face = toFaceAnchor(det);
+      if (det && det.score >= 0.5) item.face = toFaceAnchor(det);
+      else if (det && det.score >= 0.25) item.face = estimateFace(item.cutout, item.bounds);
       else if (detOk) throw new Error(T.ui.no_face);
       else item.face = estimateFace(item.cutout, item.bounds);
       item.status = 'done';

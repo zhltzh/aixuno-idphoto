@@ -20,7 +20,8 @@
 import { ensureOrt } from './remover.js';
 
 const MODEL_URL = new URL('./public/models/yunet/yunet-v2.onnx', document.baseURI).href;
-const SCORE_THRESHOLD = 0.6;
+const SCORE_THRESHOLD = 0.35; // 内部粗筛：低于此直接丢弃。最终放行/拦截由调用方三档决策
+const ACCEPT_SCORE = 0.5;     // ≥此值直接采用锚点；0.35-0.5 之间也返回（调用方决定是否降级）
 const INPUT_SIZE = 640; // 2023mar 导出为固定 640×640 输入（运行时报 Got 192 Expected: 640 证实）
 
 let sessionPromise = null;
@@ -71,11 +72,14 @@ function flattenToGray(cutout) {
 export async function detectFace(cutout, onStatus) {
   const { ort, session } = await ensureSession(onStatus);
 
-  // 两尺度检测：640 覆盖常规自拍/半身（人脸占画面 15%+）；
-  // 无结果再用 1280 网格加密跑一遍，救回"整卷合影/远景/老照片"里的小脸
-  //（模型为动态尺寸输入，代价仅约 0.3s）。仍无结果才判"没有人脸"。
-  return (await runInference(ort, session, cutout, INPUT_SIZE))
-    || (await runInference(ort, session, cutout, INPUT_SIZE * 2));
+  // 两尺度检测并取最高分：640 覆盖常规自拍/半身；1280 网格加密救回
+  // 合影/远景/小脸（模型为动态尺寸输入，代价约 0.3s）。
+  // 之前"640 无结果才跑 1280"会漏掉 640 尺度低分（0.4x）但 1280 高分的情况。
+  const a = await runInference(ort, session, cutout, INPUT_SIZE);
+  const b = await runInference(ort, session, cutout, INPUT_SIZE * 2);
+  if (!a) return b;
+  if (!b) return a;
+  return a.score >= b.score ? a : b;
 }
 
 async function runInference(ort, session, cutout, size) {
