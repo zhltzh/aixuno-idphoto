@@ -199,14 +199,14 @@
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Dans votre navigateur · Sans inscription · Illimité</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Traitement dans votre navigateur · Sans inscription · Aucun envoi · Gratuit à vie</p>
         <h1>Gratuit — IA<br /><span class="grad">Photo Passeport</span></h1>
         <p class="hero__lead">
           Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
           correct size for 15+ countries. Export a single file or a 4×6 print sheet for drugstore printing.
           Everything is processed locally; your photo never leaves your device.
         </p>
-        <p class="hero__meta">US 2×2 · DV Lottery · Schengen 35×45 · Canada · Japon · Fond blanc/bleu</p>
+        <p class="hero__meta">35×45 · Schengen · Canada 50×70 · 29 formats</p>
       </section>
 
       <section class="tool wrap" id="tool" aria-label="Passport photo maker">
@@ -333,70 +333,13 @@
             </div>
 
             <div class="control">
-              <h2 class="control__title">Fond</h2>
-              <div class="swatches" id="bg-list"></div>
-              <input type="color" id="bg-custom" value="#438edb" aria-label="Couleur de fond personnalisée" />
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">Retouche</h2>
-              <label class="switch">
-                <input type="checkbox" id="beauty-toggle" />
-                <span>Lissage léger + éclaircissement</span>
-              </label>
-              <div class="slider-row">
-                <label for="beauty-strength">Intensité</label>
-                <input
-                  type="range"
-                  id="beauty-strength"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value="0"
-                  aria-label="Retouche strength"
-                />
-                <output id="beauty-strength-value" for="beauty-strength">0</output>
-              </div>
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">Planche d'impression</h2>
-              <div class="chips" id="paper-list"></div>
-            </div>
-
-            <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                Télécharger la photo
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                Planche 4×6
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                ZIP multi-formats
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                Retour à la liste
-              </button>
-              <button type="button" class="button button--ghost" id="restart">Re-charger</button>
-            </div>
-            <p class="actions__note">Changing size or background only re-composes — no re-cutout needed.</p>
-          </div>
-
-          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
-            <h2 id="batch-title">Exporter plusieurs formats</h2>
-            <p class="batch-dialog__lead">Pick the sizes you need; a ZIP is generated with the current background.</p>
-            <div class="batch-options" id="batch-options"></div>
-            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
-            <div class="dialog-actions">
-              <button type="button" class="button button--ghost" id="batch-cancel">Annuler</button>
-              <button type="button" class="button button--primary" id="batch-confirm">Créer le ZIP</button>
-            </div>
-          </dialog>
+              <h2 id="bg-title">Quelle couleur de fond choisir ?</h2>
+        <div class="cards">
+          <article class="card"><h3>Blanc</h3><p>Le fond blanc est la norme pour presque tous les passeports et visas — France, Schengen, Canada et États-Unis l'exigent. En cas de doute, choisissez le blanc.</p></article>
+          <article class="card"><h3>Gris clair</h3><p>Certaines administrations françaises et le Schengen acceptent aussi un gris très clair. Le blanc reste la valeur sûre.</p></article>
+          <article class="card"><h3>Personnalisé</h3><p>Exigences rares (gris clair, crème) ou gabarits internes — toute couleur exacte via le sélecteur.</p></article>
         </div>
-
-        <noscript>
-          <p class="panel status">This tool needs JavaScript and WebAssembly — please enable them and reload.</p>
-        </noscript>
+        <p class="section__note">La plupart des administrations précisent « fond uni clair, sans ombre ». Respecter la taille et le fond dès le premier essai évite les rejets.</p>
       </section>
 
       <!-- Formats de photo -->
@@ -490,35 +433,15 @@
 
       <!-- Fond guide -->
       <section class="section" id="bg-guide" aria-labelledby="bg-title">
-        <p class="eyebrow">Fond</p>
-        <h2 id="bg-title">Which background color do you need?</h2>
+        <p class="eyebrow">Arrière-plan</p>
+        <h2 id="bg-title">Quelle couleur de fond choisir ?</h2>
         <div class="cards">
-          <article class="card">
-            <h3>White</h3>
-            <p>
-              The default for almost every passport and visa — US, Schengen, UK, Canada, Japan, China and India
-              all require a plain white (or near-white) background. When in doubt, choose white.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Blue</h3>
-            <p>
-              Used by some schools, workplaces and Chinese certificates (graduation, professional licenses).
-              The blue used here matches the standard certificate blue used by most institutions.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Custom</h3>
-            <p>
-              Any exact color via the color picker — useful for rare requirements (light gray, cream) or
-              matching an existing badge template.
-            </p>
-          </article>
+          <article class="card"><h3>Blanc</h3><p>Le fond blanc est la norme pour presque tous les passeports et visas — France, Schengen, Canada et États-Unis l'exigent. En cas de doute, choisissez le blanc.</p></article>
+          <article class="card"><h3>Gris clair</h3><p>Certaines administrations françaises et le format Schengen acceptent aussi un gris très clair. Le blanc reste la valeur sûre pour toute demande.</p></article>
+          <article class="card"><h3>Bleu</h3><p>Certains établissements scolaires et certificats chinois utilisent un bleu type diplôme — utile si vous candidatez auprès d'institutions chinoises.</p></article>
+          <article class="card"><h3>Personnalisé</h3><p>Exigences rares (crème, autre ton) ou gabarits internes — toute couleur exacte via le sélecteur.</p></article>
         </div>
-        <p class="section__note">
-          Always check the requirements page of the office you're applying to: most say "plain white background,
-          no shadows". Getting size and color right the first time avoids rejections.
-        </p>
+        <p class="section__note">La plupart des administrations précisent « fond uni clair, sans ombre ». Respecter la taille et le fond dès le premier essai évite les rejets.</p>
       </section>
 
       <!-- Shooting tips -->
@@ -532,7 +455,7 @@
           <li><strong>Even lighting</strong>: face a window; avoid overhead light that casts eye-socket shadows.</li>
           <li><strong>Plain background</strong>: a solid wall is best — the AI can handle clutter, but solid colors give cleaner edges.</li>
           <li><strong>Straight posture</strong>: camera at eye level, shoulders level, neutral expression — no up or down angles.</li>
-          <li><strong>No glasses</strong>: US passport rules since 2016 reject photos with ordinary glasses.</li>
+          <li><strong>Pas de lunettes</strong> : depuis 2016, les passeports américains refusent les photos avec lunettes ordinaires ; la France les tolère sans reflet, mais le plus sûr reste de les retirer.</li>
         </ul>
       </section>
 

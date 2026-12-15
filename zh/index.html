@@ -192,13 +192,13 @@
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>浏览器本地处理 · 无需注册 · 不限次数</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>浏览器本地处理 · 无需注册 · 照片不上传 · 永久免费</p>
         <h1>免费在线<br /><span class="grad">证件照制作</span></h1>
         <p class="hero__lead">
           上传照片自动抠图，在线换底色、调尺寸，一寸二寸护照签证一键生成，还能导出 6 寸相纸排版打印版。
           全程在你的浏览器里处理，照片不上传服务器。
         </p>
-        <p class="hero__meta">白底 / 蓝底 / 红底 · 一寸 / 二寸 / 护照 · 相纸排版 · 无水印</p>
+        <p class="hero__meta">一寸二寸 · 美签 2×2 · 申根 35×45 · 日本 45×45 · 29 种规格</p>
       </section>
 
       <section class="tool wrap" id="tool" aria-label="证件照制作工具">
@@ -325,70 +325,13 @@
             </div>
 
             <div class="control">
-              <h2 class="control__title">底色</h2>
-              <div class="swatches" id="bg-list"></div>
-              <input type="color" id="bg-custom" value="#438edb" aria-label="自定义底色" />
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">美颜</h2>
-              <label class="switch">
-                <input type="checkbox" id="beauty-toggle" />
-                <span>开启轻度美颜（磨皮 + 提亮）</span>
-              </label>
-              <div class="slider-row">
-                <label for="beauty-strength">强度</label>
-                <input
-                  type="range"
-                  id="beauty-strength"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value="0"
-                  aria-label="美颜强度，数值越大越柔和"
-                />
-                <output id="beauty-strength-value" for="beauty-strength">0</output>
-              </div>
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">排版纸张</h2>
-              <div class="chips" id="paper-list"></div>
-            </div>
-
-            <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                下载单张
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                下载排版打印版（6 寸 8 张）
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                批量导出多规格 ZIP
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                返回批量列表
-              </button>
-              <button type="button" class="button button--ghost" id="restart">重新上传</button>
-            </div>
-            <p class="actions__note">换规格、换底色只重新合成，不需要再次抠图。</p>
-          </div>
-
-          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
-            <h2 id="batch-title">批量导出多规格</h2>
-            <p class="batch-dialog__lead">勾选需要的规格，按当前底色生成 ZIP 压缩包。</p>
-            <div class="batch-options" id="batch-options"></div>
-            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
-            <div class="dialog-actions">
-              <button type="button" class="button button--ghost" id="batch-cancel">取消</button>
-              <button type="button" class="button button--primary" id="batch-confirm">生成 ZIP</button>
-            </div>
-          </dialog>
+              <h2 id="bg-title">红底、蓝底、白底分别用在哪些证件</h2>
+        <div class="cards">
+          <article class="card"><h3>白底</h3><p>白底证件照最通用，多用于护照、签证、二代身份证、驾驶证、社保卡、居住证、以及大部分在线报名和求职简历。白底对肤色和服装颜色最宽容，穿深色衣服拍摄对比度更好。</p></article>
+          <article class="card"><h3>蓝底</h3><p>蓝底常见于毕业证、学位证、职称证书、工作证、事业单位入职材料、教师资格与部分考试报名。本工具采用的蓝为常用的证件蓝，接近大多数院校和单位的模板。</p></article>
+          <article class="card"><h3>红底</h3><p>红底多用于结婚证、党员材料、以及部分单位的内部证件和保险、医疗相关材料。红底对服装颜色较挑，尽量避开红色、橙色上衣。</p></article>
         </div>
-
-        <noscript>
-          <p class="panel status">本工具需要 JavaScript 与 WebAssembly，请在浏览器中启用后重新打开本页。</p>
-        </noscript>
+        <p class="section__note">办理前最好先看一遍受理机构的要求：有的明确写「近期免冠彩色证件照，白色背景」，有的只写「同底版照片」。规格与底色选对了，被退回的概率会低很多。</p>
       </section>
 
       <!-- 规格对照 -->
@@ -450,35 +393,14 @@
 
       <!-- 底色怎么选 -->
       <section class="section" id="bg-guide" aria-labelledby="bg-title">
-        <p class="eyebrow">换底色</p>
+        <p class="eyebrow">Background</p>
         <h2 id="bg-title">红底、蓝底、白底分别用在哪些证件</h2>
         <div class="cards">
-          <article class="card">
-            <h3>白底</h3>
-            <p>
-              白底证件照最通用，多用于护照、签证、二代身份证、驾驶证、社保卡、居住证、以及大部分在线报名和求职简历。
-              白底对肤色和服装颜色最宽容，穿深色衣服拍摄对比度更好。
-            </p>
-          </article>
-          <article class="card">
-            <h3>蓝底</h3>
-            <p>
-              蓝底常见于毕业证、学位证、职称证书、工作证、事业单位入职材料、教师资格与部分考试报名。
-              本工具采用的蓝为常用的证件蓝，接近大多数院校和单位的模板。
-            </p>
-          </article>
-          <article class="card">
-            <h3>红底</h3>
-            <p>
-              红底多用于结婚证、党员材料、以及部分单位的内部证件和保险、医疗相关材料。
-              红底对服装颜色较挑，尽量避开红色、橙色上衣。
-            </p>
-          </article>
+          <article class="card"><h3>白底</h3><p>白底证件照最通用，多用于护照、签证、二代身份证、驾驶证、社保卡、居住证、以及大部分在线报名和求职简历。白底对肤色和服装颜色最宽容，穿深色衣服拍摄对比度更好。</p></article>
+          <article class="card"><h3>蓝底</h3><p>蓝底常见于毕业证、学位证、职称证书、工作证、事业单位入职材料、教师资格与部分考试报名。本工具采用的蓝为常用的证件蓝，接近大多数院校和单位的模板。</p></article>
+          <article class="card"><h3>红底</h3><p>红底多用于结婚证、党员材料、以及部分单位的内部证件和保险、医疗相关材料。红底对服装颜色较挑，尽量避开红色、橙色上衣。</p></article>
         </div>
-        <p class="section__note">
-          办理前最好先看一遍受理机构的要求：有的明确写「近期免冠彩色证件照，白色背景」，有的只写「同底版照片」。
-          规格与底色选对了，被退回的概率会低很多。
-        </p>
+        <p class="section__note">办理前最好先看一遍受理机构的要求：有的明确写「近期免冠彩色证件照，白色背景」，有的只写「同底版照片」。规格与底色选对了，被退回的概率会低很多。</p>
       </section>
 
       <!-- 拍摄注意 -->
@@ -492,6 +414,7 @@
           <li><strong>光线均匀</strong>：面向窗户或均匀的室内光，避免顶光造成眼窝阴影和脸颊高光。</li>
           <li><strong>背景干净</strong>：纯色墙面最好；即使是杂乱背景也能抠图，但纯色背景的边缘更干净。</li>
           <li><strong>姿势端正</strong>：镜头与眼睛齐平，双肩放平，表情自然，不要仰拍或俯拍。</li>
+        <li><strong>不能戴眼镜</strong>：2016 年起美国护照规定不允许戴普通眼镜拍摄（法国要求无反光，最稳的做法是直接摘掉）。</li>
         </ul>
       </section>
 

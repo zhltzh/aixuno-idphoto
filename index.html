@@ -199,7 +199,7 @@
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Runs in your browser · No sign-up · Unlimited</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Runs in your browser · No sign-up · Nothing uploaded · Free forever</p>
         <h1>Free AI<br /><span class="grad">Passport Photo Maker</span></h1>
         <p class="hero__lead">
           Upload a selfie and get a compliant passport or visa photo in seconds — background changed automatically,
@@ -333,70 +333,13 @@
             </div>
 
             <div class="control">
-              <h2 class="control__title">Background</h2>
-              <div class="swatches" id="bg-list"></div>
-              <input type="color" id="bg-custom" value="#438edb" aria-label="Custom background color" />
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">Touch-up</h2>
-              <label class="switch">
-                <input type="checkbox" id="beauty-toggle" />
-                <span>Light skin smoothing + brightening</span>
-              </label>
-              <div class="slider-row">
-                <label for="beauty-strength">Strength</label>
-                <input
-                  type="range"
-                  id="beauty-strength"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value="0"
-                  aria-label="Touch-up strength"
-                />
-                <output id="beauty-strength-value" for="beauty-strength">0</output>
-              </div>
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">Print sheet</h2>
-              <div class="chips" id="paper-list"></div>
-            </div>
-
-            <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                Download photo
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                Download 4×6 print sheet
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                Export multi-size ZIP
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                Back to batch list
-              </button>
-              <button type="button" class="button button--ghost" id="restart">Re-upload</button>
-            </div>
-            <p class="actions__note">Changing size or background only re-composes — no re-cutout needed.</p>
-          </div>
-
-          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
-            <h2 id="batch-title">Export multiple sizes</h2>
-            <p class="batch-dialog__lead">Pick the sizes you need; a ZIP is generated with the current background.</p>
-            <div class="batch-options" id="batch-options"></div>
-            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
-            <div class="dialog-actions">
-              <button type="button" class="button button--ghost" id="batch-cancel">Cancel</button>
-              <button type="button" class="button button--primary" id="batch-confirm">Create ZIP</button>
-            </div>
-          </dialog>
+              <h2 id="bg-title">Which background color do you need?</h2>
+        <div class="cards">
+          <article class="card"><h3>White</h3><p>The default for nearly every passport and visa — US, Schengen, UK, Canada, Japan, China and India all require plain white. When in doubt, choose white; dark clothing photographs best against it.</p></article>
+          <article class="card"><h3>Blue</h3><p>Some schools, employers and Chinese certificates (graduation, professional licenses) use a certificate blue. The blue here matches the standard institutional tone.</p></article>
+          <article class="card"><h3>Custom</h3><p>Rare requirements (light gray, cream) or badge templates — any exact color via the picker.</p></article>
         </div>
-
-        <noscript>
-          <p class="panel status">This tool needs JavaScript and WebAssembly — please enable them and reload.</p>
-        </noscript>
+        <p class="section__note">Most offices say "plain white background, no shadows". Getting size and color right the first time avoids rejections — the tool enforces both automatically.</p>
       </section>
 
       <!-- Photo sizes -->

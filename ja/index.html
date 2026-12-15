@@ -199,14 +199,14 @@
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>ブラウザ内で処理 · 登録不要 · 回数無制限</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>ブラウザ内で処理 · 登録不要 · 写真はアップロードされない · 完全無料</p>
         <h1>無料AI<br /><span class="grad">パスポート写真メーカー</span></h1>
         <p class="hero__lead">
           セルフィーをアップロードするだけで、数秒で規格に適合したパスポート・ビザ写真が完成。背景は自動で置き換え、
           15以上の国のサイズに対応。1枚ダウンロードも、ドラッグストアで印刷できる4×6シート出力も可能です。
           すべてはブラウザ内で処理され、写真が端末の外に出ることはありません。
         </p>
-        <p class="hero__meta">米国2×2 · DV抽選 · シェンゲン35×45 · カナダ · 日本 · 白/青背景</p>
+        <p class="hero__meta">45×45 · パスポート35×45 · 米国2×2 · 29規格対応</p>
       </section>
 
       <section class="tool wrap" id="tool" aria-label="Passport photo maker">
@@ -333,70 +333,13 @@
             </div>
 
             <div class="control">
-              <h2 class="control__title">背景色</h2>
-              <div class="swatches" id="bg-list"></div>
-              <input type="color" id="bg-custom" value="#438edb" aria-label="背景色をカスタム" />
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">レタッチ</h2>
-              <label class="switch">
-                <input type="checkbox" id="beauty-toggle" />
-                <span>軽い肌補正（滑らか＋明るく）</span>
-              </label>
-              <div class="slider-row">
-                <label for="beauty-strength">強さ</label>
-                <input
-                  type="range"
-                  id="beauty-strength"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value="0"
-                  aria-label="レタッチ strength"
-                />
-                <output id="beauty-strength-value" for="beauty-strength">0</output>
-              </div>
-            </div>
-
-            <div class="control">
-              <h2 class="control__title">印刷シート</h2>
-              <div class="chips" id="paper-list"></div>
-            </div>
-
-            <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                写真をダウンロード
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                4×6印刷シートをダウンロード
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                複数サイズZIPを出力
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                一覧に戻る
-              </button>
-              <button type="button" class="button button--ghost" id="restart">再アップロード</button>
-            </div>
-            <p class="actions__note">サイズや背景の変更は再合成のみで、切り抜きのやり直しは不要です。</p>
-          </div>
-
-          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
-            <h2 id="batch-title">複数サイズを出力</h2>
-            <p class="batch-dialog__lead">必要なサイズを選ぶと、現在の背景でZIPが生成されます。</p>
-            <div class="batch-options" id="batch-options"></div>
-            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
-            <div class="dialog-actions">
-              <button type="button" class="button button--ghost" id="batch-cancel">キャンセル</button>
-              <button type="button" class="button button--primary" id="batch-confirm">ZIPを作成</button>
-            </div>
-          </dialog>
+              <h2 id="bg-title">背景色はどれを選ぶ？</h2>
+        <div class="cards">
+          <article class="card"><h3>白</h3><p>日本のパスポート・ビザ申請はすべて白背景が基本。証明写真（運転免許・在留カード関連）も白が最も安全です。</p></article>
+          <article class="card"><h3>青</h3><p>中国の卒業証書・資格証などで使われる証明書ブルー。本ツールの青は大多数の機関テンプレートに合わせています。</p></article>
+          <article class="card"><h3>カスタム</h3><p>まれな要件（ライトグレー・クリーム色）や所属機関のテンプレート色はカラーピッカーで自由に指定できます。</p></article>
         </div>
-
-        <noscript>
-          <p class="panel status">このツールにはJavaScriptとWebAssemblyが必要です。有効化して再読み込みしてください。</p>
-        </noscript>
+        <p class="section__note">申請先の受付要項を必ず確認してください。多くは「白背景・影なし」。サイズと背景色を最初から正しく選べば差し戻しを防げます。</p>
       </section>
 
       <!-- 写真サイズ -->
