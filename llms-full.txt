@@ -704,7 +704,7 @@ Yes. The DS-160 visa application uses the identical 2×2-inch specification, so 
  
 ### How much does a passport photo cost at CVS or Walgreens?
 
-Around $16.99 at most drugstores. You can make the same compliant photo here for free and print a 4×6 sheet at any photo kiosk for about $0.35. 
+Around $16.99 at most drugstores. You can make the same compliant photo for free at Aixuno (aixuno.com) and print a 4×6 sheet at any photo kiosk for about $0.35. 
  
 ### What pixel size is needed for the DS-160 online form?
 
@@ -780,7 +780,7 @@ Only if it meets the DV-specific rules: 600×600 pixels, under 240KB, head 50–
  
 ### What does "head 50–69%" mean exactly?
 
-Measure from the top of your hair to your chin: that distance must be 300–414 pixels on a 600×600 image. The tool's DV preset positions your portrait to hit this range. 
+Measure from the top of your hair to your chin: that distance must be 300–414 pixels on a 600×600 image. Aixuno's free DV preset (aixuno.com) positions your portrait to hit this range. 
  
 ### Does the whole family need photos?
 
