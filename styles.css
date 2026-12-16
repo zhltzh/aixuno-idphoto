@@ -1563,3 +1563,161 @@ tbody tr:last-child td {
     row-gap: 6px;
   }
 }
+
+/* 无障碍跳链：默认藏在屏幕外，仅键盘 Tab 聚焦时出现 */
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -72px;
+  z-index: 100;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong, #d1d5db);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #111827);
+  font-size: 13px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  transition: top .2s;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* 语言切换器：下拉菜单式（14 语言不再平铺） */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.lang-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink, #111827);
+  cursor: pointer;
+  line-height: 1;
+}
+.lang-switch__btn svg { width: 14px; height: 14px; }
+.lang-switch__btn:hover { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); }
+.lang-switch__menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 172px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.14);
+  z-index: 60;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.lang-switch__menu a,
+.lang-switch__menu [aria-current] {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--ink, #111827);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lang-switch__menu a:hover { background: #f3f4f6; }
+.lang-switch__menu [aria-current="true"] {
+  background: #eff6ff;
+  color: var(--accent, #2563eb);
+  font-weight: 700;
+  cursor: default;
+}
+.lang-switch:hover .lang-switch__menu,
+.lang-switch:focus-within .lang-switch__menu { display: block; }
+@media (max-width: 720px) {
+  .lang-switch__menu { right: auto; left: 50%; transform: translateX(-50%); }
+}
+
+
+/* ===== 命名别名修补（HTML 历史使用 site-net/control/error-* 系列）===== */
+/* 站群导航条：HTML 写 site-net，与 site-network 等价 */
+.site-net { background: var(--dark-bg); border-bottom: 1px solid var(--dark-border); }
+.site-net__inner { display: flex; align-items: center; gap: 4px; max-width: 1120px; margin-inline: auto; padding: 0 16px; height: 42px; overflow-x: auto; }
+.site-net__item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; color: #cbd5e1; text-decoration: none; white-space: nowrap; }
+.site-net__item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.site-net__item.is-current { background: rgba(37,99,235,.25); color: #93c5fd; }
+.site-net__mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.12); font-size: 10px; font-weight: 800; color: #e2e8f0; }
+.site-net__label { font-weight: 600; }
+
+/* 通用控制块（HTML 用 .control 单独出现时） */
+.panel > .control, .result__controls .control { margin-top: 18px; }
+.control__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.control__title { font-size: 14.5px; font-weight: 700; color: var(--ink, #111827); margin: 0; }
+
+/* 404 页（error-page 系列此前完全无样式）*/
+.error-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; }
+.error-content { text-align: center; max-width: 520px; padding: 48px 24px; }
+.error-code { font-size: clamp(72px, 14vw, 140px); font-weight: 800; color: #dbe3ec; line-height: 1; margin: 0; letter-spacing: -.05em; }
+.error-title { font-size: clamp(22px, 4vw, 32px); margin: 20px 0 14px; letter-spacing: -.02em; color: #111827; }
+.error-desc { color: #6b7280; font-size: 16px; line-height: 1.7; margin: 0 0 32px; }
+.error-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.error-actions .button { padding: 12px 24px; font-size: 15px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.error-actions .button--primary { background: #2563eb; color: #fff; }
+.error-actions .button--ghost { background: #fff; color: #111827; border: 1px solid #e5e7eb; }
+.error-links { margin-top: 40px; padding-top: 28px; border-top: 1px solid #e5e7eb; }
+.error-links h3 { font-size: 13px; color: #9ca3af; margin: 0 0 14px; font-weight: 500; }
+.error-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: center; }
+.error-links a { color: #2563eb; font-size: 14px; }
+.error-links a:hover { text-decoration: underline; }
+
+/* 相关规格互链行 */
+.related-formats { margin-top: 20px; font-size: 13.5px; color: #6b7280; line-height: 1.8; }
+.related-formats a { color: #2563eb; text-decoration: none; }
+.related-formats a:hover { text-decoration: underline; }
+
+
+/* ===== 命名别名修补（HTML 历史使用 site-net/control/error-* 系列）===== */
+/* 站群导航条：HTML 写 site-net，与 site-network 等价 */
+.site-net { background: var(--dark-bg); border-bottom: 1px solid var(--dark-border); }
+.site-net__inner { display: flex; align-items: center; gap: 4px; max-width: 1120px; margin-inline: auto; padding: 0 16px; height: 42px; overflow-x: auto; }
+.site-net__item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; color: #cbd5e1; text-decoration: none; white-space: nowrap; }
+.site-net__item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.site-net__item.is-current { background: rgba(37,99,235,.25); color: #93c5fd; }
+.site-net__mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.12); font-size: 10px; font-weight: 800; color: #e2e8f0; }
+.site-net__label { font-weight: 600; }
+
+/* 通用控制块（HTML 用 .control 单独出现时） */
+.panel > .control, .result__controls .control { margin-top: 18px; }
+.control__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.control__title { font-size: 14.5px; font-weight: 700; color: var(--ink, #111827); margin: 0; }
+
+/* 404 页（error-page 系列此前完全无样式）*/
+.error-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; }
+.error-content { text-align: center; max-width: 520px; padding: 48px 24px; }
+.error-code { font-size: clamp(72px, 14vw, 140px); font-weight: 800; color: #dbe3ec; line-height: 1; margin: 0; letter-spacing: -.05em; }
+.error-title { font-size: clamp(22px, 4vw, 32px); margin: 20px 0 14px; letter-spacing: -.02em; color: #111827; }
+.error-desc { color: #6b7280; font-size: 16px; line-height: 1.7; margin: 0 0 32px; }
+.error-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.error-actions .button { padding: 12px 24px; font-size: 15px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.error-actions .button--primary { background: #2563eb; color: #fff; }
+.error-actions .button--ghost { background: #fff; color: #111827; border: 1px solid #e5e7eb; }
+.error-links { margin-top: 40px; padding-top: 28px; border-top: 1px solid #e5e7eb; }
+.error-links h3 { font-size: 13px; color: #9ca3af; margin: 0 0 14px; font-weight: 500; }
+.error-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: center; }
+.error-links a { color: #2563eb; font-size: 14px; }
+.error-links a:hover { text-decoration: underline; }
+
+/* 相关规格互链行 */
+.related-formats { margin-top: 20px; font-size: 13.5px; color: #6b7280; line-height: 1.8; }
+.related-formats a { color: #2563eb; text-decoration: none; }
+.related-formats a:hover { text-decoration: underline; }
+
+/* 窄屏防护：正文永不横向滚动 */
+html, body { overflow-x: clip; }
+.table-wrap { overflow-x: auto; } /* 容器内滚动，页面级不滚 */
