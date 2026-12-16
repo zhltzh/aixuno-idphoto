@@ -265,21 +265,7 @@
             <button type="button" class="link-button" id="batch-clear">キューをクリア</button>
           </div>
           <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
-          <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                写真をダウンロード
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                4×6印刷シートをダウンロード
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                複数サイズZIPを出力
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                一覧に戻る
-              </button>
-              <button type="button" class="button button--ghost" id="restart">再アップロード</button>
-            </div>
+          
           <div class="actions">
             <button type="button" class="button button--primary" id="batch-download" disabled>
               ZIPをダウンロード
@@ -400,7 +386,24 @@
             <div class="control">
               <h2 class="control__title">印刷シート</h2>
               <div class="chips" id="paper-list"></div>
-            </div>                 step="1"
+            </div>
+
+          <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                写真をダウンロード
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                4×6印刷シートをダウンロード
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                複数サイズZIPを出力
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                一覧に戻る
+              </button>
+              <button type="button" class="button button--ghost" id="restart">再アップロード</button>
+            </div>
+                 step="1"
                   value="100"
                   aria-label="Portrait scale, 100% is default"
                 />

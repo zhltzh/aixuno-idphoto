@@ -239,21 +239,7 @@
             <button type="button" class="link-button" id="batch-clear">清空队列</button>
           </div>
           <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
-          <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                下载单张
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                下载排版打印版（6 寸 8 张）
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                批量导出多规格 ZIP
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                返回批量列表
-              </button>
-              <button type="button" class="button button--ghost" id="restart">重新上传</button>
-            </div>
+          
           <div class="actions">
             <button type="button" class="button button--primary" id="batch-download" disabled>
               打包下载 ZIP
@@ -375,7 +361,24 @@
             <div class="control">
               <h2 class="control__title">排版纸张</h2>
               <div class="chips" id="paper-list"></div>
-            </div>ue="100"
+            </div>
+
+          <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                下载单张
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                下载排版打印版（6 寸 8 张）
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                批量导出多规格 ZIP
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                返回批量列表
+              </button>
+              <button type="button" class="button button--ghost" id="restart">重新上传</button>
+            </div>
+ue="100"
                   aria-label="人像缩放，100% 为默认大小"
                 />
                 <output id="adjust-scale-value" for="adjust-scale">100%</output>
