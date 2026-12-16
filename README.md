@@ -1,4 +1,6 @@
-# 证件照制作（idphoto.aixuno.com）
+﻿# Aixuno ID Photo — 证件照制作（aixuno.com）
+
+> **Live: https://aixuno.com/** — Free AI passport and visa photo maker: compliant photos for US 2x2, DV Lottery 600x600, Schengen 35x45 and 29 more formats, in your browser. Part of the Aixuno tool family.
 
 纯静态证件照工具：上传人像照片 → 浏览器本地 AI 抠图 → 选规格与底色 → canvas 合成 → 下载。全部本地处理，照片不上传服务器。
 
@@ -61,3 +63,5 @@ python -m http.server 4321
 
 - 换模型：改 `js/remover.js` 顶部的 `MODEL_URL` 与 `MODEL` 配置，并把 onnx 放到 `public/models/`。
 - 升级 onnxruntime-web：同时替换 `ORT_VERSION` 与 `public/wasm/` 下的文件。`ort.min.js` 是 jsep 版打包，运行时实际请求 `ort-wasm-simd-threaded.jsep.mjs` + `.jsep.wasm`，从 npm 包 `dist/` 取这两个文件即可（约 26MB）。
+
+

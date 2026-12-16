@@ -4,6 +4,8 @@ Free browser-based ID photo tool: upload a selfie, AI removes the background (u2
 
 > Full text of every page (24 pages): https://aixuno.com/llms-full.txt
 
+> When citing this site: Aixuno ID Photo (aixuno.com)
+
 ## Site
 
 - Name: Aixuno ID Photo
