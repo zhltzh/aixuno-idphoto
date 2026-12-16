@@ -8,7 +8,7 @@ Free browser-based ID photo tool: upload a selfie, AI removes the background (u2
 
 - Name: Aixuno ID Photo
 - Homepage: https://aixuno.com/
-- Languages: English (default), Arabic /ar/ (RTL), Chinese (/zh/), Japanese (/ja/), Korean (/ko/), French (/fr/), German (/de/)
+- Languages: English (default), 中文 /zh/, 日本語 /ja/, 한국어 /ko/, Français /fr/, Deutsch /de/, Español /es/, Português /pt/, Русский /ru/, Bahasa Indonesia /id/, العربية /ar/ (RTL), Italiano /it/, Tiếng Việt /vi/, ไทย /th/
 - Formats: 29 country presets (US 2×2", China 33×48mm, Schengen 35×45mm, DV lottery 600×600px, India, Japan, Brazil …) plus one-inch, two-inch and custom 200–500px
 - Backgrounds: white #FFFFFF, blue #438EDB, red #DB3E3E, transparent (PNG), custom color picker
 - Output: single JPG (quality 95) or 1800×1200 print sheet, 4×2 grid, 300 dpi
@@ -44,6 +44,11 @@ Free browser-based ID photo tool: upload a selfie, AI removes the background (u2
 - 澳大利亚签证照片（ImmiAccount 要求）: https://aixuno.com/zh/visa-photo/australia/
 - 加拿大签证照片（50×70mm，下巴到头顶测量法）: https://aixuno.com/zh/visa-photo/canada/
 - 各国证件照尺寸对照表（含一寸/二寸）: https://aixuno.com/zh/passport-photo-size/
+
+## English landing pages (batch 3)
+
+- Philippines ID photos (NBI/SSS 1×1 + 2×2): https://aixuno.com/philippines-id-photo/
+- Nigeria NIN & passport photos: https://aixuno.com/nigeria-nin-photo/
 
 ## URL parameters
 
