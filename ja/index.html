@@ -265,6 +265,21 @@
           </div>
           <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
           <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                写真をダウンロード
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                4×6印刷シートをダウンロード
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                複数サイズZIPを出力
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                一覧に戻る
+              </button>
+              <button type="button" class="button button--ghost" id="restart">再アップロード</button>
+            </div>
+          <div class="actions">
             <button type="button" class="button button--primary" id="batch-download" disabled>
               ZIPをダウンロード
             </button>
@@ -280,6 +295,18 @@
           <div class="spinner" id="progress-icon" aria-hidden="true"></div>
           <p id="progress-text">準備中…</p>
         </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">複数サイズの書き出し</h2>
+            <p class="batch-dialog__lead">必要なサイズを選ぶと、現在の背景色で ZIP が生成されます。</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">キャンセル</button>
+              <button type="button" class="button button--primary" id="batch-confirm">ZIP を作成</button>
+            </div>
+          </dialog>
+
 
         <!-- Result -->
         <div class="panel result" id="result-panel" hidden>
@@ -340,7 +367,39 @@
                   id="adjust-scale"
                   min="70"
                   max="130"
+ 
+
+            <div class="control">
+              <h2 class="control__title">背景色</h2>
+              <div class="swatches" id="bg-list"></div>
+              <input type="color" id="bg-custom" value="#438edb" aria-label="背景色をカスタム" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">レタッチ</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>軽い肌補正（滑らか＋明るく）</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">強さ</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
                   step="1"
+                  value="0"
+                  aria-label="レタッチ strength"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">印刷シート</h2>
+              <div class="chips" id="paper-list"></div>
+            </div>                 step="1"
                   value="100"
                   aria-label="Portrait scale, 100% is default"
                 />

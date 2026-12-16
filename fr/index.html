@@ -265,6 +265,21 @@
           </div>
           <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
           <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                Télécharger la photo
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                Planche 4×6
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                ZIP multi-formats
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                Retour à la liste
+              </button>
+              <button type="button" class="button button--ghost" id="restart">Re-charger</button>
+            </div>
+          <div class="actions">
             <button type="button" class="button button--primary" id="batch-download" disabled>
               Télécharger le ZIP
             </button>
@@ -280,6 +295,18 @@
           <div class="spinner" id="progress-icon" aria-hidden="true"></div>
           <p id="progress-text">Préparation…</p>
         </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">Exporter plusieurs tailles</h2>
+            <p class="batch-dialog__lead">Choisissez les tailles nécessaires — un ZIP sera généré avec la couleur de fond actuelle.</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">Annuler</button>
+              <button type="button" class="button button--primary" id="batch-confirm">Créer le ZIP</button>
+            </div>
+          </dialog>
+
 
         <!-- Result -->
         <div class="panel result" id="result-panel" hidden>
@@ -345,7 +372,39 @@
                   aria-label="Portrait scale, 100% is default"
                 />
                 <output id="adjust-scale-value" for="adjust-scale">100%</output>
+        
+
+            <div class="control">
+              <h2 class="control__title">Fond</h2>
+              <div class="swatches" id="bg-list"></div>
+              <input type="color" id="bg-custom" value="#438edb" aria-label="Couleur de fond personnalisée" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">Retouche</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>Lissage léger + éclaircissement</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">Intensité</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="Retouche strength"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
               </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">Planche d'impression</h2>
+              <div class="chips" id="paper-list"></div>
+            </div>      </div>
             </div>
 
             <div class="control">

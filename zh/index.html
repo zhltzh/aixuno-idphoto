@@ -265,6 +265,21 @@
           </div>
           <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
           <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                下载单张
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                下载排版打印版（6 寸 8 张）
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                批量导出多规格 ZIP
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                返回批量列表
+              </button>
+              <button type="button" class="button button--ghost" id="restart">重新上传</button>
+            </div>
+          <div class="actions">
             <button type="button" class="button button--primary" id="batch-download" disabled>
               打包下载 ZIP
             </button>
@@ -280,6 +295,18 @@
           <div class="spinner" id="progress-icon" aria-hidden="true"></div>
           <p id="progress-text">正在准备…</p>
         </div>
+
+          <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+            <h2 id="batch-title">多尺寸导出</h2>
+            <p class="batch-dialog__lead">勾选需要的尺寸，将按当前底色打包成 ZIP。</p>
+            <div class="batch-options" id="batch-options"></div>
+            <p class="batch-dialog__status" id="batch-status" aria-live="polite"></p>
+            <div class="dialog-actions">
+              <button type="button" class="button button--ghost" id="batch-cancel">取消</button>
+              <button type="button" class="button button--primary" id="batch-confirm">生成 ZIP</button>
+            </div>
+          </dialog>
+
 
         <!-- 结果 -->
         <div class="panel result" id="result-panel" hidden>
@@ -341,7 +368,39 @@
                   min="70"
                   max="130"
                   step="1"
-                  value="100"
+                  val
+
+            <div class="control">
+              <h2 class="control__title">底色</h2>
+              <div class="swatches" id="bg-list"></div>
+              <input type="color" id="bg-custom" value="#438edb" aria-label="自定义底色" />
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">美颜</h2>
+              <label class="switch">
+                <input type="checkbox" id="beauty-toggle" />
+                <span>开启轻度美颜（磨皮 + 提亮）</span>
+              </label>
+              <div class="slider-row">
+                <label for="beauty-strength">强度</label>
+                <input
+                  type="range"
+                  id="beauty-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="美颜强度，数值越大越柔和"
+                />
+                <output id="beauty-strength-value" for="beauty-strength">0</output>
+              </div>
+            </div>
+
+            <div class="control">
+              <h2 class="control__title">排版纸张</h2>
+              <div class="chips" id="paper-list"></div>
+            </div>ue="100"
                   aria-label="人像缩放，100% 为默认大小"
                 />
                 <output id="adjust-scale-value" for="adjust-scale">100%</output>
