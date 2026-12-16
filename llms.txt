@@ -50,6 +50,12 @@ Free browser-based ID photo tool: upload a selfie, AI removes the background (u2
 - Philippines ID photos (NBI/SSS 1×1 + 2×2): https://aixuno.com/philippines-id-photo/
 - Nigeria NIN & passport photos: https://aixuno.com/nigeria-nin-photo/
 
+## Local landing pages (Phase 2)
+
+- Mexico INE & trámites (4×4 carnet ecosystem): https://aixuno.com/mexico-ine-foto/
+- Brasil RG/CNH + visa Japão para brasileiros (3×4 + 45×45): https://aixuno.com/brasil-rg-foto/
+- UK passport photo (1-month rule, photobooth comparison): https://aixuno.com/uk-passport-photo/
+
 ## URL parameters
 
 - ?size={key} preselects a format (highest priority, persisted to localStorage), e.g. ?size=dv_lottery, ?size=us_passport
