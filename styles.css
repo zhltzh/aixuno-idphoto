@@ -1721,3 +1721,67 @@ tbody tr:last-child td {
 /* 窄屏防护：正文永不横向滚动 */
 html, body { overflow-x: clip; }
 .table-wrap { overflow-x: auto; } /* 容器内滚动，页面级不滚 */
+
+
+/* ===== v6: 站群视觉改版（SVG Logo 徽章 + 彩色生态卡 + header 聚拢） ===== */
+/* 1. header：站内导航右靠，紧挨语言切换器 */
+.site-header__inner { display: flex; align-items: center; gap: 14px; }
+.site-header .nav { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+.site-header .lang-switch { margin-left: 0; }
+
+/* 2. 顶部条：图标徽章 + 无横向滚动 */
+.site-net__inner { gap: 2px; padding: 0 14px; }
+.site-net__inner::-webkit-scrollbar { display: none; }
+.site-net__item { gap: 5px; padding: 0 8px; }
+.site-net__mark { display: grid; place-items: center; width: 18px; height: 18px; border: 0; border-radius: 5px; background: transparent; overflow: hidden; }
+.site-net__mark svg { width: 15px; height: 15px; }
+.site-net__item { color: #94a3b8; }
+.site-net__item:hover { color: #fff; background: rgba(255,255,255,.09); }
+.site-net__item.is-current { color: #fff; background: rgba(96,165,250,.22); }
+/* 各站图标品牌色 */
+.site-net__item[href*="md."] .site-net__mark { color: #a78bfa; }
+.site-net__item[href*="image."] .site-net__mark { color: #34d399; }
+.site-net__item[href*="compress."] .site-net__mark { color: #38bdf8; }
+.site-net__item[href*="pdf."] .site-net__mark { color: #f87171; }
+.site-net__item[href*="bg."] .site-net__mark { color: #818cf8; }
+.site-net__item[href*="scan."] .site-net__mark { color: #22d3ee; }
+.site-net__item[href*="restore."] .site-net__mark { color: #fb923c; }
+.site-net__item[href*="watermark."] .site-net__mark { color: #f472b6; }
+.site-net__item[href*="devtools."] .site-net__mark { color: #94a3b8; }
+.site-net__item[href="https://aixuno.com/"] .site-net__mark { color: #60a5fa; }
+
+/* 3. 生态卡片区：3 列一屏 + 品牌色实底卡 */
+.ecosystem__grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 960px) { .ecosystem__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .ecosystem__grid { grid-template-columns: 1fr; } }
+.ecosystem-card { min-height: 132px; padding: 20px 22px; border: 0; box-shadow: none; overflow: hidden; }
+.ecosystem-card h3 { color: #fff; margin: 12px 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
+.ecosystem-card p { color: rgba(255,255,255,.82); margin: 0; font-size: 13.5px; line-height: 1.55; }
+.ecosystem-card__mark { width: 38px; height: 38px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); }
+.ecosystem-card__mark svg { width: 21px; height: 21px; color: #fff; }
+.ecosystem-card__arrow { top: 18px; right: 18px; color: rgba(255,255,255,.65); font-size: 17px; }
+.ecosystem-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,.22); }
+.ecosystem-card:hover .ecosystem-card__arrow { transform: translateX(3px); color: #fff; }
+.ecosystem-card__now { top: 18px; right: 18px; background: rgba(255,255,255,.2); color: #fff; border: 0; }
+.ecosystem-card.is-current .ecosystem-card__arrow { display: none; }
+/* 品牌色 */
+.ecosystem-card--md { background: #7c3aed; }
+.ecosystem-card--md:hover { background: #6d28d9; }
+.ecosystem-card--img { background: #059669; }
+.ecosystem-card--img:hover { background: #047857; }
+.ecosystem-card--zip { background: #0284c7; }
+.ecosystem-card--zip:hover { background: #0369a1; }
+.ecosystem-card--pdf { background: #dc2626; }
+.ecosystem-card--pdf:hover { background: #b91c1c; }
+.ecosystem-card--bg { background: #4f46e5; }
+.ecosystem-card--bg:hover { background: #4338ca; }
+.ecosystem-card--doc { background: #0891b2; }
+.ecosystem-card--doc:hover { background: #0e7490; }
+.ecosystem-card--fix { background: #ea580c; }
+.ecosystem-card--fix:hover { background: #c2410c; }
+.ecosystem-card--wm { background: #db2777; }
+.ecosystem-card--wm:hover { background: #be185d; }
+.ecosystem-card--dt { background: #64748b; }
+.ecosystem-card--dt:hover { background: #475569; }
+.ecosystem-card--id { background: #1e40af; }
+.ecosystem-card--id:hover { background: #1e3a8a; }
