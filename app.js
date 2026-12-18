@@ -29,6 +29,7 @@ const state = {
   cutoutBeautified: null,
   bounds: null,
   face: null,
+  faceWarn: false,
   faceAlign: true,
   adjust: { offsetY: 0, offsetX: 0, scale: 1 },
   beauty: { enabled: false, strength: 0 },
@@ -244,17 +245,17 @@ function currentSize() {
 }
 
 function currentBg() {
-  if (state.bg === 'transparent') return { rgb: null, label: '透明' };
+  if (state.bg === 'transparent') return { rgb: null, label: T.bgs.transparent ?? 'Transparent' };
   if (state.bg === 'custom') {
     const hex = state.customBg.replace('#', '');
     const num = parseInt(hex, 16);
     return {
       rgb: [(num >> 16) & 255, (num >> 8) & 255, num & 255],
-      label: '自定义底色',
+      label: T.bgs.custom ?? 'Custom color',
     };
   }
   const bg = BG_COLORS[state.bg] || BG_COLORS.white;
-  return { rgb: bg.rgb, label: bg.label };
+  return { rgb: bg.rgb, label: T.bgs[state.bg] ?? bg.label };
 }
 
 /* ---------- 美颜与微调 ---------- */
@@ -329,7 +330,7 @@ function render() {
   el.preview.classList.toggle('is-transparent', !bg.rgb);
 
   const mmText = size.mm ? ` · ${size.mm}` : '';
-  el.meta.textContent = `${size.width} × ${size.height} px${mmText} · ${bg.label}`;
+  el.meta.textContent = `${size.width} × ${size.height} px${mmText} · ${bg.label}` + (state.faceWarn ? ` · ${T.ui.face_warn}` : '');
   el.downloadSingle.disabled = false;
   el.downloadLayout.disabled = false;
   el.batchExport.disabled = false;
@@ -379,7 +380,6 @@ async function handleFile(file) {
     //   score < 0.25 或模型无结果 → 判定非人物照片，明确提示
     // 模型/运行库加载失败（网络）→ 同样回退轮廓估算，绝不阻塞
     let detection = null;
-    let detectorOk = true;
     try {
       showStatus('busy', '正在检测人脸…');
       const bmp = await createImageBitmap(file);
@@ -400,18 +400,22 @@ async function handleFile(file) {
         };
       }
     } catch (err) {
-      detectorOk = false;
+      // 模型加载/推理失败（网络/内存）→ detection 保持 null，
+      // 走下方"宁放勿杀"轮廓估算
     }
     if (detection && detection.score >= 0.5) {
       state.face = toFaceAnchor(detection);
-    } else if (detection && detection.score >= 0.2) {
-      // 低置信候选：宁放勿杀——回退轮廓估算正常出片（老版行为），
-      // 用户传真人被卡体验远差于偶尔放过一张海报脸
+      state.faceWarn = false;
+    } else if (detection && detection.score >= 0.15) {
+      // 低置信候选：回退轮廓估算正常出片（老行为），不拦截
       state.face = estimateFace(cutout, state.bounds);
-    } else if (detectorOk) {
-      throw new Error(T.ui.no_face);
+      state.faceWarn = false;
     } else {
+      // 模型无结果 / 极低分（严重退化照片、老照片）/ 运行库加载失败：
+      // 宁放勿杀——一律按轮廓估算出片，并在结果区给出警告提示，
+      // 不再硬拦截（用户反馈"普通照片也判读不出人脸"）
       state.face = estimateFace(cutout, state.bounds);
+      state.faceWarn = true;
     }
     // 换新照片重置微调与美颜
     state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
@@ -442,6 +446,7 @@ function resetAll() {
   state.cutoutBeautified = null;
   state.bounds = null;
   state.face = null;
+  state.faceWarn = false;
   state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
   state.beauty = { enabled: false, strength: 0 };
   state.result = null;
@@ -637,9 +642,12 @@ async function processBatch() {
         detOk = false;
       }
       if (det && det.score >= 0.5) item.face = toFaceAnchor(det);
-      else if (det && det.score >= 0.2) item.face = estimateFace(item.cutout, item.bounds);
-      else if (detOk) throw new Error(T.ui.no_face);
-      else item.face = estimateFace(item.cutout, item.bounds);
+      else if (det && det.score >= 0.15) item.face = estimateFace(item.cutout, item.bounds);
+      else {
+        // 宁放勿杀（与单张同款）：轮廓估算出片 + 警告标记
+        item.face = estimateFace(item.cutout, item.bounds);
+        item.faceWarn = true;
+      }
       item.status = 'done';
     } catch (err) {
       item.status = 'error';

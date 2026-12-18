@@ -19,7 +19,7 @@
 
 import { ensureOrt } from './remover.js';
 
-const MODEL_URL = new URL('./public/models/yunet/yunet-v2.onnx', document.baseURI).href;
+const MODEL_URL = new URL('../public/models/yunet/yunet-v2.onnx', import.meta.url).href;
 const SCORE_THRESHOLD = 0.1; // 内部粗筛：低于此丢弃。放行/拦截与锚点采用由 app.js 三档决策
 const ACCEPT_SCORE = 0.5;   // ≥此值建议直接采用锚点（app.js 侧决策线，双处保持一致）
 const INPUT_SIZE = 640; // 2023mar 导出为固定 640×640 输入（运行时报 Got 192 Expected: 640 证实）
@@ -130,6 +130,10 @@ async function runInference(ort, session, cutout, size) {
   // 12 输出头：cls_8/16/32, obj_8/16/32, bbox_8/16/32, kps_8/16/32
   // 每头 [1, A, 1|4|10]，A = (size/stride)²；score = sqrt(clamp01(cls)×clamp01(obj))
   // bbox 每格 [dxc, dyc, logw, logh]：中心=(格坐标+d)×stride，宽高=exp(·)×stride
+  // 口径核验（2026-12-18）：OpenCV 官方 FaceDetectorYN 在 Lenna 上检出
+  // score 0.909 / box[207,182,145,206] / 双眼坐标精确——模型输出即概率
+  // （本仓自托管 yunet-v2.onnx 与官方 2026may 二进制一致），直接 sqrt 相乘。
+  // 之前误加 sigmoid 是基于严重退化的老照片测试图（官方接口亦检不出）误判。
   const STRIDES = [8, 16, 32];
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 

@@ -13,11 +13,12 @@
 const ORT_VERSION = '1.27.0';
 // 运行库同样自托管（public/ort/ort.min.js）：抠图与人脸检测都依赖它，
 // 第三方 CDN 偶发限流（本地实测 jsdelivr 429）会让整个 AI 链路静默回退
-const ORT_CDN = new URL('./public/ort/ort.min.js', document.baseURI).href;
-// 用 document.baseURI 解析：站点部署在根路径时解析为 /public/…，部署在子目录时自动带上子目录前缀
-const MODEL_URL = new URL('./public/models/u2netp/u2netp.onnx', document.baseURI).href;
-// 必须是绝对地址：ort.min.js 来自 CDN，动态 import() 相对路径会以 about:blank 为基准而失败
-const WASM_PATH = new URL('./public/wasm/', document.baseURI).href;
+const ORT_CDN = new URL('../public/ort/ort.min.js', import.meta.url).href;
+// 用 import.meta.url（JS 文件自身位置）解析：语言子页（/zh/ 等）下也解析到站点根，
+// 修复 13 个语言页 AI 链路 404（此前用 document.baseURI，子页会解析成
+// /zh/public/… 导致"AI 运行库加载失败"）
+const MODEL_URL = new URL('../public/models/u2netp/u2netp.onnx', import.meta.url).href;
+const WASM_PATH = new URL('../public/wasm/', import.meta.url).href;
 
 // 与 bg 站 types.ts 中 u2netp 配置一致
 const MODEL = {
