@@ -29,7 +29,7 @@
 <meta property="og:description" content="Buat foto kartu pelajar, paspor, dan visa gratis di browser: 3×4, 4×6, 2×2 — latar putih, ukuran presisi, foto tidak diunggah ke server mana pun." />
 <meta property="og:url" content="https://aixuno.com/id/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../styles.css?v=6" />
+<link rel="stylesheet" href="../styles.css?v=7" />
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?ef887868142b18a0c32bd9e20da7d91f";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Pembuat Foto Dokumen","url":"https://aixuno.com/id/","description":"Buat foto kartu pelajar, paspor, dan visa gratis di browser: 3×4, 4×6, 2×2 — latar putih, ukuran presisi, foto tidak diunggah ke server mana pun.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa ukuran foto kartu pelajar?","acceptedAnswer":{"@type":"Answer","text":"3×4 cm adalah yang paling umum di Indonesia — alat menghasilkan 354×472 px tepat untuk dicetak 3×4."}},{"@type":"Question","name":"Bisa satu foto untuk semua keperluan?","acceptedAnswer":{"@type":"Answer","text":"Ya — satu selfie bisa diekspor ke 3×4 (kartu pelajar), 4×6 (paspor), dan 2×2 (visa AS) sekaligus lewat mode multi-ukuran."}},{"@type":"Question","name":"Apakah foto saya diunggah ke server?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Semua pemrosesan terjadi di browser Anda; foto tidak pernah meninggalkan perangkat."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://aixuno.com/id/"}]}]}</script>
 <meta property="og:image" content="https://aixuno.com/og-image.png" />
@@ -58,6 +58,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="/id/"><span class="brand__mark">ID</span>Foto Dokumen</a>
+          <span class="brand-tag">Lokal · Privat · Gratis</span>
     <nav class="nav" aria-label="Di halaman ini">
       <a href="/passport-photo-size/">Semua ukuran</a>
       <a href="/id/#faq">FAQ</a>
@@ -91,13 +92,19 @@
       <p style="color: #6b7280; font-size: 13px; margin: 10px 0 0">Gratis, langsung di browser</p>
     </div>
 <main id="main">
-<section class="hero">
-<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Diproses di browser · Tanpa daftar · Foto tidak diunggah · Gratis</p>
-<h1>Pembuat<br /><span class="grad">Foto Dokumen Gratis</span></h1>
-<p class="hero__lead">Unggah selfie dan dapatkan foto sesuai syarat: kartu pelajar 3×4, paspor 4×6, visa 2×2 — latar putih otomatis, ukuran tepat, semuanya di browser Anda.</p>
-<p class="hero__meta">Kartu pelajar 3×4 · Paspor 4×6 · Visa 2×2 · Latar putih</p>
-<p style="margin-top:18px"><a class="button button--primary" href="/id/?size=brazil_3x4">Buat foto dokumen — gratis</a></p>
-</section>
+<section class="hero hero--compact">
+        <div class="hero__main">
+          <h1>Pembuat <span class="grad">Foto Dokumen Gratis</span></h1>
+          <p class="hero__lead">Unggah selfie dan dapatkan foto sesuai syarat: kartu pelajar 3×4, paspor 4×6, visa 2×2 — latar putih otomatis, ukuran tepat, semuanya di browser Anda.</p>
+          <button type="button" class="button button--primary hero__cta" id="hero-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'})">Buat foto sekarang</button>
+        </div>
+        <ul class="hero__badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Jalan di browser</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Tanpa unggahan</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gratis selamanya</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Tanpa daftar</li>
+        </ul>
+      </section>
 
 <section class="tool wrap" id="tool" aria-label="Persyaratan">
 <div class="panel">

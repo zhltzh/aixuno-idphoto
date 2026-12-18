@@ -29,7 +29,7 @@
 <meta property="og:description" content="Tạo ảnh 4×6, ảnh 3×4 miễn phí ngay trên trình duyệt: CCCD gắn chip, hộ chiếu, visa — nền trắng, kích thước chuẩn, không tải ảnh lên server." />
 <meta property="og:url" content="https://aixuno.com/vi/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../styles.css?v=6" />
+<link rel="stylesheet" href="../styles.css?v=7" />
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?ef887868142b18a0c32bd9e20da7d91f";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Tạo Ảnh Thẻ","url":"https://aixuno.com/vi/","description":"Tạo ảnh 4×6, ảnh 3×4 miễn phí ngay trên trình duyệt: CCCD gắn chip, hộ chiếu, visa — nền trắng, kích thước chuẩn, không tải ảnh lên server.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"vi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ảnh CCCD gắn chip kích thước bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"4×6cm nền trắng. Khi đổi thẻ CCCD giai đoạn 2024-2027, chuẩn bị sẵn ảnh 4×6 đúng quy định để hồ sơ nhanh hơn."}},{"@type":"Question","name":"Một ảnh selfie dùng được cho mấy loại giấy tờ?","acceptedAnswer":{"@type":"Answer","text":"Tất cả — từ một selfie xuất được 4×6 (CCCD), 3×4 (hồ sơ), 45×45 (visa Nhật) cùng lúc."}},{"@type":"Question","name":"Ảnh có bị tải lên server không?","acceptedAnswer":{"@type":"Answer","text":"Không. Toàn bộ xử lý trên trình duyệt; ảnh không bao giờ rời thiết bị của bạn."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://aixuno.com/vi/"}]}]}</script>
 <meta property="og:image" content="https://aixuno.com/og-image.png" />
@@ -58,6 +58,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="/vi/"><span class="brand__mark">ID</span>Ảnh Thẻ</a>
+          <span class="brand-tag">Cục bộ · Riêng tư · Miễn phí</span>
     <nav class="nav" aria-label="Trên trang này">
       <a href="/passport-photo-size/">Tất cả kích thước</a>
       <a href="/vi/#faq">FAQ</a>
@@ -91,13 +92,19 @@
       <a href="/?size=us_visa" style="display: inline-block; background: #2563eb; color: #fff; font-weight: 700; padding: 14px 30px; border-radius: 12px; text-decoration: none; font-size: 17px">Tạo ảnh 4×6 ngay bây giờ</a>
       <p style="color: #6b7280; font-size: 13px; margin: 10px 0 0">Miễn phí, xử lý ngay trên trình duyệt</p>
     </div>
-<section class="hero">
-<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Xử lý trên trình duyệt · Không cần đăng ký · Ảnh không tải lên · Miễn phí</p>
-<h1>Tạo<br /><span class="grad">Ảnh Thẻ Miễn Phí</span></h1>
-<p class="hero__lead">Tải ảnh selfie lên và nhận ảnh đúng quy định: CCCD gắn chip 4×6, hộ chiếu 3×4, visa — thay nền trắng tự động, cắt chính xác, tất cả trong trình duyệt.</p>
-<p class="hero__meta">CCCD 4×6 · Hộ chiếu 3×4 · Visa Nhật 45×45 · Nền trắng</p>
-<p style="margin-top:18px"><a class="button button--primary" href="/vi/?size=vietnam_visa">Tạo ảnh thẻ — miễn phí</a></p>
-</section>
+<section class="hero hero--compact">
+        <div class="hero__main">
+          <h1>Tạo <span class="grad">Ảnh Thẻ Miễn Phí</span></h1>
+          <p class="hero__lead">Tải ảnh selfie lên và nhận ảnh đúng quy định: CCCD gắn chip 4×6, hộ chiếu 3×4, visa — thay nền trắng tự động, cắt chính xác, tất cả trong trình duyệt.</p>
+          <button type="button" class="button button--primary hero__cta" id="hero-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'})">Tạo ảnh ngay</button>
+        </div>
+        <ul class="hero__badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Chạy trên trình duyệt</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Không tải lên</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Miễn phí mãi mãi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Không cần đăng ký</li>
+        </ul>
+      </section>
 
 <section class="tool wrap" id="tool" aria-label="Quy định">
 <div class="panel">

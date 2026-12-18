@@ -1785,3 +1785,46 @@ html, body { overflow-x: clip; }
 .ecosystem-card--dt:hover { background: #475569; }
 .ecosystem-card--id { background: #1e40af; }
 .ecosystem-card--id:hover { background: #1e3a8a; }
+
+
+/* ===== v7: 首页 UX 六点改造 ===== */
+/* 1. header tagline（brand 右侧隐私卖点） */
+.brand-tag { font-size: 11.5px; color: var(--ink-3, #6b7280); letter-spacing: .02em; white-space: nowrap; border-left: 1px solid var(--line, #e5e7eb); padding-left: 12px; }
+@media (max-width: 720px) { .brand-tag { display: none; } }
+
+/* 2. hero 紧凑化：两栏（主文案 + trust 徽章），首屏直达工具区 */
+.hero--compact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: center; width: 100%; padding: 34px max(24px, calc((100% - 1120px) / 2 + 24px)) 30px; }
+.hero--compact .hero__main { max-width: 640px; }
+.hero--compact h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); line-height: 1.12; letter-spacing: -0.02em; }
+.hero--compact .hero__lead { margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2, #4b5563); max-width: 560px; }
+.hero--compact .hero__cta { margin: 0; }
+.hero__badges { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; }
+.hero__badges li { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2, #374151); background: var(--surface, #fff); border: 1px solid var(--line, #e5e7eb); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+.hero__badges svg { width: 15px; height: 15px; color: #2563eb; flex: 0 0 auto; }
+[dir="rtl"] .hero__badges li { flex-direction: row-reverse; }
+.hero__about { margin-top: 8px; }
+@media (max-width: 860px) {
+  .hero--compact { grid-template-columns: 1fr; padding-top: 26px; }
+  .hero__badges { flex-direction: row; flex-wrap: wrap; }
+  .hero--compact .hero__cta { width: 100%; }
+}
+
+/* 3. 尺寸分组折叠（<details> 原生） */
+.size-group { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; padding: 0; margin: 0 0 8px; background: var(--surface, #fff); }
+.size-group__title { list-style: none; cursor: pointer; padding: 10px 14px; font-size: 13.5px; font-weight: 700; color: var(--ink-2, #374151); display: flex; align-items: center; gap: 8px; user-select: none; }
+.size-group__title::before { content: "\25B8"; color: var(--ink-3, #9ca3af); transition: transform .15s; display: inline-block; }
+[dir="rtl"] .size-group__title::before { transform: scaleX(-1); }
+.size-group[open] > .size-group__title::before { transform: rotate(90deg); }
+.size-group[open] > .size-group__title { border-bottom: 1px solid var(--line, #eef2f7); }
+.size-group__title::-webkit-details-marker { display: none; }
+.size-group .chips { padding: 12px 14px; }
+
+/* 4. 预览旁重传按钮 */
+.result__reupload { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 9px 16px; }
+.result__reupload svg { width: 15px; height: 15px; }
+
+/* 5. 移入 tips 的原长文案 */
+.section__lead.hero__about { max-width: 760px; }
+
+/* 6. tool 区上提（首屏可见） */
+.tool { padding-top: 8px; }

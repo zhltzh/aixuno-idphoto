@@ -29,7 +29,7 @@
 <meta property="og:description" content="Crie sua foto 3×4 grátis no navegador: passaporte brasileiro, visto japonês/europeu, RG digital — fundo branco, sem enviar sua foto para servidor algum." />
 <meta property="og:url" content="https://aixuno.com/pt/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../styles.css?v=6" />
+<link rel="stylesheet" href="../styles.css?v=7" />
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?ef887868142b18a0c32bd9e20da7d91f";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Criador de Fotos 3×4","url":"https://aixuno.com/pt/","description":"Crie sua foto 3×4 grátis no navegador: passaporte brasileiro, visto japonês/europeu, RG digital — fundo branco, sem enviar sua foto para servidor algum.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"pt","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3×4 serve para passaporte?","acceptedAnswer":{"@type":"Answer","text":"Depende do posto — muitos aceitam 3×4, alguns pedem 5×7. O passaporte no exterior (por exemplo no Japão) tem regras próprias; confira no consulado e gere o tamanho exato aqui."}},{"@type":"Question","name":"Morando no Japão, que foto o visto pede?","acceptedAnswer":{"@type":"Answer","text":"Quadrado 45×45 mm, fundo claro, sem óculos. É diferente do 3×4 brasileiro — gere os dois formatos com a mesma foto."}},{"@type":"Question","name":"Minha foto é enviada para algum servidor?","acceptedAnswer":{"@type":"Answer","text":"Não. Todo o processamento é local, no seu navegador."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://aixuno.com/pt/"}]}]}</script>
 <meta property="og:image" content="https://aixuno.com/og-image.png" />
@@ -58,6 +58,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="/pt/"><span class="brand__mark">ID</span>Foto 3×4</a>
+          <span class="brand-tag">Local · Privado · Grátis</span>
     <nav class="nav" aria-label="Nesta página">
       <a href="/passport-photo-size/">Todos os tamanhos</a>
       <a href="/pt/#faq">FAQ</a>
@@ -91,13 +92,19 @@
       <p style="color: #6b7280; font-size: 13px; margin: 10px 0 0">Grátis, direto no navegador</p>
     </div>
 <main id="main">
-<section class="hero">
-<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Roda no seu navegador · Sem cadastro · Sua foto não é enviada · Grátis</p>
-<h1>Criador de<br /><span class="grad">Fotos 3×4 Grátis</span></h1>
-<p class="hero__lead">Tire a selfie e receba a foto no formato do seu documento: 3×4 brasileiro, passaporte, visto do Japão ou Schengen — corte exato, fundo branco, tudo local no navegador.</p>
-<p class="hero__meta">3×4 cm · Passaporte · Visto Japão 45×45 · Schengen 35×45 · Fundo branco</p>
-<p style="margin-top:18px"><a class="button button--primary" href="/pt/?size=brazil_3x4">Fazer minha foto 3×4 — grátis</a></p>
-</section>
+<section class="hero hero--compact">
+        <div class="hero__main">
+          <h1>Criador de <span class="grad">Fotos 3×4 Grátis</span></h1>
+          <p class="hero__lead">Tire a selfie e receba a foto no formato do seu documento: 3×4 brasileiro, passaporte, visto do Japão ou Schengen — corte exato, fundo branco, tudo local no navegador.</p>
+          <button type="button" class="button button--primary hero__cta" id="hero-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'})">Criar minha foto</button>
+        </div>
+        <ul class="hero__badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Roda no navegador</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Nada é enviado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Grátis para sempre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Sem cadastro</li>
+        </ul>
+      </section>
 
 <section class="tool wrap" id="tool" aria-label="Requisitos">
 <div class="panel">

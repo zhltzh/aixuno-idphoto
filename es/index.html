@@ -29,7 +29,7 @@
 <meta property="og:description" content="Crea tu foto de carnet gratis en el navegador: 4×4 cm (INE Mexicano), 3.5×4.5 (pasaporte Schengen/EEUU), fondo blanco o claro, sin subir tu foto a ningún servidor." />
 <meta property="og:url" content="https://aixuno.com/es/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../styles.css?v=6" />
+<link rel="stylesheet" href="../styles.css?v=7" />
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?ef887868142b18a0c32bd9e20da7d91f";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Creador de Fotos Carnet","url":"https://aixuno.com/es/","description":"Crea tu foto de carnet gratis en el navegador: 4×4 cm (INE Mexicano), 3.5×4.5 (pasaporte Schengen/EEUU), fondo blanco o claro, sin subir tu foto a ningún servidor.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué tamaño es la foto de la INE?","acceptedAnswer":{"@type":"Answer","text":"4×4 cm es lo más común para trámites escolares y laborales en México; la herramienta lo genera exacto (472×472 px a 300 dpi)."}},{"@type":"Question","name":"¿Puedo usar una foto de INE para la visa de EE.UU.?","acceptedAnswer":{"@type":"Answer","text":"No — la visa EE.UU. pide 2×2 pulgadas cuadrado, no 4×4 cm vertical. Genera cada formato por separado con el mismo retrato."}},{"@type":"Question","name":"¿La foto se sube a algún servidor?","acceptedAnswer":{"@type":"Answer","text":"No. Todo el procesamiento ocurre en tu navegador; la foto nunca sale de tu dispositivo."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://aixuno.com/es/"}]}]}</script>
 <meta property="og:image" content="https://aixuno.com/og-image.png" />
@@ -58,6 +58,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="/es/"><span class="brand__mark">ID</span>Foto Carnet</a>
+          <span class="brand-tag">Local · Privado · Gratis</span>
     <nav class="nav" aria-label="En esta página">
       <a href="/passport-photo-size/">Todos los tamaños</a>
       <a href="/es/#faq">FAQ</a>
@@ -91,13 +92,19 @@
       <p style="color: #6b7280; font-size: 13px; margin: 10px 0 0">Gratis, todo en tu navegador</p>
     </div>
 <main id="main">
-<section class="hero">
-<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Funciona en tu navegador · Sin registro · Tu foto no se sube · Gratis</p>
-<h1>Creador de<br /><span class="grad">Fotos Carnet Gratis</span></h1>
-<p class="hero__lead">Sube una selfie y obtén la foto de carnet que tu trámite pide: INE 4×4, pasaporte, visa Schengen o de EE.UU. — fondo blanco garantizado, recorte exacto, todo en tu navegador.</p>
-<p class="hero__meta">INE 4×4 cm · Pasaporte 3.5×4.5 · Visa EE.UU. 2×2 · Fondo blanco</p>
-<p style="margin-top:18px"><a class="button button--primary" href="/es/?size=mexico_carnet">Hacer mi foto de carnet — gratis</a></p>
-</section>
+<section class="hero hero--compact">
+        <div class="hero__main">
+          <h1>Creador de <span class="grad">Fotos Carnet Gratis</span></h1>
+          <p class="hero__lead">Sube una selfie y obtén la foto de carnet que tu trámite pide: INE 4×4, pasaporte, visa Schengen o de EE.UU.</p>
+          <button type="button" class="button button--primary hero__cta" id="hero-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'})">Crear mi foto</button>
+        </div>
+        <ul class="hero__badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Funciona en tu navegador</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Nada se sube</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gratis para siempre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Sin registro</li>
+        </ul>
+      </section>
 
 <section class="tool wrap" id="tool" aria-label="Requisitos">
 <div class="panel">

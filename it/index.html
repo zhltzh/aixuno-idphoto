@@ -29,7 +29,7 @@
 <meta property="og:description" content="Crea la foto tessera gratis nel browser: Carta d'Identità 45×50mm, passaporto 35×45, visti — sfondo bianco, misure esatte, nessun upload." />
 <meta property="og:url" content="https://aixuno.com/it/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../styles.css?v=6" />
+<link rel="stylesheet" href="../styles.css?v=7" />
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?ef887868142b18a0c32bd9e20da7d91f";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Creatore Foto Tessera","url":"https://aixuno.com/it/","description":"Crea la foto tessera gratis nel browser: Carta d'Identità 45×50mm, passaporto 35×45, visti — sfondo bianco, misure esatte, nessun upload.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto misura la foto per la Carta d'Identità?","acceptedAnswer":{"@type":"Answer","text":"45×50mm con testa tra 30 e 36mm, sfondo bianco. È diversa dal formato passaporto (35×45) — generale separatamente dallo stesso selfie."}},{"@type":"Question","name":"Posso usare la foto della CI per il passaporto?","acceptedAnswer":{"@type":"Answer","text":"No — il passaporto richiede 35×45mm, la CI 45×50mm. Dallo stesso selfie puoi generare entrambi con due click."}},{"@type":"Question","name":"La foto viene caricata su un server?","acceptedAnswer":{"@type":"Answer","text":"No. Tutta l'elaborazione avviene nel browser; la foto non lascia mai il tuo dispositivo."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aixuno.com/it/"}]}]}</script>
 <meta property="og:image" content="https://aixuno.com/og-image.png" />
@@ -58,6 +58,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="/it/"><span class="brand__mark">ID</span>Foto Tessera</a>
+          <span class="brand-tag">Locale · Privato · Gratis</span>
     <nav class="nav" aria-label="In questa pagina">
       <a href="/passport-photo-size/">Tutte le misure</a>
       <a href="/it/#faq">FAQ</a>
@@ -91,13 +92,19 @@
       <a href="/?size=us_visa" style="display: inline-block; background: #2563eb; color: #fff; font-weight: 700; padding: 14px 30px; border-radius: 12px; text-decoration: none; font-size: 17px">Fai subito la tua foto tessera</a>
       <p style="color: #6b7280; font-size: 13px; margin: 10px 0 0">Gratis, tutto nel browser</p>
     </div>
-<section class="hero">
-<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Funziona nel browser · Senza registrazione · Nessun upload · Gratuito</p>
-<h1>Creatore<br /><span class="grad">Foto Tessera Gratis</span></h1>
-<p class="hero__lead">Carica un selfie e ottieni la foto tessera richiesta dal tuo documento: Carta d'Identità 45×50, passaporto 35×45, visto Schengen o USA — sfondo bianco garantito, ritaglio preciso, tutto nel browser.</p>
-<p class="hero__meta">CI 45×50mm · Passaporto 35×45 · Schengen · USA 2×2 · Sfondo bianco</p>
-<p style="margin-top:18px"><a class="button button--primary" href="/it/?size=it_ci">Crea la foto tessera — gratis</a></p>
-</section>
+<section class="hero hero--compact">
+        <div class="hero__main">
+          <h1>Creatore <span class="grad">Foto Tessera Gratis</span></h1>
+          <p class="hero__lead">Carica un selfie e ottieni la foto tessera richiesta dal tuo documento: Carta d'Identità 45×50, passaporto 35×45, visto Schengen o USA — sfondo bianco garantito, ritaglio preciso, tutto nel browser.</p>
+          <button type="button" class="button button--primary hero__cta" id="hero-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'})">Crea la foto</button>
+        </div>
+        <ul class="hero__badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Funziona nel browser</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Nessun caricamento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Gratis per sempre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Senza registrazione</li>
+        </ul>
+      </section>
 
 <section class="tool wrap" id="tool" aria-label="Requisiti">
 <div class="panel">

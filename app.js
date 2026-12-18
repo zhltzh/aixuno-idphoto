@@ -119,10 +119,20 @@ function makeSizeChip(key) {
 }
 
 function buildSizeChips() {
+  // 默认展开组：语言相关组 + 含当前预选规格的组，其余折叠（<details> 原生折叠）
+  const DEFAULT_GROUPS = {
+    zh: ['common', 'cert', 'visa'],
+    ja: ['intl', 'common'],
+    ko: ['intl', 'common'],
+  };
+  const openGroups = new Set(DEFAULT_GROUPS[LANG] || ['intl', 'common']);
+  const activeKey = state.sizeKey;
   for (const group of SIZE_GROUPS) {
-    const wrap = document.createElement('div');
+    if (group.items.includes(activeKey)) openGroups.add(group.key);
+    const wrap = document.createElement('details');
     wrap.className = 'size-group';
-    const title = document.createElement('p');
+    wrap.open = openGroups.has(group.key);
+    const title = document.createElement('summary');
     title.className = 'size-group__title';
     title.textContent = T.groups[group.key] ?? group.label;
     const chips = document.createElement('div');
@@ -884,7 +894,15 @@ function bindEvents() {
 
   el.downloadSingle.addEventListener('click', downloadSingle);
   el.downloadLayout.addEventListener('click', downloadLayout);
-  el.restart.addEventListener('click', resetAll);
+  // 重传 = 重置并直接打开文件选择器（预览旁 + actions 里两处入口）
+  const reupload = () => { resetAll(); el.file.click(); };
+  el.restart.addEventListener('click', reupload);
+  const restartTop = document.getElementById('restart-top');
+  if (restartTop) restartTop.addEventListener('click', reupload);
+  const heroCta = document.getElementById('hero-cta');
+  if (heroCta) heroCta.addEventListener('click', () => {
+    document.getElementById('tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // 微调滑块：拖动实时预览
   el.faceAlign.addEventListener('change', () => {
@@ -1008,3 +1026,23 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+/* ---------- 首访 3 秒自动滚到工具区（用户未手动操作时不打断） ---------- */
+(function autoRevealTool() {
+  try {
+    if (sessionStorage.getItem('idphoto-revealed')) return;
+    if (location.hash || /[?&]size=/.test(location.search)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sessionStorage.setItem('idphoto-revealed', '1');
+    let userActed = false;
+    const mark = () => { userActed = true; };
+    for (const ev of ['wheel', 'touchmove', 'keydown']) {
+      addEventListener(ev, mark, { once: true, passive: true });
+    }
+    setTimeout(() => {
+      if (userActed || scrollY > 80) return;
+      const tool = document.getElementById('tool');
+      if (tool) tool.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 3000);
+  } catch (e) {}
+})();

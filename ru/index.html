@@ -29,7 +29,7 @@
 <meta property="og:description" content="Сделайте фото на визу бесплатно в браузере: виза в Японию 45×45, Шенген 35×45, США 2×2 — белый фон, точный размер, фото не загружается на сервер." />
 <meta property="og:url" content="https://aixuno.com/ru/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../styles.css?v=6" />
+<link rel="stylesheet" href="../styles.css?v=7" />
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?ef887868142b18a0c32bd9e20da7d91f";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Создатель фото на визу","url":"https://aixuno.com/ru/","description":"Сделайте фото на визу бесплатно в браузере: виза в Японию 45×45, Шенген 35×45, США 2×2 — белый фон, точный размер, фото не загружается на сервер.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какой размер фото на визу в Японию?","acceptedAnswer":{"@type":"Answer","text":"Квадрат 45×45 мм — не 35×45, как для Шенгена. Это самая частая ошибка при подаче."}},{"@type":"Question","name":"Можно обрезать фото 3,5×4,5 под Шенген?","acceptedAnswer":{"@type":"Answer","text":"Не нужно — обрежется голова. Загрузите исходное фото и сгенерируйте 35×45 заново: инструмент кадрирует правильно."}},{"@type":"Question","name":"Фото уходит на сервер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Обработка идёт локально в браузере, фото не покидает устройство."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aixuno.com/ru/"}]}]}</script>
 <meta property="og:image" content="https://aixuno.com/og-image.png" />
@@ -58,6 +58,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="/ru/"><span class="brand__mark">ID</span>Фото на визу</a>
+          <span class="brand-tag">Локально · Приватно · Бесплатно</span>
     <nav class="nav" aria-label="На этой странице">
       <a href="/passport-photo-size/">Все размеры</a>
       <a href="/ru/#faq">FAQ</a>
@@ -91,13 +92,19 @@
       <p style="color: #6b7280; font-size: 13px; margin: 10px 0 0">Бесплатно, прямо в браузере</p>
     </div>
 <main id="main">
-<section class="hero">
-<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Обработка в браузере · Без регистрации · Фото не загружается · Бесплатно</p>
-<h1>Бесплатное<br /><span class="grad">фото на визу онлайн</span></h1>
-<p class="hero__lead">Загрузите селфи и получите фото точно под требования консульства: виза в Японию 45×45 мм, Шенген 35×45, США 2×2 — белый фон, точная кадрировка, всё локально.</p>
-<p class="hero__meta">Япония 45×45 · Шенген 35×45 · США 2×2 · Белый фон</p>
-<p style="margin-top:18px"><a class="button button--primary" href="/ru/?size=japan_visa_sq">Сделать фото на визу — бесплатно</a></p>
-</section>
+<section class="hero hero--compact">
+        <div class="hero__main">
+          <h1>Бесплатное <span class="grad">фото на визу онлайн</span></h1>
+          <p class="hero__lead">Загрузите селфи и получите фото точно под требования консульства: виза в Японию 45×45 мм, Шенген 35×45, США 2×2 — белый фон, точная кадрировка, всё локально.</p>
+          <button type="button" class="button button--primary hero__cta" id="hero-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth',block:'start'})">Создать фото</button>
+        </div>
+        <ul class="hero__badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>Работает в браузере</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Без загрузки на сервер</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Бесплатно навсегда</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Без регистрации</li>
+        </ul>
+      </section>
 
 <section class="tool wrap" id="tool" aria-label="Требования">
 <div class="panel">
