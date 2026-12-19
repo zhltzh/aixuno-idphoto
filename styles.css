@@ -1829,6 +1829,12 @@ html, body { overflow-x: clip; }
 /* 6. tool 区上提（首屏可见） */
 .tool { padding-top: 8px; }
 
+/* 7. 移动端隐藏站群顶条（9 项 375px 溢出 652px，产生横向拖动；
+   SEO 爬虫不执行 media query，链接仍可收录） */
+@media (max-width: 640px) {
+  .site-net { display: none; }
+}
+
 
 /* ===== v8: 结果面板操作优先 + select + 模型浮层 + 完成反馈 ===== */
 /* 1. 尺寸下拉（替代 37 项 chips 霸屏） */
