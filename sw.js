@@ -11,7 +11,7 @@
  *  - CDN 运行库（onnxruntime-web、fflate）：cache-first，离线可抠图
  */
 
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const SHELL_CACHE = `idphoto-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `idphoto-runtime-${CACHE_VERSION}`;
 
@@ -98,6 +98,31 @@ async function cacheFirst(request, cacheName) {
   return response;
 }
 
+/**
+ * 同源静态资源：network-first——每次都走网络拿最新版本，缓存仅离线兜底。
+ * 此前对 JS/CSS 用 cacheFirst，配合 HTTP 缓存窗口会出现"新 HTML 引旧 JS"
+ * 的混合版本（旧 JS 找不到新元素直接崩、面板塌乱），用户端反复看到旧版。
+ * 模型/wasm 等大文件（内容不变）仍走 cacheFirst 省流量。
+ */
+async function staticNetFirst(request) {
+  const cache = await caches.open(SHELL_CACHE);
+  try {
+    const fresh = await fetch(request);
+    if (fresh && fresh.ok) {
+      await cache.put(request, fresh.clone()).catch(() => {});
+    }
+    return fresh;
+  } catch {
+    const cached = await cache.match(request);
+    return cached || Response.error();
+  }
+}
+
+/** 大体积且内容不变的资源（模型/wasm）才允许缓存优先 */
+function isImmutableAsset(url) {
+  return /\.(onnx|wasm)$/i.test(url.pathname);
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -110,7 +135,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    event.respondWith(cacheFirst(request, SHELL_CACHE));
+    if (isImmutableAsset(url)) {
+      event.respondWith(cacheFirst(request, SHELL_CACHE));
+    } else {
+      event.respondWith(staticNetFirst(request));
+    }
     return;
   }
 

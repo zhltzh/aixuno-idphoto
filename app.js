@@ -1101,9 +1101,12 @@ el.batchExport.disabled = true;
 el.faceAlign.checked = state.faceAlign;
 
 // 注册 Service Worker，实现离线可用（路径用相对地址，兼容子目录部署）
+// updateViaCache:'none' —— SW 自身更新检查绕过 HTTP 缓存：
+// 否则 GitHub Pages 10 分钟 HTTP 缓存窗口内浏览器不重新拉 sw.js，
+// 用户会被旧 SW + 旧缓存锁在老版本上（新 HTML 配旧 JS → 初始化崩）。
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(new URL('./sw.js', import.meta.url)).catch(() => {
+    navigator.serviceWorker.register(new URL('./sw.js', import.meta.url), { updateViaCache: 'none' }).catch(() => {
       // 注册失败（如用 file:// 打开）不影响工具本身
     });
   });
