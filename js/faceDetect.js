@@ -17,7 +17,7 @@
  * 取 score 最高的一个检测结果（证件照场景通常单人脸）。
  */
 
-import { ensureOrt } from './remover.js';
+import { ensureOrt, AI_DL } from './remover.js';
 
 const MODEL_URL = new URL('../public/models/yunet/yunet-v2.onnx', import.meta.url).href;
 const SCORE_THRESHOLD = 0.1; // 内部粗筛：低于此丢弃。放行/拦截与锚点采用由 app.js 三档决策
@@ -30,10 +30,11 @@ async function ensureSession(onStatus) {
   if (sessionPromise) return sessionPromise;
   sessionPromise = (async () => {
     const ort = await ensureOrt(onStatus);
-    onStatus?.('正在加载人脸检测模型（约 230KB，仅首次）');
+    onStatus?.('正在下载人脸检测模型（约 230KB，仅首次）');
     const res = await fetch(MODEL_URL);
     if (!res.ok) throw new Error(`人脸检测模型下载失败（HTTP ${res.status}）`);
     const buffer = await res.arrayBuffer();
+    AI_DL.done += buffer.byteLength;
     const session = await ort.InferenceSession.create(buffer, {
       executionProviders: ['wasm'],
       graphOptimizationLevel: 'all',
@@ -64,22 +65,44 @@ function flattenToGray(cutout) {
 }
 
 /**
- * @param {HTMLCanvasElement} cutout 抠图结果（坐标即 cutout 坐标系）
- * @returns {Promise<{box:{x,y,w,h}, score:number, rightEye:{x,y}, leftEye:{x,y}}|null>}
- *   null = 模型正常运行但没有检测到人脸
- * @throws 模型/运行库加载失败（网络原因），调用方应回退轮廓估算而不是拦截
+ * 检测全部人脸（先检后抠/多人识别的正式入口）。
+ * 双尺度（640 常规 + 1280 小脸/远景）合并去重后按分数降序。
+ * @returns {Promise<Array<{box,score,rightEye,leftEye}>>} 空数组 = 无脸
+ * @throws 模型/运行库加载或推理失败——调用方必须拦截提示重试，不得放行
  */
-export async function detectFace(cutout, onStatus) {
+export async function detectFaces(cutout, onStatus) {
   const { ort, session } = await ensureSession(onStatus);
-
-  // 两尺度检测并取最高分：640 覆盖常规自拍/半身；1280 网格加密救回
+  // 两尺度检测并合并：640 覆盖常规自拍/半身；1280 网格加密救回
   // 合影/远景/小脸（模型为动态尺寸输入，代价约 0.3s）。
-  // 之前"640 无结果才跑 1280"会漏掉 640 尺度低分（0.4x）但 1280 高分的情况。
-  const a = await runInference(ort, session, cutout, INPUT_SIZE);
-  const b = await runInference(ort, session, cutout, INPUT_SIZE * 2);
-  if (!a) return b;
-  if (!b) return a;
-  return a.score >= b.score ? a : b;
+  // 任一尺度推理异常时降级用另一尺度结果（防止单尺度异常丢有效检测）。
+  let a = [], b = [];
+  try { a = await runInference(ort, session, cutout, INPUT_SIZE); } catch (e) { a = []; }
+  try { b = await runInference(ort, session, cutout, INPUT_SIZE * 2); } catch (e) { b = []; }
+  if (!a.length && !b.length) return [];
+  // 合并 + 按分数取优（NMS 跨尺度去重）
+  const all = [...a, ...b].sort((x, y) => y.score - x.score);
+  const iou = (p, q) => {
+    const x1 = Math.max(p.box.x, q.box.x), y1 = Math.max(p.box.y, q.box.y);
+    const x2 = Math.min(p.box.x + p.box.w, q.box.x + q.box.w);
+    const y2 = Math.min(p.box.y + p.box.h, q.box.y + q.box.h);
+    const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    return inter / (p.box.w * p.box.h + q.box.w * q.box.h - inter);
+  };
+  const kept = [];
+  for (const f of all) {
+    if (kept.some((k) => iou(k, f) > 0.45)) continue;
+    kept.push(f);
+  }
+  // 多脸判定只统计高置信人脸（≥0.55 与决策线一致）：
+  // 低分候选（0.1~0.5）多为背景纹理/镜面/模糊残影的假阳性，
+  // 计入人数会把单人照误判为多人（Lenna 实测 7 框中 6 个为噪声）
+  return kept.filter((f) => f.score >= 0.55);
+}
+
+/** 兼容旧调用：仅返回最高分单脸（或 null） */
+export async function detectFace(cutout, onStatus) {
+  const faces = await detectFaces(cutout, onStatus);
+  return faces[0] ?? null;
 }
 
 async function runInference(ort, session, cutout, size) {
@@ -136,9 +159,7 @@ async function runInference(ort, session, cutout, size) {
   // 之前误加 sigmoid 是基于严重退化的老照片测试图（官方接口亦检不出）误判。
   const STRIDES = [8, 16, 32];
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-
-  let best = null;
-  let bestScore = 0;
+  const faces = [];
 
   for (const stride of STRIDES) {
     const cols = detW / stride;
@@ -152,7 +173,7 @@ async function runInference(ort, session, cutout, size) {
       for (let c = 0; c < cols; c++) {
         const idx = r * cols + c;
         const score = Math.sqrt(clamp01(clsData[idx]) * clamp01(objData[idx]));
-        if (score < SCORE_THRESHOLD || score <= bestScore) continue;
+        if (score < SCORE_THRESHOLD) continue;
         // letterbox 空间的 decode
         const cx = (c + bboxData[idx * 4 + 0]) * stride;
         const cy = (r + bboxData[idx * 4 + 1]) * stride;
@@ -163,29 +184,40 @@ async function runInference(ort, session, cutout, size) {
         // 5 个关键点：右眼、左眼、鼻尖、右嘴角、左嘴角
         const kx = (i2) => (kpsData[idx * 10 + i2 * 2] + c) * stride;
         const ky = (i2) => (kpsData[idx * 10 + i2 * 2 + 1] + r) * stride;
-        best = {
+        faces.push({
           box: { x: x1, y: y1, w, h },
           score,
           rightEye: { x: kx(0), y: ky(0) },
           leftEye: { x: kx(1), y: ky(1) },
-        };
-        bestScore = score;
+        });
       }
     }
   }
-  if (!best) return null;
 
-  // letterbox 逆映射回 cutout 坐标系
+  // letterbox 逆映射回源图坐标系
   const map = (p) => ({ x: (p.x - pasteX) / scale, y: (p.y - pasteY) / scale });
-  const b = map(best.box);
-  const re = map(best.rightEye);
-  const le = map(best.leftEye);
-  return {
-    box: { x: b.x, y: b.y, w: best.box.w / scale, h: best.box.h / scale },
-    score: bestScore,
-    rightEye: re,
-    leftEye: le,
+  for (const f of faces) {
+    const b = map(f.box);
+    f.box = { x: b.x, y: b.y, w: f.box.w / scale, h: f.box.h / scale };
+    f.rightEye = map(f.rightEye);
+    f.leftEye = map(f.leftEye);
+  }
+
+  // NMS（IoU>0.5 合并同脸）+ 按分数排序
+  faces.sort((a, b) => b.score - a.score);
+  const iou = (a, b) => {
+    const x1 = Math.max(a.box.x, b.box.x), y1 = Math.max(a.box.y, b.box.y);
+    const x2 = Math.min(a.box.x + a.box.w, b.box.x + b.box.w);
+    const y2 = Math.min(a.box.y + a.box.h, b.box.y + b.box.h);
+    const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    return inter / (a.box.w * a.box.h + b.box.w * b.box.h - inter);
   };
+  const kept = [];
+  for (const f of faces) {
+    if (kept.some((k) => iou(k, f) > 0.5)) continue;
+    kept.push(f);
+  }
+  return kept;
 }
 
 /**

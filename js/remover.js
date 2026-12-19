@@ -105,6 +105,16 @@ export async function ensureOrt(onStatus) {
   }
 }
 
+/** AI 资源统一清单（B04）：全部必要下载资源的字节总量与已下载量。
+ *  gate 定时读取该对象渲染总进度（"已下载 12.1/17.7MB（68%）"）——
+ *  按真实字节累计，禁止模拟。 */
+export const AI_DL = { total: 0, done: 0 };
+function __aiAdd(bytes) { AI_DL.done += bytes; }
+(function initAIDl() {
+  // wasm 12.9MB + u2netp 4.57MB + yunet 0.23MB（与 public/ 实际文件一致）
+  AI_DL.total = 13164738 + 4574861 + 229738;
+})();
+
 /** 带百分比进度地预热 wasm（读流进 SW CacheStorage，消除 ort 内部
  *  fetch 的第二次网络下载——C07 重复下载修复） */
 async function preloadWasm(onStatus) {
@@ -121,6 +131,7 @@ async function preloadWasm(onStatus) {
     if (done) break;
     chunks.push(value);
     received += value.length;
+    __aiAdd(value.length);
     onStatus?.(total
       ? `正在下载 AI 引擎 ${Math.min(99, Math.round((received / total) * 100))}%（仅首次）`
       : `正在下载 AI 引擎 ${(received / 1024 / 1024).toFixed(1)}MB（仅首次）`);
@@ -157,6 +168,7 @@ async function fetchModelBuffer(onStatus) {
     if (done) break;
     chunks.push(value);
     received += value.length;
+    __aiAdd(value.length);
     onStatus?.(`正在下载 AI 模型 ${Math.min(99, Math.round((received / total) * 100))}%（仅首次）`);
   }
   if (!received) throw new Error('AI 模型下载失败，请刷新页面重试');

@@ -1835,6 +1835,24 @@ html, body { overflow-x: clip; }
   .site-net { display: none; }
 }
 
+/* ===== v12: A 组高频直接展示（FIX-003 原型） ===== */
+/* 背景色移照片下方（预览列内） */
+.panel-below-photo { margin-top: 14px; width: 100%; border: 1px solid var(--line, #e2e8f0); border-radius: 12px; padding: 12px 14px; background: var(--surface, #fff); }
+.panel-below-photo .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.panel-below-photo .swatch { width: 34px; height: 34px; }
+/* 常用规格平铺 */
+.size-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.size-quick__chip { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1px solid var(--line, #dfe5ee); border-radius: 10px; background: #fff; cursor: pointer; min-height: 52px; }
+.size-quick__chip strong { font-size: 13px; }
+.size-quick__chip span { font-size: 11px; color: var(--ink-3, #6b7280); }
+.size-quick__chip[aria-pressed="true"] { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 1px #2563eb inset; }
+.size-more-label { margin: 4px 0 6px; font-size: 12px; color: var(--ink-3, #6b7280); font-weight: 600; }
+/* 折叠组常开：summary 转平铺小节标题 */
+.control--fold > .control__title--flat { cursor: default; pointer-events: none; }
+.control--fold > .control__title--flat::before { content: none; }
+.control__title--flat { border-bottom: 1px solid var(--line, #eef2f7); }
+@media (max-width: 640px) { .size-quick { grid-template-columns: repeat(2, 1fr); } }
+
 /* ===== v10: 右侧面板折叠收纳 ===== */
 /* B01 修复：按钮内 SVG 图标统一尺寸规范——无固有尺寸的 SVG 在 flex 按钮
    中会被拉伸到 564×564 撑爆布局（#copy-photo 实测）。所有 .button 内
@@ -1909,6 +1927,9 @@ html, body { overflow-x: clip; }
 .model-overlay__title { margin: 14px 0 6px; font-size: 17px; letter-spacing: -0.01em; }
 .model-overlay__text { margin: 0; font-size: 13.5px; color: #374151; min-height: 1.4em; }
 .model-overlay__sub { margin: 10px 0 0; font-size: 12.5px; color: #6b7280; }
+/* B06 错误态操作按钮 */
+.model-overlay__actions { display: flex; gap: 10px; margin-top: 16px; justify-content: center; }
+.model-overlay__actions .button { min-width: 130px; }
 .model-overlay__spin {
   display: inline-block; width: 34px; height: 34px;
   border: 3px solid #dbe3f0; border-top-color: #2563eb; border-radius: 50%;

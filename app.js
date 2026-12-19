@@ -1,6 +1,6 @@
 import { segment, friendlyMessage } from './js/remover.js';
 import { estimateFace } from './js/face.js';
-import { detectFace, toFaceAnchor } from './js/faceDetect.js';
+import { detectFaces, detectFace, toFaceAnchor } from './js/faceDetect.js';
 import {
   SIZES,
   SIZE_GROUPS,
@@ -36,6 +36,7 @@ const state = {
   face: null,
   faceWarn: false,
   faceAlign: true,
+  lastFile: null,
   adjust: { offsetY: 0, offsetX: 0, scale: 1 },
   beauty: { enabled: false, strength: 0 },
   paper: 'six',
@@ -366,6 +367,7 @@ async function handleFile(file) {
 
   state.busy = true;
   state.cutout = null;
+  state.lastFile = file; // B06：失败重试复用已选照片
   el.upload.hidden = true;
   el.result.hidden = true;
   el.progress.hidden = false;
@@ -373,77 +375,77 @@ async function handleFile(file) {
   showStatus('busy', '正在准备…');
 
   try {
-    const cutout = await segment(file, (text) => { showStatus('busy', text); modelStatusGate(text); });
-    state.cutout = cutout;
-    // 边界框只算一次，之后拖动滑块直接复用
-    state.bounds = findAlphaBounds(cutout);
-    // 人脸锚点：优先 YuNet 真实检测。**在原图上检测**（非抠图）——抠图可能吃掉
-    // 脸缘/把帽子与脸粘连，原图上下文完整、检出率高得多；结果按
-    // cutout/原图 缩放比映射到合成坐标系。
-    // 三档决策（修复正常照片被误拦）：
-    //   score ≥ 0.5  → 用真实锚点（双眼+脸框）
-    //   0.25 ≤ score < 0.5 → 检测不确定：回退轮廓估算（老行为），不拦截
-    //   score < 0.25 或模型无结果 → 判定非人物照片，明确提示
-    // 模型/运行库加载失败（网络）→ 放行轮廓估算；模型正常跑通但无脸 → 拦截
-    let detection = null;
-    let detectorRanOk = false;
-    try {
-      showStatus('busy', '正在检测人脸…');
+    // ===== C02 处理顺序：先人脸检测（原图）→ 确认单人像 → 再人像分割 =====
+    // 决策矩阵（C03/C04，杜绝一切放行分支）：
+    //   模型加载/推理失败 → 拦截"人脸检测失败，请重试"（重传即重试）
+    //   无脸            → 拦截"未检测到人脸，请上传清晰的正面人像照片"
+    //   多人（≥2 置信脸） → 拦截"检测到多张人脸，请上传单人照片"
+    //   单脸低置信（<0.55）→ 拦截"无法确认清晰人脸，请更换照片"
+    //   单脸 ≥0.55       → 继续：抠图 → 真实锚点构图（estimateFace 仅作
+    //                      anchor 失效时的构图兜底，绝不用作"是不是人"的判据）
+    showStatus('busy', '正在检测人脸…');
+    let origCanvas;
+    {
       const bmp = await createImageBitmap(file);
-      const origCanvas = document.createElement('canvas');
+      origCanvas = document.createElement('canvas');
       origCanvas.width = bmp.width;
       origCanvas.height = bmp.height;
       origCanvas.getContext('2d').drawImage(bmp, 0, 0);
       bmp.close();
-      detection = await detectFace(origCanvas, (text) => { showStatus('busy', text); modelStatusGate(text); });
-      detectorRanOk = true; // 正常返回（含 null=模型跑了没检出）
-      if (detection) {
-        // 原图坐标 → cutout 坐标（两者等比）
-        const k = cutout.width / origCanvas.width;
-        detection = {
-          ...detection,
-          box: { x: detection.box.x * k, y: detection.box.y * k, w: detection.box.w * k, h: detection.box.h * k },
-          rightEye: { x: detection.rightEye.x * k, y: detection.rightEye.y * k },
-          leftEye: { x: detection.leftEye.x * k, y: detection.leftEye.y * k },
-        };
-      }
+    }
+    let faces;
+    try {
+      faces = await detectFaces(origCanvas, (text) => { showStatus('busy', text); modelStatusGate(text); });
     } catch (err) {
-      // 模型加载/推理失败（网络/内存）→ 放行，绝不因网络问题拦死
-      detectorRanOk = false;
-    }
-    // 脸框合理性校验：检出的人脸需占画面合理比例（拦截海报脸/贴图脸/
-    // 小图标误检），正常自拍人脸占 5%~80% 面积、宽高比 0.5~2.2
-    function plausibleFace(det, srcW, srcH) {
-      if (!det) return false;
-      const area = det.box.w * det.box.h;
-      const ratio = area / (srcW * srcH);
-      if (ratio < 0.01 || ratio > 0.9) return false;
-      const ar = det.box.w / Math.max(1, det.box.h);
-      if (ar < 0.45 || ar > 2.4) return false;
-      return true;
-    }
-    const srcW = cutout.width;
-    const srcH = cutout.height;
-    if (detection && detection.score >= 0.55 && plausibleFace(detection, srcW, srcH)) {
-      state.face = toFaceAnchor(detection);
-      state.faceWarn = false;
-    } else if (detection && detection.score >= 0.55 && detectorRanOk && !plausibleFace(detection, srcW, srcH)) {
-      // 高分但脸框不合理（贴海报/非真人）——拦截
+      // C04.4/5：模型加载或推理失败——拦截提示重试（重传即重试），不放行
+      console.error('[faceDetect]', err);
       modelStatusGate('done');
-      throw new Error(T.ui.no_face);
-    } else if (detection && detection.score >= 0.15) {
-      // 低置信候选：回退轮廓估算正常出片，不拦截
-      state.face = estimateFace(cutout, state.bounds);
-      state.faceWarn = false;
-    } else if (detectorRanOk) {
-      // 模型正常推理但未检出人脸（风景/物体/非人物照片）——明确拦截：
-      // 证件照工具必须拦非人物（用户需求"识别是不是人"）
-      modelStatusGate('done');
-      throw new Error(T.ui.no_face);
-    } else {
-      state.face = estimateFace(cutout, state.bounds);
-      state.faceWarn = true;
+      const loadFail = /加载|下载|网络|fetch|network|HTTP/i.test(String(err?.message || err));
+      throw new Error(loadFail
+        ? (T.ui.face_load_fail ?? '人脸检测模型加载失败，请重试')
+        : (T.ui.face_detect_fail ?? '人脸检测失败，请重试'));
     }
+    if (faces.length === 0) {
+      modelStatusGate('done');
+      throw new Error(T.ui.no_face ?? '未检测到人脸：请上传包含人脸的清晰正面照片');
+    }
+    if (faces.length >= 2) {
+      // 真多人（两张高置信脸分数接近）→ multi_face；分数差距大（模糊重影
+      // 产生的假脸跟随主脸）→ unclear_face（换照提示更准确）
+      const dominant = faces[0].score >= faces[1].score * 1.35;
+      modelStatusGate('done');
+      throw new Error(dominant
+        ? (T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片')
+        : (T.ui.multi_face ?? '检测到多张人脸，请上传单人照片'));
+    }
+    const det = faces[0];
+    if (det.score < 0.55) {
+      modelStatusGate('done');
+      throw new Error(T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片');
+    }
+    // 脸框合理性（拦海报/贴图/极端比例误检）
+    const faceArea = det.box.w * det.box.h;
+    const areaRatio = faceArea / (origCanvas.width * origCanvas.height);
+    const faceAR = det.box.w / Math.max(1, det.box.h);
+    if (areaRatio < 0.008 || areaRatio > 0.92 || faceAR < 0.45 || faceAR > 2.4) {
+      modelStatusGate('done');
+      throw new Error(T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片');
+    }
+
+    // ===== 人像确认后：分割与构图 =====
+    const cutout = await segment(file, (text) => { showStatus('busy', text); modelStatusGate(text); });
+    state.cutout = cutout;
+    state.bounds = findAlphaBounds(cutout);
+    // 原图坐标 → cutout 坐标（等比缩放）
+    const k = cutout.width / origCanvas.width;
+    const detInCutout = {
+      ...det,
+      box: { x: det.box.x * k, y: det.box.y * k, w: det.box.w * k, h: det.box.h * k },
+      rightEye: { x: det.rightEye.x * k, y: det.rightEye.y * k },
+      leftEye: { x: det.leftEye.x * k, y: det.leftEye.y * k },
+    };
+    state.face = toFaceAnchor(detInCutout) ?? estimateFace(cutout, state.bounds);
+    state.faceWarn = false;
     // 换新照片重置微调与美颜
     state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
     state.beauty = { enabled: false, strength: 0 };
@@ -462,8 +464,16 @@ async function handleFile(file) {
   } catch (err) {
     console.error('[handleFile]', err);
     state.cutout = null;
-    modelStatusGate('done');
-    showStatus('error', friendlyMessage(err) || '处理失败，请换一张照片重试');
+    const msg = friendlyMessage(err) || '处理失败，请换一张照片重试';
+    // B06 分流：AI 资源加载类失败 → 浮层错误态（重试按钮复用照片）；
+    // 判定类失败（无脸/多人/模糊）→ progress 面板显示
+    const isLoadFail = /加载失败|下载|网络|fetch|network|HTTP|重试/.test(msg);
+    if (isLoadFail) {
+      modelStatusGate('error:' + msg);
+    } else {
+      modelStatusGate('done');
+      showStatus('error', msg);
+    }
     el.upload.hidden = false;
   } finally {
     state.busy = false;
@@ -564,11 +574,10 @@ function pulseDone(btn, hintText) {
 }
 
 /** 全程状态浮层：处理/加载/下载/初始化任何阶段 → 全屏浮层（带进度条）；
- *  'done' 信号 → 关闭。百分比从状态文本的 N% 解析（模型下载），
- *  无百分比显示流动条纹（处理中）。模型已缓存时同样显示处理进度，
- *  用户全程有反馈。
- *  C13：阶段停滞看门狗——浮层开启时若 60 秒状态无变化（下载卡死/引擎
- *  挂起），浮层切换为超时提示并给出"刷新重试"指引。 */
+ *  'done' 信号 → 关闭。'error:<msg>' 信号 → 错误态浮层 + 重试/返回按钮
+ *  （B06：下载失败不能无限等待，重试保留已选照片）。
+ *  总进度（B04）：从 remover.AI_DL 读真实累计字节（wasm+u2net+yunet
+ *  17.7MB 全量口径），500ms 刷新"已下载 X.X/17.7MB（N%）"——禁止模拟。 */
 function modelStatusGate(text) {
   if (!el.modelOverlay) return;
   const s = String(text);
@@ -576,6 +585,7 @@ function modelStatusGate(text) {
     el.modelOverlay.hidden = true;
     modelStatusGate._on = false;
     if (modelStatusGate._watch) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; }
+    clearGateError();
     const bar = el.modelOverlay.querySelector('.model-overlay__bar');
     if (bar) {
       bar.classList.remove('model-overlay__bar--indeterminate');
@@ -584,27 +594,47 @@ function modelStatusGate(text) {
     }
     return;
   }
+  if (s.startsWith('error:')) {
+    // B06 错误态：浮层显示失败信息 + 重试（复用已选照片）/返回按钮
+    showGateError(s.slice(6));
+    return;
+  }
+  clearGateError();
   el.modelOverlay.hidden = false;
   if (el.modelOverlayText) el.modelOverlayText.textContent = s;
   modelStatusGate._on = true;
   modelStatusGate._last = Date.now();
-  modelStatusGate._lastText = s;
   modelStatusGate._timeoutShown = false; // 新状态到达=有进展，清超时标记
   if (!modelStatusGate._watch) {
-    modelStatusGate._watch = setInterval(() => {
+    // 500ms：总进度刷新 + 60s 停滞看门狗
+    modelStatusGate._watch = setInterval(async () => {
       if (!modelStatusGate._on) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; return; }
+      // B04 总进度（真实字节）
+      try {
+        const { AI_DL } = await import('./js/remover.js');
+        if (AI_DL.total && AI_DL.done < AI_DL.total) {
+          const pct = Math.min(99, Math.round((AI_DL.done / AI_DL.total) * 100));
+          const mb = (n) => (n / 1024 / 1024).toFixed(1);
+          const sub = el.modelOverlay.querySelector('.model-overlay__sub');
+          if (sub && /下载/.test(el.modelOverlayText?.textContent || '')) {
+            sub.textContent = LANG === 'zh'
+              ? `已下载 ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · 照片始终在您的设备上处理`
+              : `Downloaded ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · Photos never leave your device`;
+            const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+            const fill = bar?.firstElementChild;
+            if (bar && fill) { bar.classList.remove('model-overlay__bar--indeterminate'); fill.style.width = pct + '%'; }
+          }
+        }
+      } catch (e) {}
+      // 看门狗
       const idle = Date.now() - (modelStatusGate._last || Date.now());
       if (idle > 60000 && !modelStatusGate._timeoutShown) {
         modelStatusGate._timeoutShown = true;
-        if (el.modelOverlayText) {
-          el.modelOverlayText.textContent = LANG === 'zh'
-            ? '加载超时：请检查网络后，刷新页面重试'
-            : 'Timed out. Please check your network and reload the page.';
-        }
-        const bar = el.modelOverlay.querySelector('.model-overlay__bar');
-        if (bar) bar.classList.add('model-overlay__bar--indeterminate');
+        showGateError(LANG === 'zh'
+          ? '加载超时：网络连接可能不稳定，请重新尝试'
+          : 'Timed out. Your network may be unstable — please retry.');
       }
-    }, 10000);
+    }, 500);
   }
   const bar = el.modelOverlay.querySelector('.model-overlay__bar');
   if (bar) {
@@ -616,6 +646,47 @@ function modelStatusGate(text) {
     } else if (fill) {
       bar.classList.add('model-overlay__bar--indeterminate');
     }
+  }
+}
+
+/** B06 浮层错误态：失败信息 + 重试（复用照片）/ 返回选照片 */
+function showGateError(msg) {
+  el.modelOverlay.hidden = false;
+  modelStatusGate._on = true;
+  if (el.modelOverlayText) el.modelOverlayText.textContent = msg;
+  const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+  if (bar) {
+    bar.classList.remove('model-overlay__bar--indeterminate');
+    const fill = bar.firstElementChild;
+    if (fill) fill.style.width = '0%';
+  }
+  clearGateError();
+  const card = el.modelOverlay.querySelector('.model-overlay__card');
+  if (!card) return;
+  const actions = document.createElement('div');
+  actions.className = 'model-overlay__actions';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'button button--primary';
+  retry.textContent = LANG === 'zh' ? '重新加载' : 'Reload';
+  retry.addEventListener('click', () => {
+    clearGateError();
+    if (state.lastFile) handleFile(state.lastFile);
+    else location.reload();
+  });
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'button button--ghost';
+  cancel.textContent = LANG === 'zh' ? '取消，返回照片选择' : 'Cancel';
+  cancel.addEventListener('click', () => { modelStatusGate('done'); resetAll(); });
+  actions.append(retry, cancel);
+  card.appendChild(actions);
+  modelStatusGate._errActions = actions;
+}
+function clearGateError() {
+  if (modelStatusGate._errActions) {
+    modelStatusGate._errActions.remove();
+    modelStatusGate._errActions = null;
   }
 }
 
@@ -740,42 +811,45 @@ async function processBatch() {
     item.status = 'processing';
     updateBatchUi(item);
     try {
+      // 批量与单张同一决策矩阵（C03.5）：先人脸检测（原图）→ 五态拦截 → 分割
+      const bmp = await createImageBitmap(item.file);
+      const oc = document.createElement('canvas');
+      oc.width = bmp.width;
+      oc.height = bmp.height;
+      oc.getContext('2d').drawImage(bmp, 0, 0);
+      bmp.close();
+      let faces = [];
+      try {
+        faces = await detectFaces(oc);
+      } catch (e) {
+        console.error('[batch faceDetect]', e);
+        const loadFail = /加载|下载|网络|fetch|network|HTTP/i.test(String(e?.message || e));
+        throw new Error(loadFail
+          ? (T.ui.face_load_fail ?? '人脸检测模型加载失败，请重试')
+          : (T.ui.face_detect_fail ?? '人脸检测失败，请重试'));
+      }
+      if (faces.length === 0) throw new Error(T.ui.no_face ?? '未检测到人脸：请上传包含人脸的清晰正面照片');
+      if (faces.length >= 2) {
+        const dominant = faces[0].score >= faces[1].score * 1.35;
+        throw new Error(dominant
+          ? (T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片')
+          : (T.ui.multi_face ?? '检测到多张人脸，请上传单人照片'));
+      }
+      const bd = faces[0];
+      if (bd.score < 0.55) throw new Error(T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片');
+
       item.cutout = await segment(item.file);
       item.bounds = findAlphaBounds(item.cutout);
       if (!item.bounds) throw new Error(T.ui.no_face);
-      // 批量同样在原图上做真实人脸检测 + 三档决策（单张同款逻辑）
-      let det = null;
-      let detOk = true;
-      try {
-        const bmp = await createImageBitmap(item.file);
-        const oc = document.createElement('canvas');
-        oc.width = bmp.width;
-        oc.height = bmp.height;
-        oc.getContext('2d').drawImage(bmp, 0, 0);
-        bmp.close();
-        det = await detectFace(oc);
-        if (det) {
-          const k = item.cutout.width / oc.width;
-          det = {
-            ...det,
-            box: { x: det.box.x * k, y: det.box.y * k, w: det.box.w * k, h: det.box.h * k },
-            rightEye: { x: det.rightEye.x * k, y: det.rightEye.y * k },
-            leftEye: { x: det.leftEye.x * k, y: det.leftEye.y * k },
-          };
-        }
-      } catch (e) {
-        detOk = false;
-      }
-      if (det && det.score >= 0.5) item.face = toFaceAnchor(det);
-      else if (det && det.score >= 0.15) item.face = estimateFace(item.cutout, item.bounds);
-      else if (detOk) {
-        // 模型跑通但未检出人脸（非人物照片）——拦截（与单张同款）
-        throw new Error(T.ui.no_face);
-      } else {
-        // 模型加载失败（网络）——放行轮廓估算
-        item.face = estimateFace(item.cutout, item.bounds);
-        item.faceWarn = true;
-      }
+      const k = item.cutout.width / oc.width;
+      const det = {
+        ...bd,
+        box: { x: bd.box.x * k, y: bd.box.y * k, w: bd.box.w * k, h: bd.box.h * k },
+        rightEye: { x: bd.rightEye.x * k, y: bd.rightEye.y * k },
+        leftEye: { x: bd.leftEye.x * k, y: bd.leftEye.y * k },
+      };
+      item.face = toFaceAnchor(det) ?? estimateFace(item.cutout, item.bounds);
+      item.faceWarn = false;
       item.status = 'done';
     } catch (err) {
       item.status = 'error';
@@ -1100,31 +1174,64 @@ function bindEvents() {
 
 buildSizeSelect();
 
-/* ---------- 右侧面板折叠收纳：默认只展开"操作按钮 + 尺寸"，
-   微调/背景/美颜/打印纸收起为可点开的小节（解决面板全摊开的"一团乱"） ---------- */
-(function foldControls() {
+/* ---------- A 组布局重组（FIX-003 原型）：高频直接展示 ----------
+ *  背景色 → 照片预览下方（一次点击切换）；常用规格 → 平铺 chips
+ *  （点击即切）+ select 收纳为"更多规格"；微调/美颜/纸张 → 常开直接展示。
+ *  DOM 级重组在 6 语言页同样生效（统一模板语义，无字符串截取）。 */
+(function relayoutPanel() {
   const controls = document.querySelector('.result__controls');
-  if (!controls) return;
-  const kids = [...controls.children];
-  // 结构顺序：actions(0) + Size(1) + Adjust(2) + Background(3) + Touch-up(4) + Print(5)
-  for (const el of kids.slice(2)) {
-    if (!el.classList.contains('control') || el.querySelector('.control__title') === null) continue;
-    if (el.classList.contains('control--fold')) continue;
-    const h = el.querySelector('.control__title');
-    // B02 修复：summary 必须是 <details> 的直接首个子元素——浏览器折叠
-    // 交互（点击切换/键盘/默认标题渲染）只认这种结构；此前 summary 被
-    // 包进 control__body，四个折叠全部失效
-    const det = document.createElement('details');
-    det.className = 'control control--fold';
-    const sum = document.createElement('summary');
-    sum.className = 'control__title';
-    sum.textContent = h.textContent;
-    h.remove();
-    const body = document.createElement('div');
-    body.className = 'control__body';
-    while (el.firstChild) body.appendChild(el.firstChild);
-    det.append(sum, body);
-    el.replaceWith(det);
+  const preview = document.querySelector('.result__preview');
+  if (!controls || !preview) return;
+
+  // 1. 背景色 control 移到预览列（重传按钮之前）
+  const bgControl = [...controls.children].find((x) => x.querySelector?.('#bg-list'));
+  if (bgControl && !preview.contains(bgControl)) {
+    const reupload = document.getElementById('restart-top');
+    if (reupload) preview.insertBefore(bgControl, reupload);
+    else preview.appendChild(bgControl);
+    bgControl.classList.add('panel-below-photo');
+  }
+
+  // 2. 常用规格平铺 chips（当前语言可见组前 4 项）
+  const sel = document.getElementById('size-select');
+  const sizeControl = [...controls.children].find((x) => x.contains?.(sel));
+  if (sel && sizeControl && !document.getElementById('size-quick')) {
+    const quick = document.createElement('div');
+    quick.className = 'size-quick';
+    quick.id = 'size-quick';
+    const opts = [...sel.options].filter((o) => o.value !== 'custom').slice(0, 4);
+    for (const o of opts) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip size-quick__chip';
+      chip.dataset.size = o.value;
+      const label = o.textContent.split('—')[0].trim();
+      const sub = (o.textContent.match(/\d+×\d+/) || [''])[0];
+      chip.innerHTML = `<strong>${label}</strong><span>${sub}</span>`;
+      chip.addEventListener('click', () => {
+        state.sizeKey = o.value;
+        sel.value = o.value;
+        el.customRow.hidden = o.value !== 'custom';
+        try { if (o.value !== 'custom') localStorage.setItem('idphoto-size', o.value); } catch (e) {}
+        for (const other of quick.querySelectorAll('.size-quick__chip')) {
+          other.setAttribute('aria-pressed', String(other.dataset.size === o.value));
+        }
+        scheduleRender();
+      });
+      chip.setAttribute('aria-pressed', String(o.value === state.sizeKey));
+      quick.appendChild(chip);
+    }
+    sel.parentElement.insertBefore(quick, sel);
+    const more = document.createElement('p');
+    more.className = 'size-more-label';
+    more.textContent = LANG === 'zh' ? '更多规格' : 'More sizes';
+    sel.parentElement.insertBefore(more, sel);
+  }
+
+  // 3. 全部折叠组常开 + summary 转平铺小节标题
+  for (const det of controls.querySelectorAll('.control--fold')) {
+    det.open = true;
+    det.querySelector('summary')?.classList.add('control__title--flat');
   }
 })();
 
@@ -1174,6 +1281,9 @@ buildSizeSelect();
 })();
 
 function syncChips(key) {
+  for (const chip of document.querySelectorAll('.size-quick__chip')) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.size === key));
+  }
   if (el.sizeSelect) {
     el.sizeSelect.value = key;
     // 规格不在可见组（如 GeoIP/旧代码塞入的中文规格出现在英文页）：
