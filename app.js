@@ -67,7 +67,11 @@ const el = {
   result: document.getElementById('result-panel'),
   preview: document.getElementById('preview'),
   meta: document.getElementById('result-meta'),
-  sizeList: document.getElementById('size-list'),
+  sizeSelect: document.getElementById('size-select'),
+  copyPhoto: document.getElementById('copy-photo'),
+  resultDone: document.getElementById('result-done'),
+  modelOverlay: document.getElementById('model-overlay'),
+  modelOverlayText: document.getElementById('model-overlay-text'),
   customRow: document.getElementById('custom-size-row'),
   customW: document.getElementById('custom-width'),
   customH: document.getElementById('custom-height'),
@@ -95,56 +99,49 @@ const el = {
   restart: document.getElementById('restart'),
 };
 
-/* ---------- 规格 ---------- */
-function makeSizeChip(key) {
+/* ---------- 规格（select 下拉 + 语言/国家分组过滤） ---------- */
+/** 语言可见分组：zh 保留中国规格；en/其他语言只显示国际组——
+ *  英文页不再出现一寸/二寸/社保卡（用户反馈"英语还放中国身份证干什么"） */
+const SIZE_FILTER = {
+  zh: ['common', 'cert', 'visa', 'intl'],
+  ja: ['visa', 'intl'],
+  ko: ['visa', 'intl'],
+};
+const VISIBLE_GROUPS = SIZE_FILTER[LANG] || ['intl', 'latam', 'eu', 'seasia'];
+
+function makeOption(key, parent) {
   const isCustom = key === 'custom';
   const size = SIZES[key];
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'chip';
-  btn.dataset.size = key;
-  btn.setAttribute('aria-pressed', String(key === state.sizeKey));
+  const opt = document.createElement('option');
+  opt.value = key;
   const label = isCustom ? T.sizes.custom : (T.sizes[key] ?? size.label);
   const sub = isCustom ? T.sizes.custom_sub : `${size.width}×${size.height}`;
-  btn.innerHTML = `<strong>${label}</strong><span>${sub}</span>`;
-  btn.addEventListener('click', () => {
-    state.sizeKey = key;
-    try { if (key !== 'custom') localStorage.setItem('idphoto-size', key); } catch (e) {}
-    for (const other of el.sizeList.querySelectorAll('.chip')) {
-      other.setAttribute('aria-pressed', String(other.dataset.size === key));
-    }
-    el.customRow.hidden = key !== 'custom';
-    scheduleRender();
-  });
-  return btn;
+  opt.textContent = `${label} — ${sub}`;
+  parent.appendChild(opt);
+  return opt;
 }
 
-function buildSizeChips() {
-  // 默认展开组：语言相关组 + 含当前预选规格的组，其余折叠（<details> 原生折叠）
-  const DEFAULT_GROUPS = {
-    zh: ['common', 'cert', 'visa'],
-    ja: ['intl', 'common'],
-    ko: ['intl', 'common'],
-  };
-  const openGroups = new Set(DEFAULT_GROUPS[LANG] || ['intl', 'common']);
-  const activeKey = state.sizeKey;
+function buildSizeSelect() {
+  if (!el.sizeSelect) return;
+  el.sizeSelect.textContent = '';
   for (const group of SIZE_GROUPS) {
-    if (group.items.includes(activeKey)) openGroups.add(group.key);
-    const wrap = document.createElement('details');
-    wrap.className = 'size-group';
-    wrap.open = openGroups.has(group.key);
-    const title = document.createElement('summary');
-    title.className = 'size-group__title';
-    title.textContent = T.groups[group.key] ?? group.label;
-    const chips = document.createElement('div');
-    chips.className = 'chips';
-    const keys = [...group.items];
-    // 「自定义」跟在常用组末尾，位置和原来的使用习惯一致
-    if (group.key === 'common') keys.push('custom');
-    for (const key of keys) chips.appendChild(makeSizeChip(key));
-    wrap.append(title, chips);
-    el.sizeList.appendChild(wrap);
+    if (!VISIBLE_GROUPS.includes(group.key)) continue;
+    const og = document.createElement('optgroup');
+    og.label = T.groups[group.key] ?? group.label;
+    for (const key of group.items) makeOption(key, og);
+    el.sizeSelect.appendChild(og);
   }
+  const customOg = document.createElement('optgroup');
+  customOg.label = '·';
+  makeOption('custom', customOg);
+  el.sizeSelect.appendChild(customOg);
+  el.sizeSelect.value = state.sizeKey;
+  el.sizeSelect.addEventListener('change', () => {
+    state.sizeKey = el.sizeSelect.value;
+    try { if (state.sizeKey !== 'custom') localStorage.setItem('idphoto-size', state.sizeKey); } catch (e) {}
+    el.customRow.hidden = state.sizeKey !== 'custom';
+    scheduleRender();
+  });
 }
 
 /* ---------- 排版纸张 ---------- */
@@ -367,7 +364,7 @@ async function handleFile(file) {
   showStatus('busy', '正在准备…');
 
   try {
-    const cutout = await segment(file, (text) => showStatus('busy', text));
+    const cutout = await segment(file, (text) => { showStatus('busy', text); modelStatusGate(text); });
     state.cutout = cutout;
     // 边界框只算一次，之后拖动滑块直接复用
     state.bounds = findAlphaBounds(cutout);
@@ -388,7 +385,7 @@ async function handleFile(file) {
       origCanvas.height = bmp.height;
       origCanvas.getContext('2d').drawImage(bmp, 0, 0);
       bmp.close();
-      detection = await detectFace(origCanvas, (text) => showStatus('busy', text));
+      detection = await detectFace(origCanvas, (text) => { showStatus('busy', text); modelStatusGate(text); });
       if (detection) {
         // 原图坐标 → cutout 坐标（两者等比）
         const k = cutout.width / origCanvas.width;
@@ -425,6 +422,7 @@ async function handleFile(file) {
     invalidateBeauty();
 
     showStatus('busy', '正在生成证件照…');
+    modelStatusGate('done');
     el.progress.hidden = true;
     el.result.hidden = false;
     // 生成后把结果面板滚入视野：控制面板（规格/底色/微调）就在结果旁，不再"藏"着
@@ -433,6 +431,7 @@ async function handleFile(file) {
     render();
   } catch (err) {
     state.cutout = null;
+    modelStatusGate('done');
     showStatus('error', friendlyMessage(err) || '处理失败，请换一张照片重试');
     el.upload.hidden = false;
   } finally {
@@ -482,6 +481,7 @@ async function downloadSingle() {
   const ext = type === 'image/png' ? 'png' : 'jpg';
   const blob = await canvasToBlob(state.result, type, 0.95);
   downloadBlob(blob, `${baseName()}.${ext}`);
+  pulseDone();
 }
 
 async function downloadLayout() {
@@ -492,6 +492,56 @@ async function downloadLayout() {
   const count = paperCount(paper);
   const suffix = count ? `${paper.label}${count}张` : `${paper.label.replace('纸', '')}排版`;
   downloadBlob(blob, `${baseName()}-${suffix}.jpg`);
+  pulseDone();
+}
+
+/** 复制成品照片到剪贴板（PNG 兼容性最好） */
+async function copyPhotoToClipboard() {
+  if (!state.result) return;
+  try {
+    const blob = await canvasToBlob(state.result, 'image/png');
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    }
+    pulseDone(el.copyPhoto);
+  } catch (err) {
+    // 剪贴板不可用（权限/环境）：退回下载
+    downloadSingle();
+  }
+}
+
+/** 完成/复制反馈：按钮脉冲动画 + 预览下小字提示（数秒后淡出） */
+function pulseDone(btn) {
+  const target = btn || el.downloadSingle;
+  if (target) {
+    target.classList.remove('button--pulse');
+    void target.offsetWidth;
+    target.classList.add('button--pulse');
+    setTimeout(() => target.classList.remove('button--pulse'), 900);
+  }
+  if (el.resultDone) {
+    el.resultDone.hidden = false;
+    el.resultDone.classList.remove('result__done--fade');
+    clearTimeout(pulseDone._t);
+    pulseDone._t = setTimeout(() => {
+      el.resultDone.classList.add('result__done--fade');
+      setTimeout(() => { el.resultDone.hidden = true; el.resultDone.classList.remove('result__done--fade'); }, 1200);
+    }, 2600);
+  }
+}
+
+/** 模型加载浮层：加载/下载/初始化类状态 → 全屏浮层；其他状态 → 关闭 */
+function modelStatusGate(text) {
+  if (!el.modelOverlay) return;
+  const s = String(text);
+  if (/加载|下载|初始化|Loading|download|Initializ|Preparing|加载中/.test(s)) {
+    el.modelOverlay.hidden = false;
+    if (el.modelOverlayText) el.modelOverlayText.textContent = s;
+    modelStatusGate._on = true;
+  } else if (modelStatusGate._on) {
+    el.modelOverlay.hidden = true;
+    modelStatusGate._on = false;
+  }
 }
 
 /* ---------- 批量模式（多人各自一张，串行处理） ---------- */
@@ -902,6 +952,7 @@ function bindEvents() {
 
   el.downloadSingle.addEventListener('click', downloadSingle);
   el.downloadLayout.addEventListener('click', downloadLayout);
+  if (el.copyPhoto) el.copyPhoto.addEventListener('click', copyPhotoToClipboard);
   // 重传 = 重置并直接打开文件选择器（预览旁 + actions 里两处入口）
   const reupload = () => { resetAll(); el.file.click(); };
   el.restart.addEventListener('click', reupload);
@@ -966,7 +1017,7 @@ function bindEvents() {
   el.batchConfirm.addEventListener('click', runBatchExport);
 }
 
-buildSizeChips();
+buildSizeSelect();
 
 /* ---------- URL ?size= 参数预选（着陆页 CTA 直达） ---------- */
 (function presetFromUrl() {
@@ -1008,9 +1059,7 @@ buildSizeChips();
 })();
 
 function syncChips(key) {
-  for (const chip of el.sizeList.querySelectorAll('.chip')) {
-    chip.setAttribute('aria-pressed', String(chip.dataset.size === key));
-  }
+  if (el.sizeSelect) el.sizeSelect.value = key;
   el.customRow.hidden = key !== 'custom';
   scheduleRender();
 }

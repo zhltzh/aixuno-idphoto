@@ -40,7 +40,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://aixuno.com/#organization","name":"Aixuno","url":"https://aixuno.com/","logo":{"@type":"ImageObject","url":"https://aixuno.com/og-image.png","width":1200,"height":630},"sameAs":["https://github.com/zhltzh"],"description":"Aixuno builds free browser-based tools that process files locally: PDF tools, image tools, file compression, document scanning, photo restoration, video watermark removal, ID photos, Markdown conversion and developer utilities. Nothing you process is uploaded to a server.","subOrganization":[{"@type":"Organization","name":"Aixuno ID Photo","url":"https://aixuno.com/"},{"@type":"Organization","name":"Aixuno PDF","url":"https://pdf.aixuno.com/"},{"@type":"Organization","name":"Pixkit","url":"https://image.aixuno.com/"},{"@type":"Organization","name":"FilePomelo","url":"https://compress.aixuno.com/"},{"@type":"Organization","name":"Aixuno Background Remover","url":"https://bg.aixuno.com/"},{"@type":"Organization","name":"Aixuno Scan","url":"https://scan.aixuno.com/"},{"@type":"Organization","name":"Aixuno Restore","url":"https://restore.aixuno.com/"},{"@type":"Organization","name":"Aixuno Watermark","url":"https://watermark.aixuno.com/"},{"@type":"Organization","name":"Aixuno Devtools","url":"https://devtools.aixuno.com/"},{"@type":"Organization","name":"Aixuno Markdown Converter","url":"https://md.aixuno.com/"}]}</script>    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -304,6 +304,7 @@
           <div class="result__preview">
             <canvas id="preview" aria-label="Photo preview"></canvas>
             <p class="result__meta" id="result-meta"></p>
+            <p class="result__done" id="result-done" hidden>✓ Done — your file is downloading</p>
             <button type="button" class="button button--secondary result__reupload" id="restart-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
               Replace photo
@@ -311,9 +312,29 @@
           </div>
 
           <div class="result__controls">
+          <div class="actions">
+              <button type="button" class="button button--primary" id="download-single" disabled>
+                Download photo
+              </button>
+              <button type="button" class="button button--secondary" id="download-layout" disabled>
+                Download 4×6 print sheet
+              </button>
+              <button type="button" class="button button--secondary" id="copy-photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy photo
+              </button>
+              <button type="button" class="button button--secondary" id="batch-export" disabled>
+                Export multi-size ZIP
+              </button>
+              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                Back to batch list
+              </button>
+              <button type="button" class="button button--ghost" id="restart">Re-upload</button>
+          </div>
+
             <div class="control">
               <h2 class="control__title">Size</h2>
-              <div class="chips" id="size-list"></div>
+              <select class="size-select" id="size-select" aria-label="Photo size"></select>
               <div class="custom-size" id="custom-size-row" hidden>
                 <label>Width <input type="number" id="custom-width" min="100" max="1500" step="1" value="295" /> px</label>
                 <label>Height <input type="number" id="custom-height" min="100" max="1500" step="1" value="413" /> px</label>
@@ -370,7 +391,6 @@
               </div>
             </div>
 
-            <div c
 
             <div class="control">
               <h2 class="control__title">Background</h2>
@@ -404,21 +424,6 @@
               <div class="chips" id="paper-list"></div>
             </div>
 
-          <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                Download photo
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                Download 4×6 print sheet
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                Export multi-size ZIP
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                Back to batch list
-              </button>
-              <button type="button" class="button button--ghost" id="restart">Re-upload</button>
-          </div>
         </div>
       </section>
 
@@ -713,12 +718,20 @@
       </div>
     </footer>
 
-    <script type="module" src="app.js?v=9"></script>
+    <script type="module" src="app.js?v=10"></script>
 <script>
 /* 主站定位为海外英文旗舰站：根路径固定英文版，不做语言协商。
    其他语言（/zh/ /ja/ /ko/ /fr/ /de/ /es/ /pt/ /ru/ /id/ /ar/）通过页面上的语言切换链接直达。
    （原协商脚本会把中文浏览器跳转到 /zh/，且 referrer 保护仍指向旧域名，
    导致中文用户点 English 后被拉回中文版，无法切换。） */
 </script>
+    <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="Preparing AI models">
+      <div class="model-overlay__card">
+        <span class="model-overlay__spin" aria-hidden="true"></span>
+        <h3 class="model-overlay__title">Preparing AI models</h3>
+        <p class="model-overlay__text" id="model-overlay-text"></p>
+        <p class="model-overlay__sub">First load only — please wait</p>
+      </div>
+    </div>
   </body>
 </html>
