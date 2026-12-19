@@ -105,25 +105,42 @@ export async function ensureOrt(onStatus) {
   }
 }
 
-/** 带百分比进度地预热 wasm（读流丢弃，命中 HTTP 缓存） */
+/** 带百分比进度地预热 wasm（读流进 SW CacheStorage，消除 ort 内部
+ *  fetch 的第二次网络下载——C07 重复下载修复） */
 async function preloadWasm(onStatus) {
   const url = WASM_PATH + 'ort-wasm-simd-threaded.wasm';
   const res = await fetch(url, { cache: 'force-cache' });
   if (!res.ok) return;
   const total = Number(res.headers.get('content-length')) || 0;
-  if (!res.body || !total) {
-    onStatus?.('正在下载 AI 引擎（约 12.9MB，仅首次）');
-    await res.arrayBuffer();
-    return;
-  }
-  const reader = res.body.getReader();
+  const reader = res.body?.getReader();
+  if (!reader) return;
+  const chunks = [];
   let received = 0;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
+    chunks.push(value);
     received += value.length;
-    onStatus?.(`正在下载 AI 引擎 ${Math.min(99, Math.round((received / total) * 100))}%（仅首次）`);
+    onStatus?.(total
+      ? `正在下载 AI 引擎 ${Math.min(99, Math.round((received / total) * 100))}%（仅首次）`
+      : `正在下载 AI 引擎 ${(received / 1024 / 1024).toFixed(1)}MB（仅首次）`);
   }
+  // 写入 SW 缓存：ort 随后的内部 fetch 被 SW cacheFirst 直接命中
+  try {
+    if ('caches' in self) {
+      const keys = await caches.keys();
+      const shell = keys.find((k) => k.startsWith('idphoto-shell-'));
+      if (shell) {
+        const cache = await caches.open(shell);
+        const buf = new Uint8Array(received);
+        let off = 0;
+        for (const c of chunks) { buf.set(c, off); off += c.length; }
+        await cache.put(new Request(url), new Response(buf, {
+          headers: { 'content-type': 'application/wasm', 'content-length': String(received) },
+        }));
+      }
+    }
+  } catch (e) {}
 }
 
 async function fetchModelBuffer(onStatus) {

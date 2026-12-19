@@ -460,6 +460,7 @@ async function handleFile(file) {
     el.backToBatch.hidden = state.batch.length === 0;
     render();
   } catch (err) {
+    console.error('[handleFile]', err);
     state.cutout = null;
     modelStatusGate('done');
     showStatus('error', friendlyMessage(err) || '处理失败，请换一张照片重试');
@@ -535,7 +536,7 @@ async function copyPhotoToClipboard() {
     if (navigator.clipboard && window.ClipboardItem) {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
     }
-    pulseDone(el.copyPhoto);
+    pulseDone(el.copyPhoto, T.ui.copied ?? 'Copied');
   } catch (err) {
     // 剪贴板不可用（权限/环境）：退回下载
     downloadSingle();
@@ -543,7 +544,7 @@ async function copyPhotoToClipboard() {
 }
 
 /** 完成/复制反馈：按钮脉冲动画 + 预览下小字提示（数秒后淡出） */
-function pulseDone(btn) {
+function pulseDone(btn, hintText) {
   const target = btn || el.downloadSingle;
   if (target) {
     target.classList.remove('button--pulse');
@@ -565,13 +566,16 @@ function pulseDone(btn) {
 /** 全程状态浮层：处理/加载/下载/初始化任何阶段 → 全屏浮层（带进度条）；
  *  'done' 信号 → 关闭。百分比从状态文本的 N% 解析（模型下载），
  *  无百分比显示流动条纹（处理中）。模型已缓存时同样显示处理进度，
- *  用户全程有反馈。 */
+ *  用户全程有反馈。
+ *  C13：阶段停滞看门狗——浮层开启时若 60 秒状态无变化（下载卡死/引擎
+ *  挂起），浮层切换为超时提示并给出"刷新重试"指引。 */
 function modelStatusGate(text) {
   if (!el.modelOverlay) return;
   const s = String(text);
   if (s === 'done') {
     el.modelOverlay.hidden = true;
     modelStatusGate._on = false;
+    if (modelStatusGate._watch) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; }
     const bar = el.modelOverlay.querySelector('.model-overlay__bar');
     if (bar) {
       bar.classList.remove('model-overlay__bar--indeterminate');
@@ -583,6 +587,25 @@ function modelStatusGate(text) {
   el.modelOverlay.hidden = false;
   if (el.modelOverlayText) el.modelOverlayText.textContent = s;
   modelStatusGate._on = true;
+  modelStatusGate._last = Date.now();
+  modelStatusGate._lastText = s;
+  modelStatusGate._timeoutShown = false; // 新状态到达=有进展，清超时标记
+  if (!modelStatusGate._watch) {
+    modelStatusGate._watch = setInterval(() => {
+      if (!modelStatusGate._on) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; return; }
+      const idle = Date.now() - (modelStatusGate._last || Date.now());
+      if (idle > 60000 && !modelStatusGate._timeoutShown) {
+        modelStatusGate._timeoutShown = true;
+        if (el.modelOverlayText) {
+          el.modelOverlayText.textContent = LANG === 'zh'
+            ? '加载超时：请检查网络后，刷新页面重试'
+            : 'Timed out. Please check your network and reload the page.';
+        }
+        const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+        if (bar) bar.classList.add('model-overlay__bar--indeterminate');
+      }
+    }, 10000);
+  }
   const bar = el.modelOverlay.querySelector('.model-overlay__bar');
   if (bar) {
     const pct = s.match(/(\d{1,3})\s*%/);
@@ -956,6 +979,9 @@ function bindEvents() {
 
   el.file.addEventListener('change', () => {
     const file = el.file.files?.[0];
+    // 处理后立即清空 value：失败后重选"同一个文件"才能再次触发
+    // change（浏览器对相同 value 不派发事件——C09 故障恢复实测踩到）
+    el.file.value = '';
     if (file) handleFile(file);
   });
 
@@ -1085,18 +1111,19 @@ buildSizeSelect();
     if (!el.classList.contains('control') || el.querySelector('.control__title') === null) continue;
     if (el.classList.contains('control--fold')) continue;
     const h = el.querySelector('.control__title');
-    // Adjust 的标题在 .control__head 里（旁边有 Reset 按钮）——一并挪进 summary
+    // B02 修复：summary 必须是 <details> 的直接首个子元素——浏览器折叠
+    // 交互（点击切换/键盘/默认标题渲染）只认这种结构；此前 summary 被
+    // 包进 control__body，四个折叠全部失效
     const det = document.createElement('details');
     det.className = 'control control--fold';
     const sum = document.createElement('summary');
     sum.className = 'control__title';
     sum.textContent = h.textContent;
-    h.replaceWith(sum);
-    // 其余内容包进 body 便于 padding
+    h.remove();
     const body = document.createElement('div');
     body.className = 'control__body';
     while (el.firstChild) body.appendChild(el.firstChild);
-    det.appendChild(body);
+    det.append(sum, body);
     el.replaceWith(det);
   }
 })();

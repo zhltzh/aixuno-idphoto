@@ -1836,6 +1836,13 @@ html, body { overflow-x: clip; }
 }
 
 /* ===== v10: 右侧面板折叠收纳 ===== */
+/* B01 修复：按钮内 SVG 图标统一尺寸规范——无固有尺寸的 SVG 在 flex 按钮
+   中会被拉伸到 564×564 撑爆布局（#copy-photo 实测）。所有 .button 内
+   SVG 一律 15×15 不参与伸缩。 */
+.button svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.button { gap: 8px; }
+/* 其他容器 SVG 兜底（hero 徽章/顶条已有专用规则，此处兜溢出场景） */
+.site-header .lang-switch__btn svg { width: 15px; height: 15px; }
 .control--fold { border: 1px solid var(--line, #e2e8f0); border-radius: 10px; padding: 0; margin-top: 10px; background: var(--surface, #fff); overflow: hidden; }
 .control--fold > .control__title {
   list-style: none; cursor: pointer; user-select: none;
