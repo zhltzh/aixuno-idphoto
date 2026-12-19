@@ -158,7 +158,7 @@ function buildPaperChips() {
     btn.dataset.paper = paper.key;
     btn.setAttribute('aria-pressed', String(paper.key === state.paper));
     const sub = count ? `${paper.width}×${paper.height} · ${count}张` : `${paper.width}×${paper.height} · 自动排布`;
-    btn.innerHTML = `<strong>${paper.label}</strong><span>${sub}</span>`;
+    btn.innerHTML = `<strong>${T.papers[paper.key] ?? paper.label}</strong><span>${sub}</span>`;
     btn.addEventListener('click', () => {
       state.paper = paper.key;
       for (const other of el.paperList.querySelectorAll('.chip')) {
@@ -475,8 +475,9 @@ function resetAll() {
 function baseName() {
   const size = currentSize();
   const bg = currentBg();
-  const bgPart = state.bg === 'custom' ? '自定义底色' : bg.label;
-  return `证件照-${size.label}-${bgPart}`;
+  const bgPart = state.bg === 'custom' ? (T.bgs.custom ?? 'Custom') : bg.label;
+  const prefix = LANG === 'zh' ? '证件照' : 'idphoto';
+  return `${prefix}-${size.label}-${bgPart}`;
 }
 
 async function downloadSingle() {
@@ -494,7 +495,8 @@ async function downloadLayout() {
   if (!state.layout) state.layout = composeLayout(state.result, paper);
   const blob = await canvasToBlob(state.layout, 'image/jpeg', 0.95);
   const count = paperCount(paper);
-  const suffix = count ? `${paper.label}${count}张` : `${paper.label.replace('纸', '')}排版`;
+  const paperName = T.papers[state.paper] ?? paper.label;
+  const suffix = count ? `${paperName}-${count}p` : `${paperName}-sheet`;
   downloadBlob(blob, `${baseName()}-${suffix}.jpg`);
   pulseDone();
 }
@@ -1060,7 +1062,13 @@ buildSizeSelect();
 (function presetOnBoot() {
   try {
     const saved = localStorage.getItem('idphoto-size');
-    if (saved && SIZES[saved]) { state.sizeKey = saved; syncChips(saved); return; }
+    // 校验：localStorage 记忆的规格必须在当前语言可见组内（如英文页存过
+    // 社保卡/一寸 → 不应复活为当前规格，否则出片规格莫名其妙）
+    if (saved && SIZES[saved] && VISIBLE_GROUPS.some((g) => SIZE_GROUPS.find((x) => x.key === g)?.items.includes(saved))) {
+      state.sizeKey = saved;
+      syncChips(saved);
+      return;
+    }
   } catch (e) {}
   // 无记忆：按语言默认（英文站默认 US Passport/Visa，中文站默认一寸）
   const langDefault = LANG === 'zh' ? 'one_inch' : LANG === 'ja' ? 'japan_passport' : LANG === 'ko' ? 'korea_visa' : 'us_visa';
@@ -1084,8 +1092,15 @@ buildSizeSelect();
 })();
 
 function syncChips(key) {
-  if (el.sizeSelect) el.sizeSelect.value = key;
-  el.customRow.hidden = key !== 'custom';
+  if (el.sizeSelect) {
+    el.sizeSelect.value = key;
+    // 规格不在可见组（如 GeoIP/旧代码塞入的中文规格出现在英文页）：
+    // 以 select 实际能选中的值为准，避免"显示 A 输出 B"
+    if (el.sizeSelect.value !== key && el.sizeSelect.selectedOptions[0]) {
+      state.sizeKey = el.sizeSelect.value;
+    }
+  }
+  el.customRow.hidden = state.sizeKey !== 'custom';
   scheduleRender();
 }
 buildBgChips();
