@@ -1835,6 +1835,26 @@ html, body { overflow-x: clip; }
   .site-net { display: none; }
 }
 
+/* ===== v10: 右侧面板折叠收纳 ===== */
+.control--fold { border: 1px solid var(--line, #e2e8f0); border-radius: 10px; padding: 0; margin-top: 10px; background: var(--surface, #fff); overflow: hidden; }
+.control--fold > .control__title {
+  list-style: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 14px; margin: 0;
+  font-size: 13.5px; font-weight: 700; color: var(--ink-3, #475569);
+  border: 0; background: transparent;
+}
+.control--fold > .control__title::-webkit-details-marker { display: none; }
+.control--fold > .control__title::before {
+  content: "\25B8"; color: #94a3b8; display: inline-block; transition: transform .15s;
+}
+[dir="rtl"] .control--fold > .control__title::before { transform: scaleX(-1); }
+.control--fold[open] > .control__title::before { transform: rotate(90deg); }
+.control--fold[open] > .control__title { border-bottom: 1px solid var(--line, #eef2f7); }
+.control--fold .control__body { padding: 12px 14px 14px; }
+.control--fold .control__head { margin-bottom: 8px; }
+.result__controls { gap: 14px; }
+
 
 /* ===== v8: 结果面板操作优先 + select + 模型浮层 + 完成反馈 ===== */
 /* 1. 尺寸下拉（替代 37 项 chips 霸屏） */

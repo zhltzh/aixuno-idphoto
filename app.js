@@ -344,6 +344,10 @@ function showStatus(kind, text) {
   el.progress.dataset.state = kind;
   el.progressText.textContent = text;
   el.progressIcon.hidden = kind === 'error';
+  // 处理全程反馈：busy 状态驱动全屏浮层（含"正在处理照片"等推理阶段），
+  // error 时关闭浮层让错误信息可见
+  if (kind === 'busy') modelStatusGate(text);
+  else if (kind === 'error') modelStatusGate('done');
 }
 
 /* ---------- 上传与处理 ---------- */
@@ -407,9 +411,26 @@ async function handleFile(file) {
       // 模型加载/推理失败（网络/内存）→ 放行，绝不因网络问题拦死
       detectorRanOk = false;
     }
-    if (detection && detection.score >= 0.5) {
+    // 脸框合理性校验：检出的人脸需占画面合理比例（拦截海报脸/贴图脸/
+    // 小图标误检），正常自拍人脸占 5%~80% 面积、宽高比 0.5~2.2
+    function plausibleFace(det, srcW, srcH) {
+      if (!det) return false;
+      const area = det.box.w * det.box.h;
+      const ratio = area / (srcW * srcH);
+      if (ratio < 0.01 || ratio > 0.9) return false;
+      const ar = det.box.w / Math.max(1, det.box.h);
+      if (ar < 0.45 || ar > 2.4) return false;
+      return true;
+    }
+    const srcW = cutout.width;
+    const srcH = cutout.height;
+    if (detection && detection.score >= 0.55 && plausibleFace(detection, srcW, srcH)) {
       state.face = toFaceAnchor(detection);
       state.faceWarn = false;
+    } else if (detection && detection.score >= 0.55 && detectorRanOk && !plausibleFace(detection, srcW, srcH)) {
+      // 高分但脸框不合理（贴海报/非真人）——拦截
+      modelStatusGate('done');
+      throw new Error(T.ui.no_face);
     } else if (detection && detection.score >= 0.15) {
       // 低置信候选：回退轮廓估算正常出片，不拦截
       state.face = estimateFace(cutout, state.bounds);
@@ -541,27 +562,14 @@ function pulseDone(btn) {
   }
 }
 
-/** 模型加载浮层：加载/下载/初始化类状态 → 全屏浮层 + 百分比进度条；
- *  其他状态 → 关闭。进度从状态文本中的 N% 解析（remover.js 下载回调）。 */
+/** 全程状态浮层：处理/加载/下载/初始化任何阶段 → 全屏浮层（带进度条）；
+ *  'done' 信号 → 关闭。百分比从状态文本的 N% 解析（模型下载），
+ *  无百分比显示流动条纹（处理中）。模型已缓存时同样显示处理进度，
+ *  用户全程有反馈。 */
 function modelStatusGate(text) {
   if (!el.modelOverlay) return;
   const s = String(text);
-  if (/加载|下载|初始化|Loading|download|Initializ|Preparing|加载中/.test(s)) {
-    el.modelOverlay.hidden = false;
-    if (el.modelOverlayText) el.modelOverlayText.textContent = s;
-    modelStatusGate._on = true;
-    const bar = el.modelOverlay && el.modelOverlay.querySelector('.model-overlay__bar');
-    if (bar) {
-      const pct = s.match(/(\d{1,3})\s*%/);
-      const fill = bar.firstElementChild;
-      if (pct && fill) {
-        bar.classList.remove('model-overlay__bar--indeterminate');
-        fill.style.width = `${Math.min(100, Number(pct[1]))}%`;
-      } else if (fill) {
-        bar.classList.add('model-overlay__bar--indeterminate');
-      }
-    }
-  } else if (modelStatusGate._on) {
+  if (s === 'done') {
     el.modelOverlay.hidden = true;
     modelStatusGate._on = false;
     const bar = el.modelOverlay.querySelector('.model-overlay__bar');
@@ -569,6 +577,21 @@ function modelStatusGate(text) {
       bar.classList.remove('model-overlay__bar--indeterminate');
       const fill = bar.firstElementChild;
       if (fill) fill.style.width = '0%';
+    }
+    return;
+  }
+  el.modelOverlay.hidden = false;
+  if (el.modelOverlayText) el.modelOverlayText.textContent = s;
+  modelStatusGate._on = true;
+  const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+  if (bar) {
+    const pct = s.match(/(\d{1,3})\s*%/);
+    const fill = bar.firstElementChild;
+    if (pct && fill) {
+      bar.classList.remove('model-overlay__bar--indeterminate');
+      fill.style.width = `${Math.min(100, Number(pct[1]))}%`;
+    } else if (fill) {
+      bar.classList.add('model-overlay__bar--indeterminate');
     }
   }
 }
@@ -1050,6 +1073,33 @@ function bindEvents() {
 }
 
 buildSizeSelect();
+
+/* ---------- 右侧面板折叠收纳：默认只展开"操作按钮 + 尺寸"，
+   微调/背景/美颜/打印纸收起为可点开的小节（解决面板全摊开的"一团乱"） ---------- */
+(function foldControls() {
+  const controls = document.querySelector('.result__controls');
+  if (!controls) return;
+  const kids = [...controls.children];
+  // 结构顺序：actions(0) + Size(1) + Adjust(2) + Background(3) + Touch-up(4) + Print(5)
+  for (const el of kids.slice(2)) {
+    if (!el.classList.contains('control') || el.querySelector('.control__title') === null) continue;
+    if (el.classList.contains('control--fold')) continue;
+    const h = el.querySelector('.control__title');
+    // Adjust 的标题在 .control__head 里（旁边有 Reset 按钮）——一并挪进 summary
+    const det = document.createElement('details');
+    det.className = 'control control--fold';
+    const sum = document.createElement('summary');
+    sum.className = 'control__title';
+    sum.textContent = h.textContent;
+    h.replaceWith(sum);
+    // 其余内容包进 body 便于 padding
+    const body = document.createElement('div');
+    body.className = 'control__body';
+    while (el.firstChild) body.appendChild(el.firstChild);
+    det.appendChild(body);
+    el.replaceWith(det);
+  }
+})();
 
 /* ---------- URL ?size= 参数预选（着陆页 CTA 直达） ---------- */
 (function presetFromUrl() {
