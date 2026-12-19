@@ -720,7 +720,7 @@
       </div>
     </footer>
 
-    <script type="module" src="app.js?v=11"></script>
+    <script type="module" src="app.js?v=12"></script>
 <script>
 /* 主站定位为海外英文旗舰站：根路径固定英文版，不做语言协商。
    其他语言（/zh/ /ja/ /ko/ /fr/ /de/ /es/ /pt/ /ru/ /id/ /ar/）通过页面上的语言切换链接直达。
@@ -736,5 +736,17 @@
         <p class="model-overlay__sub">First load only — please wait</p>
       </div>
     </div>
+    <script>
+      (function () {
+        // 版本自检：HTML 是新的、但被缓存喂了旧 app.js 时（window.__APP_VER 与
+        // 此处常量不一致），自动带随机参数重载一次自愈（sessionStorage 防循环）
+        var V = '12', K = '__app_ver_reload';
+        setTimeout(function () {
+          if (window.__APP_VER === V) return;
+          try { if (sessionStorage.getItem(K)) return; sessionStorage.setItem(K, '1'); } catch (e) {}
+          location.replace(location.pathname + '?r=' + Date.now());
+        }, 4000);
+      })();
+    </script>
   </body>
 </html>

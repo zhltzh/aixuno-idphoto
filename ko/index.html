@@ -698,7 +698,7 @@
       </div>
     </footer>
 
-    <script type="module" src="../app.js?v=11"></script>
+    <script type="module" src="../app.js?v=12"></script>
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="AI 모델 준비 중">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
@@ -708,5 +708,17 @@
         <p class="model-overlay__sub">첫 방문 시에만 다운로드, 잠시만 기다려 주세요</p>
       </div>
     </div>
+    <script>
+      (function () {
+        // 版本自检：HTML 是新的、但被缓存喂了旧 app.js 时（window.__APP_VER 与
+        // 此处常量不一致），自动带随机参数重载一次自愈（sessionStorage 防循环）
+        var V = '12', K = '__app_ver_reload';
+        setTimeout(function () {
+          if (window.__APP_VER === V) return;
+          try { if (sessionStorage.getItem(K)) return; sessionStorage.setItem(K, '1'); } catch (e) {}
+          location.replace(location.pathname + '?r=' + Date.now());
+        }, 4000);
+      })();
+    </script>
   </body>
 </html>

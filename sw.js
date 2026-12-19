@@ -11,7 +11,7 @@
  *  - CDN 运行库（onnxruntime-web、fflate）：cache-first，离线可抠图
  */
 
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v9';
 const SHELL_CACHE = `idphoto-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `idphoto-runtime-${CACHE_VERSION}`;
 
@@ -73,7 +73,9 @@ self.addEventListener('activate', (event) => {
 async function networkFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const fresh = await fetch(request);
+    // cache:'no-store' 强制绕过浏览器 HTTP 缓存（GitHub Pages 对 HTML 有
+    // max-age=600，SW 里普通 fetch(request) 仍会命中 HTTP 缓存拿到旧 HTML）
+    const fresh = await fetch(request, { cache: 'no-store' });
     if (fresh && fresh.ok) {
       await cache.put(abs('./index.html'), fresh.clone()).catch(() => {});
     }
@@ -107,7 +109,8 @@ async function cacheFirst(request, cacheName) {
 async function staticNetFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const fresh = await fetch(request);
+    // no-store：永远从网络取最新（绕开 HTTP 缓存窗口）
+    const fresh = await fetch(request, { cache: 'no-store' });
     if (fresh && fresh.ok) {
       await cache.put(request, fresh.clone()).catch(() => {});
     }

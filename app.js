@@ -15,6 +15,11 @@ import {
 } from './js/idphoto.js';
 import { dict, COUNTRY_PRESET, COUNTRY_NAME } from './js/i18n.js';
 
+// 版本自检标记：值取自本脚本 URL 的 ?v=N（HTML 里引用 app.js?v=12）。
+// 页面尾部内联脚本 4 秒后核对 window.__APP_VER 是否与 HTML 内联常量一致，
+// 不一致（说明拿到的是被缓存/混合的旧脚本）就自动带随机参数重载一次自愈。
+window.__APP_VER = new URL(import.meta.url).searchParams.get('v') || '';
+
 const MAX_FILE_MB = 20;
 
 const LANG = (document.documentElement.lang || 'zh').toLowerCase().startsWith('zh')
