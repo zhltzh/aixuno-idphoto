@@ -298,26 +298,26 @@
             </button>
           </div>
 
-          <div class="result__controls">
+                    <div class="result__controls">
           <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                사진 다운로드
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                4×6 인쇄 시트 다운로드
-              </button>
-              <button type="button" class="button button--secondary" id="copy-photo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                사진 복사
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                여러 크기 ZIP 내보내기
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                목록으로 돌아가기
-              </button>
-              <button type="button" class="button button--ghost" id="restart">다시 업로드</button>
-            </div>
+                        <button type="button" class="button button--primary" id="download-single" disabled>
+                          사진 다운로드
+                        </button>
+                        <button type="button" class="button button--secondary" id="download-layout" disabled>
+                          4×6 인쇄 시트 다운로드
+                        </button>
+                                      <button type="button" class="button button--secondary" id="copy-photo">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          사진 복사
+                        </button>
+                        <button type="button" class="button button--secondary" id="batch-export" disabled>
+                          여러 크기 ZIP 내보내기
+                        </button>
+                        <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                          목록으로 돌아가기
+                        </button>
+                        <button type="button" class="button button--ghost" id="restart">다시 업로드</button>
+                      </div>
 
             <div class="control">
               <h2 class="control__title">크기</h2>
@@ -410,6 +410,7 @@
               <div class="chips" id="paper-list"></div>
             </div>
 
+            
             <p class="actions__note">Changing size or background only re-composes — no re-cutout needed.</p>
           </div>
 
@@ -428,7 +429,7 @@
         <noscript>
           <p class="panel status">This tool needs JavaScript and WebAssembly — please enable them and reload.</p>
         </noscript>
-      </section>
+</section>
 
       <!-- 사진 크기 -->
       <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
@@ -701,6 +702,7 @@
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="AI 모델 준비 중">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
+        <div class="model-overlay__bar" role="progressbar" aria-label="progress"><i></i></div>
         <h3 class="model-overlay__title">AI 모델 준비 중</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
         <p class="model-overlay__sub">첫 방문 시에만 다운로드, 잠시만 기다려 주세요</p>

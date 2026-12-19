@@ -311,26 +311,26 @@
             </button>
           </div>
 
-          <div class="result__controls">
+                    <div class="result__controls">
           <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                Download photo
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                Download 4×6 print sheet
-              </button>
-              <button type="button" class="button button--secondary" id="copy-photo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copy photo
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                Export multi-size ZIP
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                Back to batch list
-              </button>
-              <button type="button" class="button button--ghost" id="restart">Re-upload</button>
-          </div>
+                        <button type="button" class="button button--primary" id="download-single" disabled>
+                          Download photo
+                        </button>
+                        <button type="button" class="button button--secondary" id="download-layout" disabled>
+                          Download 4×6 print sheet
+                        </button>
+                                      <button type="button" class="button button--secondary" id="copy-photo">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          Copy photo
+                        </button>
+                        <button type="button" class="button button--secondary" id="batch-export" disabled>
+                          Export multi-size ZIP
+                        </button>
+                        <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                          Back to batch list
+                        </button>
+                        <button type="button" class="button button--ghost" id="restart">Re-upload</button>
+                    </div>
 
             <div class="control">
               <h2 class="control__title">Size</h2>
@@ -391,6 +391,7 @@
               </div>
             </div>
 
+            <div c
 
             <div class="control">
               <h2 class="control__title">Background</h2>
@@ -424,8 +425,9 @@
               <div class="chips" id="paper-list"></div>
             </div>
 
+          
         </div>
-      </section>
+</section>
 
       <!-- Photo sizes -->
       <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
@@ -728,6 +730,7 @@
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="Preparing AI models">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
+        <div class="model-overlay__bar" role="progressbar" aria-label="progress"><i></i></div>
         <h3 class="model-overlay__title">Preparing AI models</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
         <p class="model-overlay__sub">First load only — please wait</p>

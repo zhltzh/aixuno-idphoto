@@ -286,26 +286,26 @@
             </button>
           </div>
 
-          <div class="result__controls">
+                    <div class="result__controls">
           <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                下载单张
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                下载排版打印版（6 寸 8 张）
-              </button>
-              <button type="button" class="button button--secondary" id="copy-photo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                复制照片
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                批量导出多规格 ZIP
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                返回批量列表
-              </button>
-              <button type="button" class="button button--ghost" id="restart">重新上传</button>
-            </div>
+                        <button type="button" class="button button--primary" id="download-single" disabled>
+                          下载单张
+                        </button>
+                        <button type="button" class="button button--secondary" id="download-layout" disabled>
+                          下载排版打印版（6 寸 8 张）
+                        </button>
+                                      <button type="button" class="button button--secondary" id="copy-photo">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          复制照片
+                        </button>
+                        <button type="button" class="button button--secondary" id="batch-export" disabled>
+                          批量导出多规格 ZIP
+                        </button>
+                        <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                          返回批量列表
+                        </button>
+                        <button type="button" class="button button--ghost" id="restart">重新上传</button>
+                      </div>
 
             <div class="control">
               <h2 class="control__title">规格</h2>
@@ -393,6 +393,7 @@
               <div class="chips" id="paper-list"></div>
             </div>
 
+          
 ue="100"
                   aria-label="人像缩放，100% 为默认大小"
                 />
@@ -408,7 +409,7 @@ ue="100"
           <article class="card"><h3>红底</h3><p>红底多用于结婚证、党员材料、以及部分单位的内部证件和保险、医疗相关材料。红底对服装颜色较挑，尽量避开红色、橙色上衣。</p></article>
         </div>
         <p class="section__note">办理前最好先看一遍受理机构的要求：有的明确写「近期免冠彩色证件照，白色背景」，有的只写「同底版照片」。规格与底色选对了，被退回的概率会低很多。</p>
-      </section>
+</section>
 
       <!-- 规格对照 -->
       <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
@@ -638,6 +639,7 @@ ue="100"
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="正在准备 AI 模型">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
+        <div class="model-overlay__bar" role="progressbar" aria-label="progress"><i></i></div>
         <h3 class="model-overlay__title">正在准备 AI 模型</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
         <p class="model-overlay__sub">仅首次加载，请耐心等待</p>

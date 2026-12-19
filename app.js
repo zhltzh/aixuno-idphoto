@@ -132,7 +132,7 @@ function buildSizeSelect() {
     el.sizeSelect.appendChild(og);
   }
   const customOg = document.createElement('optgroup');
-  customOg.label = '·';
+  customOg.label = T.sizes.custom ?? 'Custom';
   makeOption('custom', customOg);
   el.sizeSelect.appendChild(customOg);
   el.sizeSelect.value = state.sizeKey;
@@ -375,8 +375,9 @@ async function handleFile(file) {
     //   score ≥ 0.5  → 用真实锚点（双眼+脸框）
     //   0.25 ≤ score < 0.5 → 检测不确定：回退轮廓估算（老行为），不拦截
     //   score < 0.25 或模型无结果 → 判定非人物照片，明确提示
-    // 模型/运行库加载失败（网络）→ 同样回退轮廓估算，绝不阻塞
+    // 模型/运行库加载失败（网络）→ 放行轮廓估算；模型正常跑通但无脸 → 拦截
     let detection = null;
+    let detectorRanOk = false;
     try {
       showStatus('busy', '正在检测人脸…');
       const bmp = await createImageBitmap(file);
@@ -386,6 +387,7 @@ async function handleFile(file) {
       origCanvas.getContext('2d').drawImage(bmp, 0, 0);
       bmp.close();
       detection = await detectFace(origCanvas, (text) => { showStatus('busy', text); modelStatusGate(text); });
+      detectorRanOk = true; // 正常返回（含 null=模型跑了没检出）
       if (detection) {
         // 原图坐标 → cutout 坐标（两者等比）
         const k = cutout.width / origCanvas.width;
@@ -397,20 +399,22 @@ async function handleFile(file) {
         };
       }
     } catch (err) {
-      // 模型加载/推理失败（网络/内存）→ detection 保持 null，
-      // 走下方"宁放勿杀"轮廓估算
+      // 模型加载/推理失败（网络/内存）→ 放行，绝不因网络问题拦死
+      detectorRanOk = false;
     }
     if (detection && detection.score >= 0.5) {
       state.face = toFaceAnchor(detection);
       state.faceWarn = false;
     } else if (detection && detection.score >= 0.15) {
-      // 低置信候选：回退轮廓估算正常出片（老行为），不拦截
+      // 低置信候选：回退轮廓估算正常出片，不拦截
       state.face = estimateFace(cutout, state.bounds);
       state.faceWarn = false;
+    } else if (detectorRanOk) {
+      // 模型正常推理但未检出人脸（风景/物体/非人物照片）——明确拦截：
+      // 证件照工具必须拦非人物（用户需求"识别是不是人"）
+      modelStatusGate('done');
+      throw new Error(T.ui.no_face);
     } else {
-      // 模型无结果 / 极低分（严重退化照片、老照片）/ 运行库加载失败：
-      // 宁放勿杀——一律按轮廓估算出片，并在结果区给出警告提示，
-      // 不再硬拦截（用户反馈"普通照片也判读不出人脸"）
       state.face = estimateFace(cutout, state.bounds);
       state.faceWarn = true;
     }
@@ -530,7 +534,8 @@ function pulseDone(btn) {
   }
 }
 
-/** 模型加载浮层：加载/下载/初始化类状态 → 全屏浮层；其他状态 → 关闭 */
+/** 模型加载浮层：加载/下载/初始化类状态 → 全屏浮层 + 百分比进度条；
+ *  其他状态 → 关闭。进度从状态文本中的 N% 解析（remover.js 下载回调）。 */
 function modelStatusGate(text) {
   if (!el.modelOverlay) return;
   const s = String(text);
@@ -538,9 +543,26 @@ function modelStatusGate(text) {
     el.modelOverlay.hidden = false;
     if (el.modelOverlayText) el.modelOverlayText.textContent = s;
     modelStatusGate._on = true;
+    const bar = el.modelOverlay && el.modelOverlay.querySelector('.model-overlay__bar');
+    if (bar) {
+      const pct = s.match(/(\d{1,3})\s*%/);
+      const fill = bar.firstElementChild;
+      if (pct && fill) {
+        bar.classList.remove('model-overlay__bar--indeterminate');
+        fill.style.width = `${Math.min(100, Number(pct[1]))}%`;
+      } else if (fill) {
+        bar.classList.add('model-overlay__bar--indeterminate');
+      }
+    }
   } else if (modelStatusGate._on) {
     el.modelOverlay.hidden = true;
     modelStatusGate._on = false;
+    const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+    if (bar) {
+      bar.classList.remove('model-overlay__bar--indeterminate');
+      const fill = bar.firstElementChild;
+      if (fill) fill.style.width = '0%';
+    }
   }
 }
 
@@ -693,8 +715,11 @@ async function processBatch() {
       }
       if (det && det.score >= 0.5) item.face = toFaceAnchor(det);
       else if (det && det.score >= 0.15) item.face = estimateFace(item.cutout, item.bounds);
-      else {
-        // 宁放勿杀（与单张同款）：轮廓估算出片 + 警告标记
+      else if (detOk) {
+        // 模型跑通但未检出人脸（非人物照片）——拦截（与单张同款）
+        throw new Error(T.ui.no_face);
+      } else {
+        // 模型加载失败（网络）——放行轮廓估算
         item.face = estimateFace(item.cutout, item.bounds);
         item.faceWarn = true;
       }

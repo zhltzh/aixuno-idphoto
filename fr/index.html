@@ -311,26 +311,26 @@
             </button>
           </div>
 
-          <div class="result__controls">
+                    <div class="result__controls">
           <div class="actions">
-              <button type="button" class="button button--primary" id="download-single" disabled>
-                Télécharger la photo
-              </button>
-              <button type="button" class="button button--secondary" id="download-layout" disabled>
-                Planche 4×6
-              </button>
-              <button type="button" class="button button--secondary" id="copy-photo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copier la photo
-              </button>
-              <button type="button" class="button button--secondary" id="batch-export" disabled>
-                ZIP multi-formats
-              </button>
-              <button type="button" class="button button--ghost" id="back-to-batch" hidden>
-                Retour à la liste
-              </button>
-              <button type="button" class="button button--ghost" id="restart">Re-charger</button>
-            </div>
+                        <button type="button" class="button button--primary" id="download-single" disabled>
+                          Télécharger la photo
+                        </button>
+                        <button type="button" class="button button--secondary" id="download-layout" disabled>
+                          Planche 4×6
+                        </button>
+                                      <button type="button" class="button button--secondary" id="copy-photo">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          Copier la photo
+                        </button>
+                        <button type="button" class="button button--secondary" id="batch-export" disabled>
+                          ZIP multi-formats
+                        </button>
+                        <button type="button" class="button button--ghost" id="back-to-batch" hidden>
+                          Retour à la liste
+                        </button>
+                        <button type="button" class="button button--ghost" id="restart">Re-charger</button>
+                      </div>
 
             <div class="control">
               <h2 class="control__title">Format</h2>
@@ -422,6 +422,7 @@
               <div class="chips" id="paper-list"></div>
             </div>
 
+          
       </div>
             </div>
 
@@ -433,7 +434,7 @@
           <article class="card"><h3>Personnalisé</h3><p>Exigences rares (gris clair, crème) ou gabarits internes — toute couleur exacte via le sélecteur.</p></article>
         </div>
         <p class="section__note">La plupart des administrations précisent « fond uni clair, sans ombre ». Respecter la taille et le fond dès le premier essai évite les rejets.</p>
-      </section>
+</section>
 
       <!-- Formats de photo -->
       <section class="section section--tint" id="sizes" aria-labelledby="sizes-title">
@@ -709,6 +710,7 @@
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="Préparation des modèles IA">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
+        <div class="model-overlay__bar" role="progressbar" aria-label="progress"><i></i></div>
         <h3 class="model-overlay__title">Préparation des modèles IA</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
         <p class="model-overlay__sub">Premier chargement uniquement — patientez</p>
