@@ -20,6 +20,7 @@ export const I18N = {
     groups: { common: 'شائع', intl: 'جوازات وتأشيرات', latam: 'أمريكا اللاتينية / روسيا', eu: 'Europa (formatos especiales)', seasia: 'Sudeste Asiático / Oriente Medio' },
     bgs: { transparent: 'شفاف', white: 'خلفية بيضاء', blue: 'خلفية زرقاء', red: 'خلفية حمراء', custom: 'لون مخصص' },
     ui: { custom: 'مخصص', progress: 'جارٍ المعالجة…', ready: 'تم', download: 'تنزيل', reset: 'إعادة تعيين' },
+    sheets: 'صور', auto_layout: 'تخطيط تلقائي',
     face_warn: 'لم يتم اكتشاف وجه واضح — تم التأطير بالاعتماد على المظهر. تحقق من النتيجة.',
     geo: { hint: (country) => `تم اختيار مقاس ${country} — يمكنك تغييره أدناه في أي وقت.`, fallback: 'اختر المقاس المناسب أدناه.' },
   },
@@ -48,6 +49,7 @@ export const I18N = {
     bgs: { transparent: 'Transparent', white: 'White', blue: 'Blue', red: 'Red', custom: 'Custom color' },
     papers: { six: '4×6 print', five: '5-inch paper', a4: 'A4 sheet' },
     ui: {
+    sheets: 'photos', auto_layout: 'auto layout',
     face_warn: 'No clear face detected — positioned by silhouette. Please check the result.',
       no_face: 'No face detected. Please upload a clear, front-facing photo of a person.',
       e_format: 'Please upload a photo in JPG, PNG or WebP format.',
@@ -91,6 +93,7 @@ export const I18N = {
     bgs: { transparent: '透明', white: '白底', blue: '蓝底', red: '红底', custom: '自定义颜色' },
     papers: { six: '6寸相纸', five: '5寸相纸', a4: 'A4纸' },
     ui: {
+    sheets: '张', auto_layout: '自动排布',
     face_warn: '未检测到清晰人脸，已按轮廓排版——请检查效果',
       no_face: '未检测到人脸：请上传包含人脸的清晰正面照片',
       e_format: '请上传 JPG、PNG 或 WebP 格式的照片',
@@ -134,6 +137,7 @@ export const I18N = {
     bgs: { transparent: '透明', white: '白背景', blue: '青背景', red: '赤背景', custom: '自由色' },
     papers: { six: '6インチ台紙', five: '5インチ台紙', a4: 'A4用紙' },
     ui: {
+    sheets: '枚', auto_layout: '自動レイアウト',
     face_warn: '明瞭な顔を検出できず、輪郭から配置しました。結果をご確認ください',
       no_face: '顔が検出されませんでした。人物が写った鮮明な正面の写真をアップロードしてください。',
       e_format: 'JPG・PNG・WebP 形式の写真をアップロードしてください。',
@@ -177,6 +181,7 @@ export const I18N = {
     bgs: { transparent: '투명', white: '흰 배경', blue: '파란 배경', red: '빨간 배경', custom: '사용자 색' },
     papers: { six: '6인치 인화지', five: '5인치 인화지', a4: 'A4 용지' },
     ui: {
+    sheets: '장', auto_layout: '자동 배치',
     face_warn: '선명한 얼굴을 감지하지 못해 윤곽 기준으로 배치했습니다. 결과를 확인해 주세요',
       no_face: '얼굴이 감지되지 않았습니다. 인물이 잘 보이는 정면 사진을 업로드해 주세요.',
       e_format: 'JPG, PNG 또는 WebP 형식의 사진을 업로드해 주세요.',
@@ -220,6 +225,7 @@ export const I18N = {
     bgs: { transparent: 'Transparent', white: 'Fond blanc', blue: 'Fond bleu', red: 'Fond rouge', custom: 'Couleur libre' },
     papers: { six: 'Tirage 4×6', five: 'Papier 5 pouces', a4: 'Feuille A4' },
     ui: {
+    sheets: 'photos', auto_layout: 'mise en page auto',
     face_warn: 'Aucun visage net détecté — cadrage par silhouette. Vérifiez le résultat.',
       no_face: "Aucun visage détecté. Veuillez télécharger une photo frontale nette d'une personne.",
       e_format: "Veuillez télécharger une photo au format JPG, PNG ou WebP.",
@@ -263,6 +269,7 @@ export const I18N = {
     bgs: { transparent: 'Transparent', white: 'Weißer Hintergrund', blue: 'Blauer Hintergrund', red: 'Roter Hintergrund', custom: 'Eigene Farbe' },
     papers: { six: '4×6-Abzug', five: '5-Zoll-Papier', a4: 'A4-Blatt' },
     ui: {
+    sheets: 'Fotos', auto_layout: 'autom. Anordnung',
     face_warn: 'Kein klares Gesicht erkannt — anhand der Silhouette positioniert. Bitte Ergebnis prüfen.',
       no_face: 'Kein Gesicht erkannt. Bitte laden Sie ein klares Frontfoto einer Person hoch.',
       e_format: 'Bitte laden Sie ein Foto im JPG-, PNG- oder WebP-Format hoch.',
@@ -312,6 +319,7 @@ export const I18N = {
         five: 'Papel 5"',
         a4: 'Hoja A4',},
     ui: {
+    sheets: 'fotos', auto_layout: 'diseño automático',
     face_warn: 'No se detectó un rostro claro; se posicionó por silueta. Revisa el resultado.',
         custom: 'Personalizado',
         progress: 'Procesando…',

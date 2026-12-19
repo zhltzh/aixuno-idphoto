@@ -157,7 +157,7 @@ function buildPaperChips() {
     btn.className = 'chip';
     btn.dataset.paper = paper.key;
     btn.setAttribute('aria-pressed', String(paper.key === state.paper));
-    const sub = count ? `${paper.width}×${paper.height} · ${count}张` : `${paper.width}×${paper.height} · 自动排布`;
+    const sub = count ? `${paper.width}×${paper.height} · ${count}${T.ui.sheets ?? '张'}` : `${paper.width}×${paper.height} · ${T.ui.auto_layout ?? '自动排布'}`;
     btn.innerHTML = `<strong>${T.papers[paper.key] ?? paper.label}</strong><span>${sub}</span>`;
     btn.addEventListener('click', () => {
       state.paper = paper.key;
