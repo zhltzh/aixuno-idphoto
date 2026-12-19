@@ -20,6 +20,7 @@ export const I18N = {
     groups: { common: 'شائع', intl: 'جوازات وتأشيرات', latam: 'أمريكا اللاتينية / روسيا', eu: 'Europa (formatos especiales)', seasia: 'Sudeste Asiático / Oriente Medio' },
     bgs: { transparent: 'شفاف', white: 'خلفية بيضاء', blue: 'خلفية زرقاء', red: 'خلفية حمراء', custom: 'لون مخصص' },
     ui: { custom: 'مخصص', progress: 'جارٍ المعالجة…', ready: 'تم', download: 'تنزيل', reset: 'إعادة تعيين' },
+    body_warn: 'الأكتاف غير مكتملة — يُفضل صورة نصف الجسم',
     multi_face: 'تم اكتشاف عدة وجوه. يرجى تحميل صورة لشخص واحد.',
     unclear_face: 'لا يمكن التأكد من وجه واضح. استخدم صورة أخرى.',
     face_load_fail: 'فشل تحميل نموذج اكتشاف الوجه. أعد المحاولة.',
@@ -54,6 +55,7 @@ export const I18N = {
     bgs: { transparent: 'Transparent', white: 'White', blue: 'Blue', red: 'Red', custom: 'Custom color' },
     papers: { six: '4×6 print', five: '5-inch paper', a4: 'A4 sheet' },
     ui: {
+    body_warn: 'Shoulders cut off — a half-body photo works better',
     multi_face: 'Multiple faces detected. Please upload a single-person photo.',
     unclear_face: 'Cannot confirm a clear face. Please use another photo.',
     face_load_fail: 'Face detection model failed to load. Please retry.',
@@ -103,6 +105,7 @@ export const I18N = {
     bgs: { transparent: '透明', white: '白底', blue: '蓝底', red: '红底', custom: '自定义颜色' },
     papers: { six: '6寸相纸', five: '5寸相纸', a4: 'A4纸' },
     ui: {
+    body_warn: '肩部/上身不足，建议使用半身照',
     multi_face: '检测到多张人脸，请上传单人照片',
     unclear_face: '无法确认清晰人脸，请更换照片',
     face_load_fail: '人脸检测模型加载失败，请重试',
@@ -152,6 +155,7 @@ export const I18N = {
     bgs: { transparent: '透明', white: '白背景', blue: '青背景', red: '赤背景', custom: '自由色' },
     papers: { six: '6インチ台紙', five: '5インチ台紙', a4: 'A4用紙' },
     ui: {
+    body_warn: '肩部分が足りません。バストアップ写真をご利用ください',
     multi_face: '複数の顔が検出されました。一人の写真をアップロードしてください。',
     unclear_face: '明瞭な顔を確認できません。別の写真をご利用ください。',
     face_load_fail: '顔検出モデルの読み込みに失敗しました。再試行してください。',
@@ -201,6 +205,7 @@ export const I18N = {
     bgs: { transparent: '투명', white: '흰 배경', blue: '파란 배경', red: '빨간 배경', custom: '사용자 색' },
     papers: { six: '6인치 인화지', five: '5인치 인화지', a4: 'A4 용지' },
     ui: {
+    body_warn: '어깨가 부족합니다. 상반신 사진을 사용해 주세요',
     multi_face: '여러 얼굴이 감지되었습니다. 1인 사진을 업로드해 주세요.',
     unclear_face: '선명한 얼굴을 확인할 수 없습니다. 다른 사진을 사용해 주세요.',
     face_load_fail: '얼굴 감지 모델 로드에 실패했습니다. 다시 시도해 주세요.',
@@ -250,6 +255,7 @@ export const I18N = {
     bgs: { transparent: 'Transparent', white: 'Fond blanc', blue: 'Fond bleu', red: 'Fond rouge', custom: 'Couleur libre' },
     papers: { six: 'Tirage 4×6', five: 'Papier 5 pouces', a4: 'Feuille A4' },
     ui: {
+    body_warn: 'Épaules incomplètes — préférez un photo en buste',
     multi_face: 'Plusieurs visages détectés. Veuillez importer une photo d’une seule personne.',
     unclear_face: 'Impossible de confirmer un visage net. Utilisez une autre photo.',
     face_load_fail: 'Échec du chargement du modèle de détection. Veuillez réessayer.',
@@ -299,6 +305,7 @@ export const I18N = {
     bgs: { transparent: 'Transparent', white: 'Weißer Hintergrund', blue: 'Blauer Hintergrund', red: 'Roter Hintergrund', custom: 'Eigene Farbe' },
     papers: { six: '4×6-Abzug', five: '5-Zoll-Papier', a4: 'A4-Blatt' },
     ui: {
+    body_warn: 'Schultern unvollständig — Halbportrait-Foto empfohlen',
     multi_face: 'Mehrere Gesichter erkannt. Bitte ein Einzelfoto hochladen.',
     unclear_face: 'Ein klares Gesicht kann nicht bestätigt werden. Bitte anderes Foto verwenden.',
     face_load_fail: 'Modell zur Gesichtserkennung konnte nicht geladen werden. Bitte erneut versuchen.',
@@ -354,6 +361,7 @@ export const I18N = {
         five: 'Papel 5"',
         a4: 'Hoja A4',},
     ui: {
+    body_warn: 'Hombros incompletos — mejor una foto de medio cuerpo',
     multi_face: 'Se detectaron varios rostros. Sube una foto de una sola persona.',
     unclear_face: 'No se puede confirmar un rostro claro. Usa otra foto.',
     face_load_fail: 'No se pudo cargar el modelo de detección. Reintenta.',

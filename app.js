@@ -324,6 +324,9 @@ function render() {
 
   state.result = canvas;
   state.layout = null;
+  // C03 肩部覆盖（FIX-004）：特写自拍按国标头高放大后下巴以下为纯背景
+  // （视觉"只剩头"）——bodyBottom < 0.93 时提示换半身照，不伪造身体
+  state.bodyWarn = canvas.__meta ? canvas.__meta.bodyBottom < 0.93 : false;
 
   el.preview.width = canvas.width;
   el.preview.height = canvas.height;
@@ -333,7 +336,9 @@ function render() {
   el.preview.classList.toggle('is-transparent', !bg.rgb);
 
   const mmText = size.mm ? ` · ${size.mm}` : '';
-  el.meta.textContent = `${size.width} × ${size.height} px${mmText} · ${bg.label}` + (state.faceWarn ? ` · ${T.ui.face_warn}` : '');
+  el.meta.textContent = `${size.width} × ${size.height} px${mmText} · ${bg.label}`
+    + (state.faceWarn ? ` · ${T.ui.face_warn}` : '')
+    + (state.bodyWarn ? ` · ${T.ui.body_warn ?? '肩部/上身不足，建议使用半身照'}` : '');
   el.downloadSingle.disabled = false;
   el.downloadLayout.disabled = false;
   el.batchExport.disabled = false;
@@ -345,10 +350,14 @@ function showStatus(kind, text) {
   el.progress.dataset.state = kind;
   el.progressText.textContent = text;
   el.progressIcon.hidden = kind === 'error';
-  // 处理全程反馈：busy 状态驱动全屏浮层（含"正在处理照片"等推理阶段），
-  // error 时关闭浮层让错误信息可见
+  // A 组（FIX-004）：所有"任务无法继续"的错误统一居中模态浮窗
+  // （可视窗口中央 position:fixed+遮罩+不自动消失+重试/重选按钮）；
+  // 成功类轻量提示仍走面板
   if (kind === 'busy') modelStatusGate(text);
-  else if (kind === 'error') modelStatusGate('done');
+  else if (kind === 'error') {
+    // 错误浮窗：错误流程终止 + 用户立即重试（A 硬性要求）
+    modelStatusGate('error:' + text);
+  }
 }
 
 /* ---------- 上传与处理 ---------- */
@@ -457,6 +466,8 @@ async function handleFile(file) {
     modelStatusGate('done');
     el.progress.hidden = true;
     el.result.hidden = false;
+    // D 组（FIX-004）编辑工作台态：收起 hero/营销区，紧凑一屏编辑
+    document.body.classList.add('editing');
     // 生成后把结果面板滚入视野：控制面板（规格/底色/微调）就在结果旁，不再"藏"着
     el.result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     el.backToBatch.hidden = state.batch.length === 0;
@@ -464,16 +475,8 @@ async function handleFile(file) {
   } catch (err) {
     console.error('[handleFile]', err);
     state.cutout = null;
-    const msg = friendlyMessage(err) || '处理失败，请换一张照片重试';
-    // B06 分流：AI 资源加载类失败 → 浮层错误态（重试按钮复用照片）；
-    // 判定类失败（无脸/多人/模糊）→ progress 面板显示
-    const isLoadFail = /加载失败|下载|网络|fetch|network|HTTP|重试/.test(msg);
-    if (isLoadFail) {
-      modelStatusGate('error:' + msg);
-    } else {
-      modelStatusGate('done');
-      showStatus('error', msg);
-    }
+    // A 组（FIX-004）：全部错误统一居中浮窗（showStatus error → 浮窗+按钮）
+    showStatus('error', friendlyMessage(err) || '处理失败，请换一张照片重试');
     el.upload.hidden = false;
   } finally {
     state.busy = false;
@@ -482,6 +485,7 @@ async function handleFile(file) {
 
 function resetAll() {
   renderToken++;
+  document.body.classList.remove('editing'); // 退出编辑工作台态
   state.cutout = null;
   state.cutoutBeautified = null;
   state.bounds = null;
@@ -649,7 +653,7 @@ function modelStatusGate(text) {
   }
 }
 
-/** B06 浮层错误态：失败信息 + 重试（复用照片）/ 返回选照片 */
+/** A 组（FIX-004）错误浮窗：失败信息 + 重新选择照片 / 取消 */
 function showGateError(msg) {
   el.modelOverlay.hidden = false;
   modelStatusGate._on = true;
@@ -657,29 +661,28 @@ function showGateError(msg) {
   const bar = el.modelOverlay.querySelector('.model-overlay__bar');
   if (bar) {
     bar.classList.remove('model-overlay__bar--indeterminate');
-    const fill = bar.firstElementChild;
-    if (fill) fill.style.width = '0%';
+    bar.style.display = 'none';
   }
   clearGateError();
   const card = el.modelOverlay.querySelector('.model-overlay__card');
   if (!card) return;
   const actions = document.createElement('div');
   actions.className = 'model-overlay__actions';
-  const retry = document.createElement('button');
-  retry.type = 'button';
-  retry.className = 'button button--primary';
-  retry.textContent = LANG === 'zh' ? '重新加载' : 'Reload';
-  retry.addEventListener('click', () => {
-    clearGateError();
-    if (state.lastFile) handleFile(state.lastFile);
-    else location.reload();
+  const pick = document.createElement('button');
+  pick.type = 'button';
+  pick.className = 'button button--primary';
+  pick.textContent = LANG === 'zh' ? '重新选择照片' : 'Choose another photo';
+  pick.addEventListener('click', () => {
+    modelStatusGate('done');
+    resetAll();
+    el.file.click();
   });
   const cancel = document.createElement('button');
   cancel.type = 'button';
   cancel.className = 'button button--ghost';
-  cancel.textContent = LANG === 'zh' ? '取消，返回照片选择' : 'Cancel';
+  cancel.textContent = LANG === 'zh' ? '取消' : 'Cancel';
   cancel.addEventListener('click', () => { modelStatusGate('done'); resetAll(); });
-  actions.append(retry, cancel);
+  actions.append(pick, cancel);
   card.appendChild(actions);
   modelStatusGate._errActions = actions;
 }
@@ -688,6 +691,8 @@ function clearGateError() {
     modelStatusGate._errActions.remove();
     modelStatusGate._errActions = null;
   }
+  const bar = el.modelOverlay?.querySelector('.model-overlay__bar');
+  if (bar) bar.style.display = '';
 }
 
 /* ---------- 批量模式（多人各自一张，串行处理） ---------- */

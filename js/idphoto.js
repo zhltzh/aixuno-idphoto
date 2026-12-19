@@ -223,6 +223,20 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
     scale = (targetH * (chinRatio - eyeRatio)) / faceH * zoom;
     pasteX = Math.round(targetW / 2 - (face.centerX - box.x) * scale + targetW * offsetX);
     pasteY = Math.round(targetH * eyeRatio - (face.eyeY - box.y) * scale + targetH * offsetY);
+    // C03 头顶完整性保护（FIX-004）：帽子/高发/特写人像的总高超过国标头高
+    // 比例时，按眼线国标放大会把 bounds 顶推出画布（头顶/头发被切，
+    // 成品呈"大头贴"——实测 Lenna 4000 用例 topBlank=0/personH=100%）。
+    // 冲突时完整性优先：等比缩小 scale 使头顶从画布顶 2% 进入，
+    // 眼线位置相应下移（头高略小于国标，优于切头）。
+    const headRoom = face.eyeY - box.y; // 头顶（bounds 顶）到眼线的距离
+    if (headRoom > 0) {
+      const maxScale = (targetH * (eyeRatio - 0.02)) / headRoom;
+      if (scale > maxScale) {
+        scale = maxScale;
+        pasteX = Math.round(targetW / 2 - (face.centerX - box.x) * scale + targetW * offsetX);
+        pasteY = Math.round(targetH * eyeRatio - headRoom * scale + targetH * offsetY);
+      }
+    }
   } else {
     // 回退：人像高度 = 目标高度 × 0.75 × 缩放，水平居中，顶部留 8%
     const newH = targetH * PERSON_HEIGHT_RATIO * zoom;
@@ -255,6 +269,28 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
     Math.round(newW),
     Math.round(newH)
   );
+
+  // C03 肩部覆盖分析（FIX-004）：返回成品元数据（供调用方提示
+  // "照片中肩部/上身不足"——特写自拍按国标头高放大后下巴以下
+  // 会有大片纯背景，视觉呈"只剩头"；不伪造身体，仅提示换半身照）
+  // 口径：白/彩底比较背景色差（>14），透明底用 alpha——纯 alpha 口径
+  // 在不透明背景下恒为满画布（测量 bug 实锤于 FIX-004 排查）
+  let bodyBottom = 1;
+  {
+    const img = ctx.getImageData(0, 0, targetW, targetH).data;
+    let bottom = -1;
+    for (let y = targetH - 1; y >= 0 && bottom < 0; y--) {
+      for (let x = 0; x < targetW; x++) {
+        const i = (y * targetW + x) * 4;
+        const isPerson = bg
+          ? (Math.abs(img[i] - bg[0]) > 14 || Math.abs(img[i + 1] - bg[1]) > 14 || Math.abs(img[i + 2] - bg[2]) > 14)
+          : img[i + 3] > 10;
+        if (isPerson) { bottom = y; break; }
+      }
+    }
+    bodyBottom = bottom < 0 ? 1 : bottom / targetH;
+  }
+  canvas.__meta = { bodyBottom, scale, pasteY, newH };
 
   return canvas;
 }
