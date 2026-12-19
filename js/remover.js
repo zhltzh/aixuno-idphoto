@@ -11,8 +11,12 @@
 // 版本必须与 public/wasm/ 下的 WASM 文件一致（1.27.0，取自 bg 站已验证可用的产物），
 // 否则会报 _OrtGetInputName is not a function 之类的胶水层不匹配错误
 const ORT_VERSION = '1.27.0';
-// 运行库同样自托管（public/ort/ort.min.js）：抠图与人脸检测都依赖它，
-// 第三方 CDN 偶发限流（本地实测 jsdelivr 429）会让整个 AI 链路静默回退
+// 纯 wasm 轻量构建（ort.wasm.min.mjs 49KB + ort-wasm-simd-threaded.wasm 12.9MB）：
+// 此前用的 ort.min.js 是 jsep 全功能版——配套 wasm 高达 26.8MB，慢网络
+// 用户"模型一直加载不出来"的直接元凶；本站只用 wasm 后端，砍掉 jsep 后
+// AI 资源总下载量从 ~31.5MB 降到 ~13.2MB
+const ORT_MJS = new URL('../public/ort/ort.wasm.min.mjs', import.meta.url).href;
+// 兜底：mjs 动态 import 失败时回退 UMD 全功能版（需要 jsep wasm 也在位）
 const ORT_CDN = new URL('../public/ort/ort.min.js', import.meta.url).href;
 // 用 import.meta.url（JS 文件自身位置）解析：语言子页（/zh/ 等）下也解析到站点根，
 // 修复 13 个语言页 AI 链路 404（此前用 document.baseURI，子页会解析成
@@ -52,11 +56,25 @@ export async function ensureOrt(onStatus) {
   if (ortRef) return ortRef;
   if (!ortPromise) {
     ortPromise = (async () => {
+      let ort = null;
       if (!window.ort) {
         onStatus?.('正在加载 AI 运行库…');
-        await loadScript(ORT_CDN);
+        // 优先纯 wasm 轻量构建（ESM 动态导入）
+        try {
+          const mod = await import(/* @vite-ignore */ ORT_MJS);
+          ort = mod?.InferenceSession ? mod : (mod?.default ?? null);
+        } catch (e) {
+          ort = null;
+        }
+        if (!ort) {
+          // 回退 UMD 全功能版（需 jsep wasm 在位）
+          await loadScript(ORT_CDN);
+          ort = window.ort;
+        }
+        if (ort) window.ort = ort;
+      } else {
+        ort = window.ort;
       }
-      const ort = window.ort;
       if (!ort) throw new Error('AI 运行库加载失败，请刷新页面重试');
 
       // WASM 文件自托管，避免第三方 CDN 不稳定
@@ -68,6 +86,13 @@ export async function ensureOrt(onStatus) {
         ? Math.min(4, navigator.hardwareConcurrency || 1)
         : 1;
       ort.env.logLevel = 'error';
+
+      // 预热下载 WASM（约 12.9MB 的最大资源）：带百分比进度，
+      // 让"AI 引擎 42%"实时可见——此前 ort 在 session.create 时才内部
+      // 拉 wasm，无任何提示，慢网络下用户只看到浮层卡住（"模型一直没
+      // 加载成功"的真实体感）。下载完成后浏览器 HTTP 缓存 + SW 缓存
+      // 接管，后续 ort 内部 fetch 秒命中。
+      await preloadWasm(onStatus).catch(() => {});
       ortRef = ort;
       return ort;
     })();
@@ -77,6 +102,27 @@ export async function ensureOrt(onStatus) {
   } catch (err) {
     ortPromise = null;
     throw err;
+  }
+}
+
+/** 带百分比进度地预热 wasm（读流丢弃，命中 HTTP 缓存） */
+async function preloadWasm(onStatus) {
+  const url = WASM_PATH + 'ort-wasm-simd-threaded.wasm';
+  const res = await fetch(url, { cache: 'force-cache' });
+  if (!res.ok) return;
+  const total = Number(res.headers.get('content-length')) || 0;
+  if (!res.body || !total) {
+    onStatus?.('正在下载 AI 引擎（约 12.9MB，仅首次）');
+    await res.arrayBuffer();
+    return;
+  }
+  const reader = res.body.getReader();
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    received += value.length;
+    onStatus?.(`正在下载 AI 引擎 ${Math.min(99, Math.round((received / total) * 100))}%（仅首次）`);
   }
 }
 
