@@ -1,6 +1,6 @@
 import { segment, friendlyMessage } from './js/remover.js';
 import { estimateFace } from './js/face.js';
-import { detectFaces, detectFace, toFaceAnchor } from './js/faceDetect.js';
+import { detectFaces, detectFacesLow, detectFace, toFaceAnchor } from './js/faceDetect.js';
 import {
   SIZES,
   SIZE_GROUPS,
@@ -8,11 +8,13 @@ import {
   PAPERS,
   compose,
   composeLayout,
+  layoutInfo,
   beautify,
   findAlphaBounds,
   canvasToBlob,
   downloadBlob,
 } from './js/idphoto.js';
+const idphotoExports = { layoutInfo };
 import { dict, COUNTRY_PRESET, COUNTRY_NAME } from './js/i18n.js';
 
 // 版本自检标记：值取自本脚本 URL 的 ?v=N（HTML 里引用 app.js?v=12）。
@@ -150,20 +152,25 @@ function buildSizeSelect() {
   });
 }
 
-/* ---------- 排版纸张 ---------- */
+/* ---------- 排版纸张（HOTFIX-009：动态计算行列+实时预览） ---------- */
 function paperCount(paper) {
-  return paper.cols && paper.rows ? paper.cols * paper.rows : 0;
+  // B02：不再用固定 cols/rows，改为按当前照片尺寸动态计算
+  if (!state.result) return 0;
+  const info = layoutInfo(state.result, paper);
+  return info.count;
 }
 
 function buildPaperChips() {
   for (const paper of Object.values(PAPERS)) {
-    const count = paperCount(paper);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'chip';
     btn.dataset.paper = paper.key;
     btn.setAttribute('aria-pressed', String(paper.key === state.paper));
-    const sub = count ? `${paper.width}×${paper.height} · ${count}${T.ui.sheets ?? '张'}` : `${paper.width}×${paper.height} · ${T.ui.auto_layout ?? '自动排布'}`;
+    // B01：显示真实行列（基于当前照片尺寸动态计算）
+    const sub = state.result
+      ? `${paper.width}×${paper.height} · ${getLayoutInfo(paper).cols}列×${getLayoutInfo(paper).rows}行`
+      : `${paper.width}×${paper.height}`;
     btn.innerHTML = `<strong>${T.papers[paper.key] ?? paper.label}</strong><span>${sub}</span>`;
     btn.addEventListener('click', () => {
       state.paper = paper.key;
@@ -171,18 +178,69 @@ function buildPaperChips() {
         other.setAttribute('aria-pressed', String(other.dataset.paper === paper.key));
       }
       state.layout = null;
+      updatePaperChips();
       el.downloadLayout.textContent = layoutLabel();
+      updateLayoutPreview();
     });
     el.paperList.appendChild(btn);
   }
 }
 
+/** 获取当前排版信息（缓存） */
+function getLayoutInfo(paper) {
+  if (!state.result) return { cols: 0, rows: 0, count: 0 };
+  const { layoutInfo } = idphotoExports;
+  return layoutInfo(state.result, paper || PAPERS[state.paper]);
+}
+
+/** 更新纸张 chips 的行列文字（照片/规格切换后调用） */
+function updatePaperChips() {
+  if (!state.result) return;
+  for (const chip of el.paperList.querySelectorAll('.chip')) {
+    const paper = PAPERS[chip.dataset.paper];
+    if (!paper) continue;
+    const info = getLayoutInfo(paper);
+    const sub = chip.querySelector('span');
+    if (sub) sub.textContent = `${paper.width}×${paper.height} · ${info.cols}列×${info.rows}行 · ${info.count}${T.ui.sheets ?? '张'}`;
+  }
+}
+
 function layoutLabel() {
   const paper = PAPERS[state.paper] || PAPERS.six;
-  const count = paperCount(paper);
-  return count
-    ? (LANG === 'zh' ? `下载 ${paper.label} ${count}张` : `Download ${T.papers[state.paper] ?? paper.label} (${count})`)
+  if (!state.result) return LANG === 'zh' ? '下载打印版' : 'Download print sheet';
+  const info = getLayoutInfo(paper);
+  return info.count
+    ? (LANG === 'zh' ? `下载 ${T.papers[state.paper] ?? paper.label} ${info.count}张` : `Download ${T.papers[state.paper] ?? paper.label} (${info.count})`)
     : (LANG === 'zh' ? `下载${paper.label.replace('纸', '')}排版` : `Download ${T.papers[state.paper] ?? paper.label}`);
+}
+
+/** B01（HOTFIX-009）：排版实时预览——在照片预览区切换单张/排版视图 */
+function updateLayoutPreview() {
+  const previewMode = document.querySelector('input[name="preview-mode"]:checked')?.value || 'single';
+  const canvas = document.getElementById('preview');
+  if (!canvas || !state.result) return;
+
+  if (previewMode === 'layout') {
+    const paper = PAPERS[state.paper] || PAPERS.six;
+    if (!state.layout) state.layout = composeLayout(state.result, paper);
+    const layout = state.layout;
+    // 显示排版（等比缩放到预览区域）
+    const maxWidth = canvas.parentElement?.clientWidth || 320;
+    const scale = Math.min(maxWidth / layout.width, 480 / layout.height, 1);
+    canvas.width = Math.round(layout.width * scale);
+    canvas.height = Math.round(layout.height * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(layout, 0, 0, canvas.width, canvas.height);
+    // 更新 meta
+    const info = state.layout.__layoutInfo || getLayoutInfo(paper);
+    el.meta.textContent = `${info.cols}列 × ${info.rows}行 · ${info.count}${T.ui.sheets ?? '张'} · ${T.papers[state.paper] ?? paper.label}`;
+  } else {
+    // 单张模式（原有逻辑）
+    render();
+  }
 }
 
 /* ---------- 底色 ---------- */
@@ -343,6 +401,7 @@ function render() {
   el.downloadLayout.disabled = false;
   el.batchExport.disabled = false;
   el.downloadLayout.textContent = layoutLabel();
+  updatePaperChips(); // B01：规格/背景变化后更新纸张行列文字
 }
 
 function showStatus(kind, text) {
@@ -411,6 +470,7 @@ async function handleFile(file) {
       bmp.close();
     }
     let faces;
+    let isLowConfidence = false;
     try {
       faces = await detectFaces(origCanvas, (text) => { showStatus('busy', text); modelStatusGate(text); });
     } catch (err) {
@@ -421,6 +481,20 @@ async function handleFile(file) {
       throw new Error(loadFail
         ? (T.ui.face_load_fail ?? '人脸检测模型加载失败，请重试')
         : (T.ui.face_detect_fail ?? '人脸检测失败，请重试'));
+    }
+    if (faces.length === 0) {
+      // HOTFIX-009 A01：高置信无结果 → 低置信二次检测
+      // 非标准正面但肉眼可见的人脸（侧转/特殊角度/光照）常在 0.30-0.55
+      try {
+        showStatus('busy', '正在二次检测人脸…');
+        const lowFaces = await detectFacesLow(origCanvas, (text) => { showStatus('busy', text); modelStatusGate(text); });
+        if (lowFaces.length >= 1 && lowFaces[0].score >= 0.30) {
+          faces = [lowFaces[0]];
+          isLowConfidence = true;
+        }
+      } catch (e) {
+        // 二次检测也失败——保持"无人脸"结果
+      }
     }
     if (faces.length === 0) {
       modelStatusGate('done');
@@ -436,7 +510,7 @@ async function handleFile(file) {
         : (T.ui.multi_face ?? '检测到多张人脸，请上传单人照片'));
     }
     const det = faces[0];
-    if (det.score < 0.55) {
+    if (!isLowConfidence && det.score < 0.55) {
       modelStatusGate('done');
       throw new Error(T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片');
     }
@@ -1316,6 +1390,10 @@ buildBatchOptions();
 syncAdjustUi();
 syncBeautyUi();
 bindEvents();
+// B01：预览模式切换（单张/排版）
+document.querySelectorAll('input[name="preview-mode"]').forEach((radio) => {
+  radio.addEventListener('change', () => updateLayoutPreview());
+});
 el.downloadLayout.textContent = layoutLabel();
 el.downloadSingle.disabled = true;
 el.downloadLayout.disabled = true;

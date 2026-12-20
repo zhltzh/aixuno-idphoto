@@ -83,9 +83,9 @@ export const BG_COLORS = {
 
 /** 排版纸张：cols/rows 为 0 时按纸张尺寸自动排（A4） */
 export const PAPERS = {
-  six: { key: 'six', label: '6寸相纸', width: 1800, height: 1200, cols: 4, rows: 2 },
-  five: { key: 'five', label: '5寸相纸', width: 1500, height: 1050, cols: 2, rows: 2 },
-  a4: { key: 'a4', label: 'A4纸', width: 2480, height: 3508, cols: 0, rows: 0, margin: 118 },
+  six: { key: 'six', label: '6寸相纸', width: 1800, height: 1200 },
+  five: { key: 'five', label: '5寸相纸', width: 1500, height: 1050 },
+  a4: { key: 'a4', label: 'A4纸', width: 2480, height: 3508, margin: 118 },
 };
 
 const ALPHA_THRESHOLD = 10;
@@ -315,7 +315,6 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
 export function composeLayout(single, paper = PAPERS.six) {
   const paperW = paper.width;
   const paperH = paper.height;
-  const outer = paper.margin || 0;
   const gap = 8;
 
   let pw = single.width;
@@ -328,33 +327,19 @@ export function composeLayout(single, paper = PAPERS.six) {
     ph = Math.floor(ph * shrink);
   }
 
-  let cols = paper.cols;
-  let rows = paper.rows;
-  let startX;
-  let startY;
-  let stepX;
-  let stepY;
-
-  if (!cols || !rows) {
-    // 自动排布：先按边距算出能塞几列几行，再把剩余空间平分成间距
-    cols = Math.max(1, Math.floor((paperW - outer * 2) / pw));
-    rows = Math.max(1, Math.floor((paperH - outer * 2) / ph));
-    const innerW = paperW - outer * 2;
-    const innerH = paperH - outer * 2;
-    const spaceX = cols > 1 ? Math.floor((innerW - cols * pw) / (cols - 1)) : 0;
-    const spaceY = rows > 1 ? Math.floor((innerH - rows * ph) / (rows - 1)) : 0;
-    startX = outer + (cols === 1 ? Math.floor((innerW - pw) / 2) : 0);
-    startY = outer + (rows === 1 ? Math.floor((innerH - ph) / 2) : 0);
-    stepX = pw + spaceX;
-    stepY = ph + spaceY;
-  } else {
-    const marginX = Math.floor((paperW - cols * pw) / (cols + 1));
-    const marginY = Math.floor((paperH - rows * ph) / (rows + 1));
-    startX = marginX;
-    startY = marginY;
-    stepX = pw + marginX;
-    stepY = ph + marginY;
-  }
+  // B02（HOTFIX-009）：全部纸张动态计算行列——禁止固定 cols/rows
+  // 6寸 600px 照片：4×600=2400>1800 溢出——固定 4 列是 bug
+  const outer = paper.margin || 30;
+  const innerW = paperW - outer * 2;
+  const innerH = paperH - outer * 2;
+  const cols = Math.max(1, Math.floor((innerW + gap) / (pw + gap)));
+  const rows = Math.max(1, Math.floor((innerH + gap) / (ph + gap)));
+  const spaceX = cols > 1 ? Math.floor((innerW - cols * pw) / (cols - 1)) : 0;
+  const spaceY = rows > 1 ? Math.floor((innerH - rows * ph) / (rows - 1)) : 0;
+  const startX = outer + (cols === 1 ? Math.floor((innerW - pw) / 2) : 0);
+  const startY = outer + (rows === 1 ? Math.floor((innerH - ph) / 2) : 0);
+  const stepX = pw + spaceX;
+  const stepY = ph + spaceY;
 
   const output = createCanvas(paperW, paperH);
   const ctx = output.getContext('2d');
@@ -363,14 +348,37 @@ export function composeLayout(single, paper = PAPERS.six) {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
+  let count = 0;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const x = startX + c * stepX;
       const y = startY + r * stepY;
       ctx.drawImage(single, 0, 0, single.width, single.height, x, y, pw, ph);
+      count++;
     }
   }
+  output.__layoutInfo = { cols, rows, count, pw, ph, paperW, paperH };
   return output;
+}
+
+/** B01（HOTFIX-009）：计算排版信息（不生成画布，用于实时预览标签） */
+export function layoutInfo(single, paper = PAPERS.six) {
+  const paperW = paper.width;
+  const paperH = paper.height;
+  const gap = 8;
+  let pw = single.width;
+  let ph = single.height;
+  if (pw > paperW - gap * 2 || ph > paperH - gap * 2) {
+    const shrink = Math.min((paperW - gap * 2) / pw, (paperH - gap * 2) / ph);
+    pw = Math.floor(pw * shrink);
+    ph = Math.floor(ph * shrink);
+  }
+  const outer = paper.margin || 30;
+  const innerW = paperW - outer * 2;
+  const innerH = paperH - outer * 2;
+  const cols = Math.max(1, Math.floor((innerW + gap) / (pw + gap)));
+  const rows = Math.max(1, Math.floor((innerH + gap) / (ph + gap)));
+  return { cols, rows, count: cols * rows, pw, ph, paperW, paperH };
 }
 
 export function canvasToBlob(canvas, type = 'image/jpeg', quality = 0.95) {

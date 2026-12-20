@@ -103,6 +103,36 @@ export async function detectFaces(cutout, onStatus) {
   return kept.filter((f) => f.score >= 0.55);
 }
 
+/**
+ * 低置信人脸检测（HOTFIX-009 A01）：返回 ≥0.30 的所有人脸。
+ * 用途：高置信（0.55）无结果时的二次检测——非标准正面但肉眼
+ * 可见的人脸（侧转/小脸/特殊光照）常落在 0.30-0.55 区间。
+ * 调用方应将结果标记为"低置信度"并允许处理+提示。
+ */
+export async function detectFacesLow(cutout, onStatus) {
+  const { ort, session } = await ensureSession(onStatus);
+  let a = [], b = [];
+  let errA = null, errB = null;
+  try { a = await runInference(ort, session, cutout, INPUT_SIZE); } catch (e) { errA = e; a = []; }
+  try { b = await runInference(ort, session, cutout, INPUT_SIZE * 2); } catch (e) { errB = e; b = []; }
+  if (errA && errB) throw errA;
+  if (!a.length && !b.length) return [];
+  const all = [...a, ...b].sort((x, y) => y.score - x.score);
+  const iou = (p, q) => {
+    const x1 = Math.max(p.box.x, q.box.x), y1 = Math.max(p.box.y, q.box.y);
+    const x2 = Math.min(p.box.x + p.box.w, q.box.x + q.box.w);
+    const y2 = Math.min(p.box.y + p.box.h, q.box.y + q.box.h);
+    const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    return inter / (p.box.w * p.box.h + q.box.w * q.box.h - inter);
+  };
+  const kept = [];
+  for (const f of all) {
+    if (kept.some((k) => iou(k, f) > 0.45)) continue;
+    kept.push(f);
+  }
+  return kept.filter((f) => f.score >= 0.30);
+}
+
 /** 兼容旧调用：仅返回最高分单脸（或 null） */
 export async function detectFace(cutout, onStatus) {
   const faces = await detectFaces(cutout, onStatus);

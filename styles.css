@@ -1835,6 +1835,13 @@ html, body { overflow-x: clip; }
   .site-net { display: none; }
 }
 
+/* B01（HOTFIX-009）：预览切换（单张/排版） */
+.preview-toggle { display: flex; gap: 0; margin-bottom: 8px; border: 1px solid var(--line, #d7dde8); border-radius: 8px; overflow: hidden; }
+.preview-toggle__opt { flex: 1; text-align: center; padding: 5px 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--ink-3, #6b7280); background: var(--surface, #fff); transition: background .15s, color .15s; }
+.preview-toggle__opt input { display: none; }
+.preview-toggle__opt:has(input:checked) { background: #eff6ff; color: #2563eb; }
+.preview-toggle__opt + .preview-toggle__opt { border-left: 1px solid var(--line, #eef2f7); }
+
 /* ===== v14（FIX-005）：A/B/C 组 ===== */
 /* A01：独立百分比数字（大号、与状态文案分离） */
 .model-overlay__pct { margin: 10px 0 0; font-size: 26px; font-weight: 800; color: #1d4ed8; font-variant-numeric: tabular-nums; text-align: center; }
