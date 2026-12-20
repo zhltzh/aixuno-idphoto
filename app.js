@@ -501,13 +501,20 @@ async function handleFile(file) {
       throw new Error(T.ui.no_face ?? '未检测到人脸：请上传包含人脸的清晰正面照片');
     }
     if (faces.length >= 2) {
-      // 真多人（两张高置信脸分数接近）→ multi_face；分数差距大（模糊重影
-      // 产生的假脸跟随主脸）→ unclear_face（换照提示更准确）
       const dominant = faces[0].score >= faces[1].score * 1.35;
-      modelStatusGate('done');
-      throw new Error(dominant
-        ? (T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片')
-        : (T.ui.multi_face ?? '检测到多张人脸，请上传单人照片'));
+      if (dominant && faces[0].score >= 0.80) {
+        // HOTFIX-009-A01 实测修复：一张高分真脸（≥0.80）+ 一张低分假阳性
+        // （大框误检身体/衣服图案，用户照片实测 0.943 真脸 + 0.565 假阳性
+        // 540×697px 巨框）→ 保留真脸继续处理，不拦截
+        faces = [faces[0]];
+      } else if (dominant) {
+        modelStatusGate('done');
+        throw new Error(T.ui.unclear_face ?? '无法确认清晰人脸，请更换照片');
+      } else {
+        // 真多人（分数接近）→ 提示选择单人照片
+        modelStatusGate('done');
+        throw new Error(T.ui.multi_face ?? '检测到多张人脸，请上传单人照片');
+      }
     }
     const det = faces[0];
     if (!isLowConfidence && det.score < 0.55) {
