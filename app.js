@@ -350,14 +350,22 @@ function showStatus(kind, text) {
   el.progress.dataset.state = kind;
   el.progressText.textContent = text;
   el.progressIcon.hidden = kind === 'error';
-  // A 组（FIX-004）：所有"任务无法继续"的错误统一居中模态浮窗
-  // （可视窗口中央 position:fixed+遮罩+不自动消失+重试/重选按钮）；
-  // 成功类轻量提示仍走面板
+  // B 组（FIX-005）：错误走独立 ErrorDialog（先关 Loading 停动画/计时器）
   if (kind === 'busy') modelStatusGate(text);
   else if (kind === 'error') {
-    // 错误浮窗：错误流程终止 + 用户立即重试（A 硬性要求）
-    modelStatusGate('error:' + text);
+    showErrorDialog(shortErrTitle(text), text);
   }
+}
+
+/** 错误标题提炼（ErrorDialog 独立标题） */
+function shortErrTitle(msg) {
+  if (/人脸|face|多张|Multiple/i.test(msg)) return LANG === 'zh' ? '未检测到人脸' : 'No face detected';
+  if (/清晰|clear|正脸|front|单人|single/i.test(msg)) return LANG === 'zh' ? '照片不合适' : 'Photo not suitable';
+  if (/格式|format|解码|decode/i.test(msg)) return LANG === 'zh' ? '文件格式不支持' : 'Unsupported format';
+  if (/体积|size|大/i.test(msg)) return LANG === 'zh' ? '文件体积超限' : 'File too large';
+  if (/网络|network|下载|download|HTTP/i.test(msg)) return LANG === 'zh' ? '模型下载失败' : 'Model download failed';
+  if (/加载|初始化|initializ|wasm|引擎/i.test(msg)) return LANG === 'zh' ? '模型加载失败' : 'Model failed to load';
+  return LANG === 'zh' ? '处理失败' : 'Processing failed';
 }
 
 /* ---------- 上传与处理 ---------- */
@@ -577,11 +585,10 @@ function pulseDone(btn, hintText) {
   }
 }
 
-/** 全程状态浮层：处理/加载/下载/初始化任何阶段 → 全屏浮层（带进度条）；
- *  'done' 信号 → 关闭。'error:<msg>' 信号 → 错误态浮层 + 重试/返回按钮
- *  （B06：下载失败不能无限等待，重试保留已选照片）。
- *  总进度（B04）：从 remover.AI_DL 读真实累计字节（wasm+u2net+yunet
- *  17.7MB 全量口径），500ms 刷新"已下载 X.X/17.7MB（N%）"——禁止模拟。 */
+/** 全程状态浮层 + A 组（FIX-005）独立百分比数字元素：
+ *  pct 数字实时显示 AI_DL 真实下载百分比（0→100，100% 有完成分支），
+ *  数字与状态文案分离（禁止被覆盖）；无 Content-Length 时字节照常累计。
+ *  'error:...' 已改走独立 ErrorDialog（B 组），不再复用本浮窗。 */
 function modelStatusGate(text) {
   if (!el.modelOverlay) return;
   const s = String(text);
@@ -589,54 +596,60 @@ function modelStatusGate(text) {
     el.modelOverlay.hidden = true;
     modelStatusGate._on = false;
     if (modelStatusGate._watch) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; }
-    clearGateError();
+    hideErrorDialog();
     const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+    const pctEl = document.getElementById('model-overlay-pct');
     if (bar) {
       bar.classList.remove('model-overlay__bar--indeterminate');
       const fill = bar.firstElementChild;
       if (fill) fill.style.width = '0%';
     }
+    if (pctEl) pctEl.textContent = '';
     return;
   }
-  if (s.startsWith('error:')) {
-    // B06 错误态：浮层显示失败信息 + 重试（复用已选照片）/返回按钮
-    showGateError(s.slice(6));
-    return;
-  }
-  clearGateError();
   el.modelOverlay.hidden = false;
   if (el.modelOverlayText) el.modelOverlayText.textContent = s;
   modelStatusGate._on = true;
   modelStatusGate._last = Date.now();
-  modelStatusGate._timeoutShown = false; // 新状态到达=有进展，清超时标记
+  modelStatusGate._timeoutShown = false;
   if (!modelStatusGate._watch) {
-    // 500ms：总进度刷新 + 60s 停滞看门狗
     modelStatusGate._watch = setInterval(async () => {
       if (!modelStatusGate._on) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; return; }
-      // B04 总进度（真实字节）
       try {
         const { AI_DL } = await import('./js/remover.js');
+        const pctEl = document.getElementById('model-overlay-pct');
+        const sub = el.modelOverlay.querySelector('.model-overlay__sub');
+        const bar = el.modelOverlay.querySelector('.model-overlay__bar');
+        const fill = bar?.firstElementChild;
         if (AI_DL.total && AI_DL.done < AI_DL.total) {
           const pct = Math.min(99, Math.round((AI_DL.done / AI_DL.total) * 100));
           const mb = (n) => (n / 1024 / 1024).toFixed(1);
-          const sub = el.modelOverlay.querySelector('.model-overlay__sub');
+          if (pctEl) pctEl.textContent = pct + '%';
           if (sub && /下载/.test(el.modelOverlayText?.textContent || '')) {
             sub.textContent = LANG === 'zh'
               ? `已下载 ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · 照片始终在您的设备上处理`
               : `Downloaded ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · Photos never leave your device`;
-            const bar = el.modelOverlay.querySelector('.model-overlay__bar');
-            const fill = bar?.firstElementChild;
-            if (bar && fill) { bar.classList.remove('model-overlay__bar--indeterminate'); fill.style.width = pct + '%'; }
+          }
+          if (bar && fill) { bar.classList.remove('model-overlay__bar--indeterminate'); fill.style.width = pct + '%'; }
+        } else if (AI_DL.total && AI_DL.done >= AI_DL.total && pctEl && pctEl.textContent !== '100%') {
+          // A04：真实 100% 完成分支
+          pctEl.textContent = '100%';
+          if (fill) fill.style.width = '100%';
+          if (sub && /下载/.test(el.modelOverlayText?.textContent || '')) {
+            sub.textContent = LANG === 'zh' ? '模型资源已下载完成' : 'Model resources downloaded';
           }
         }
       } catch (e) {}
-      // 看门狗
       const idle = Date.now() - (modelStatusGate._last || Date.now());
       if (idle > 60000 && !modelStatusGate._timeoutShown) {
         modelStatusGate._timeoutShown = true;
-        showGateError(LANG === 'zh'
-          ? '加载超时：网络连接可能不稳定，请重新尝试'
-          : 'Timed out. Your network may be unstable — please retry.');
+        // 超时改走独立 ErrorDialog
+        modelStatusGate('done');
+        showErrorDialog(
+          LANG === 'zh' ? '加载超时' : 'Timed out',
+          LANG === 'zh' ? '网络连接可能不稳定，请重新尝试。您的照片无需重复选择。' : 'Your network may be unstable. Please retry — no need to re-pick your photo.',
+          { retry: 'reload' }
+        );
       }
     }, 500);
   }
@@ -653,47 +666,44 @@ function modelStatusGate(text) {
   }
 }
 
-/** A 组（FIX-004）错误浮窗：失败信息 + 重新选择照片 / 取消 */
-function showGateError(msg) {
-  el.modelOverlay.hidden = false;
-  modelStatusGate._on = true;
-  if (el.modelOverlayText) el.modelOverlayText.textContent = msg;
-  const bar = el.modelOverlay.querySelector('.model-overlay__bar');
-  if (bar) {
-    bar.classList.remove('model-overlay__bar--indeterminate');
-    bar.style.display = 'none';
-  }
-  clearGateError();
-  const card = el.modelOverlay.querySelector('.model-overlay__card');
-  if (!card) return;
-  const actions = document.createElement('div');
-  actions.className = 'model-overlay__actions';
-  const pick = document.createElement('button');
-  pick.type = 'button';
-  pick.className = 'button button--primary';
-  pick.textContent = LANG === 'zh' ? '重新选择照片' : 'Choose another photo';
-  pick.addEventListener('click', () => {
-    modelStatusGate('done');
-    resetAll();
-    el.file.click();
-  });
-  const cancel = document.createElement('button');
-  cancel.type = 'button';
-  cancel.className = 'button button--ghost';
-  cancel.textContent = LANG === 'zh' ? '取消' : 'Cancel';
-  cancel.addEventListener('click', () => { modelStatusGate('done'); resetAll(); });
-  actions.append(pick, cancel);
-  card.appendChild(actions);
-  modelStatusGate._errActions = actions;
+/** B 组（FIX-005）：独立 ErrorDialog——与加载浮窗彻底分离。
+ *  错误发生时先关 Loading（含动画/计时器/看门狗），再显示独立浮窗
+ *  （独立标题/图标/正文/操作按钮，可视窗口居中，不自动消失）。 */
+function showErrorDialog(title, text, opts = {}) {
+  modelStatusGate('done'); // 关 Loading + 停计时器 + 看门狗
+  const dlg = document.getElementById('error-dialog');
+  if (!dlg) { showStatus('error', text); return; }
+  document.getElementById('error-dialog-title').textContent = title;
+  document.getElementById('error-dialog-text').textContent = text;
+  const retryBtn = document.getElementById('error-dialog-retry');
+  const cancelBtn = document.getElementById('error-dialog-cancel');
+  const isFaceProblem = /人脸|face|多张|Multiple|清晰|clear|正脸|front|单人|single/i.test(text);
+  retryBtn.textContent = isFaceProblem
+    ? (LANG === 'zh' ? '重新选择照片' : 'Choose another photo')
+    : (LANG === 'zh' ? '重新尝试' : 'Retry');
+  cancelBtn.textContent = LANG === 'zh' ? '取消' : 'Cancel';
+  retryBtn.onclick = () => {
+    hideErrorDialog();
+    if (isFaceProblem || opts.retry === 'pick') {
+      resetAll();
+      el.file.click();
+    } else if (opts.retry === 'reload' || !state.lastFile) {
+      if (state.lastFile) handleFile(state.lastFile);
+      else location.reload();
+    } else {
+      handleFile(state.lastFile); // 模型加载失败：复用照片重试
+    }
+  };
+  cancelBtn.onclick = () => { hideErrorDialog(); resetAll(); };
+  dlg.hidden = false;
 }
-function clearGateError() {
-  if (modelStatusGate._errActions) {
-    modelStatusGate._errActions.remove();
-    modelStatusGate._errActions = null;
-  }
-  const bar = el.modelOverlay?.querySelector('.model-overlay__bar');
-  if (bar) bar.style.display = '';
+function hideErrorDialog() {
+  const dlg = document.getElementById('error-dialog');
+  if (dlg) dlg.hidden = true;
 }
+
+/* showGateError/clearGateError 已删除（FIX-005 B 组：独立 ErrorDialog 替代） */
+/* clearGateError 已删除（FIX-005 B 组） */
 
 /* ---------- 批量模式（多人各自一张，串行处理） ---------- */
 function formatFileSize(bytes) {

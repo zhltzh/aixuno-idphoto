@@ -40,7 +40,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../styles.css?v=13" />
+    <link rel="stylesheet" href="../styles.css?v=14" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -706,11 +706,12 @@
       </div>
     </footer>
 
-    <script type="module" src="../app.js?v=17"></script>
+    <script type="module" src="../app.js?v=18"></script>
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="Préparation des modèles IA">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
         <div class="model-overlay__bar" role="progressbar" aria-label="progress"><i></i></div>
+        <div class="model-overlay__pct" id="model-overlay-pct" aria-live="polite"></div>
         <h3 class="model-overlay__title">Préparation des modèles IA</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
         <p class="model-overlay__sub">Premier chargement uniquement — patientez</p>
@@ -735,5 +736,16 @@
         }, 4000);
       })();
     </script>
+    <div class="error-dialog" id="error-dialog" hidden role="alertdialog" aria-modal="true">
+      <div class="error-dialog__card">
+        <div class="error-dialog__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h3 class="error-dialog__title" id="error-dialog-title"></h3>
+        <p class="error-dialog__text" id="error-dialog-text"></p>
+        <div class="error-dialog__actions">
+          <button type="button" class="button button--primary" id="error-dialog-retry"></button>
+          <button type="button" class="button button--ghost" id="error-dialog-cancel"></button>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

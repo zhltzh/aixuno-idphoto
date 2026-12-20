@@ -209,34 +209,44 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
   // 按各国官方头高范围换算（头顶留白 + 头高 ⇒ 眼线/下巴位置）；
   // 未定义的规格沿用默认（眼 38% / 下巴 72%，等效头高约 62%）
   const eyeRatio = (size.face && size.face.eye) || FACE_EYE_RATIO;
-  const chinRatio = (size.face && size.face.chin) || FACE_CHIN_RATIO;
 
-  // 人脸对齐：眼睛压到 eyeRatio 高度、下巴压到 chinRatio 高度，水平按双眼中心居中
-  // 微调偏移在（缩放后的）人脸对齐结果上叠加，所以「人脸对齐 + 滑块」不会互相打架
+  // 人脸对齐（FIX-005 D03 重建）：
+  // 旧算法按眼线国标（眼 38%/下巴 72%）放大——对含帽/高发/大额头照
+  // 会导致头顶出画（触发 maxScale 压缩后）或人像只占画布上半（实测
+  // bodyBottom 0.36-0.65，下半大片背景="只剩脸"观感）。
+  // 新约束（按优先级）：
+  //   1. 人像总高（bounds）铺满画布 98%，顶留 2%——完整人像语义
+  //   2. 水平按人像中心居中
+  //   3. 眼位软校验：眼线应在画布 28%~50%（正常半身照 30-42%，
+  //      含帽照 45-50%）；偏离则按 face 参数微调 ±8%
+  //   4. 微调滑块叠加
   const useFace = face && face.chinY > face.eyeY + 1;
   let scale;
   let pasteX;
   let pasteY;
 
   if (useFace) {
-    const faceH = face.chinY - face.eyeY;
-    scale = (targetH * (chinRatio - eyeRatio)) / faceH * zoom;
-    pasteX = Math.round(targetW / 2 - (face.centerX - box.x) * scale + targetW * offsetX);
-    pasteY = Math.round(targetH * eyeRatio - (face.eyeY - box.y) * scale + targetH * offsetY);
-    // C03 头顶完整性保护（FIX-004）：帽子/高发/特写人像的总高超过国标头高
-    // 比例时，按眼线国标放大会把 bounds 顶推出画布（头顶/头发被切，
-    // 成品呈"大头贴"——实测 Lenna 4000 用例 topBlank=0/personH=100%）。
-    // 冲突时完整性优先：等比缩小 scale 使头顶从画布顶 2% 进入，
-    // 眼线位置相应下移（头高略小于国标，优于切头）。
-    const headRoom = face.eyeY - box.y; // 头顶（bounds 顶）到眼线的距离
-    if (headRoom > 0) {
-      const maxScale = (targetH * (eyeRatio - 0.02)) / headRoom;
-      if (scale > maxScale) {
-        scale = maxScale;
-        pasteX = Math.round(targetW / 2 - (face.centerX - box.x) * scale + targetW * offsetX);
-        pasteY = Math.round(targetH * eyeRatio - headRoom * scale + targetH * offsetY);
+    // 主约束：人像满高
+    scale = (targetH * 0.98) / box.height * zoom;
+    pasteX = Math.round(targetW / 2 - (box.x + box.width / 2) * scale + targetW * offsetX);
+    pasteY = Math.round(targetH * 0.02 + targetH * offsetY);
+    // 眼位软校验（微调 ±8% 拉回合理区间）
+    const eyePos = pasteY + (face.eyeY - box.y) * scale;
+    const eyeRatioNow = eyePos / targetH;
+    const wantLow = (size.face && size.face.eye) || 0.36;
+    if (eyeRatioNow > wantLow + 0.14) {
+      // 眼位过低（人像头占比大）：放大人像让眼位上移（头顶允许贴 1%）
+      const scaleUp = (targetH * (wantLow + 0.10) - pasteY) / (face.eyeY - box.y);
+      if (scaleUp > scale && isFinite(scaleUp)) {
+        scale = Math.min(scale * 1.08, scaleUp);
+        pasteY = Math.max(Math.round(targetH * 0.01), Math.round(targetH * (wantLow + 0.10) - (face.eyeY - box.y) * scale));
       }
+    } else if (eyeRatioNow < 0.24) {
+      // 眼位过高（人像过长/腿身）：缩小人像
+      scale *= 0.94;
+      pasteY = Math.round(targetH * 0.03);
     }
+    pasteX = Math.round(targetW / 2 - (box.x + box.width / 2) * scale + targetW * offsetX);
   } else {
     // 回退：人像高度 = 目标高度 × 0.75 × 缩放，水平居中，顶部留 8%
     const newH = targetH * PERSON_HEIGHT_RATIO * zoom;
