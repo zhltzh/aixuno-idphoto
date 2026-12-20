@@ -698,33 +698,21 @@ function modelStatusGate(text) {
       if (!modelStatusGate._on) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; return; }
       try {
         const { AI_DL } = await import('./js/remover.js');
-        const pctEl = document.getElementById('model-overlay-pct');
         const sub = el.modelOverlay.querySelector('.model-overlay__sub');
-        const bar = el.modelOverlay.querySelector('.model-overlay__bar');
-        const fill = bar?.firstElementChild;
-        if (AI_DL.total && AI_DL.done < AI_DL.total) {
-          const pct = Math.min(99, Math.round((AI_DL.done / AI_DL.total) * 100));
+        // 大百分比数字和进度条由文本回调驱动（单文件口径，与用户看到的
+        // "AI 引擎 5%"一致）；interval 仅更新 sub 文本的 MB 总量——
+        // 此前 AI_DL 总量口径（17.5MB 分母）与单文件百分比（12.9MB 分母）
+        // 数字不一致（bar 5% 时 pct 显示 1%），用户反馈"进度条是错的"
+        if (sub && AI_DL.total && AI_DL.done < AI_DL.total && /下载/.test(el.modelOverlayText?.textContent || '')) {
           const mb = (n) => (n / 1024 / 1024).toFixed(1);
-          if (pctEl) pctEl.textContent = pct + '%';
-          if (sub && /下载/.test(el.modelOverlayText?.textContent || '')) {
-            sub.textContent = LANG === 'zh'
-              ? `已下载 ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · 照片始终在您的设备上处理`
-              : `Downloaded ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · Photos never leave your device`;
-          }
-          if (bar && fill) { bar.classList.remove('model-overlay__bar--indeterminate'); fill.style.width = pct + '%'; }
-        } else if (AI_DL.total && AI_DL.done >= AI_DL.total && pctEl && pctEl.textContent !== '100%') {
-          // A04：真实 100% 完成分支
-          pctEl.textContent = '100%';
-          if (fill) fill.style.width = '100%';
-          if (sub && /下载/.test(el.modelOverlayText?.textContent || '')) {
-            sub.textContent = LANG === 'zh' ? '模型资源已下载完成' : 'Model resources downloaded';
-          }
+          sub.textContent = LANG === 'zh'
+            ? `已下载 ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · 照片始终在您的设备上处理`
+            : `Downloaded ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · Photos never leave your device`;
         }
       } catch (e) {}
       const idle = Date.now() - (modelStatusGate._last || Date.now());
       if (idle > 60000 && !modelStatusGate._timeoutShown) {
         modelStatusGate._timeoutShown = true;
-        // 超时改走独立 ErrorDialog
         modelStatusGate('done');
         showErrorDialog(
           LANG === 'zh' ? '加载超时' : 'Timed out',
@@ -734,15 +722,22 @@ function modelStatusGate(text) {
       }
     }, 500);
   }
+  // 文本驱动：百分比数字+进度条（与状态文案一致口径）
   const bar = el.modelOverlay.querySelector('.model-overlay__bar');
-  if (bar) {
-    const pct = s.match(/(\d{1,3})\s*%/);
-    const fill = bar.firstElementChild;
-    if (pct && fill) {
-      bar.classList.remove('model-overlay__bar--indeterminate');
-      fill.style.width = `${Math.min(100, Number(pct[1]))}%`;
+  const pctEl = document.getElementById('model-overlay-pct');
+  if (bar || pctEl) {
+    const pctMatch = s.match(/(\d{1,3})\s*%/);
+    const fill = bar?.firstElementChild;
+    if (pctMatch) {
+      const pct = Math.min(100, Number(pctMatch[1]));
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (bar && fill) {
+        bar.classList.remove('model-overlay__bar--indeterminate');
+        fill.style.width = pct + '%';
+      }
     } else if (fill) {
       bar.classList.add('model-overlay__bar--indeterminate');
+      if (pctEl) pctEl.textContent = '';
     }
   }
 }
