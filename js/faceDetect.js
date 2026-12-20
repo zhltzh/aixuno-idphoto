@@ -76,8 +76,12 @@ export async function detectFaces(cutout, onStatus) {
   // 合影/远景/小脸（模型为动态尺寸输入，代价约 0.3s）。
   // 任一尺度推理异常时降级用另一尺度结果（防止单尺度异常丢有效检测）。
   let a = [], b = [];
-  try { a = await runInference(ort, session, cutout, INPUT_SIZE); } catch (e) { a = []; }
-  try { b = await runInference(ort, session, cutout, INPUT_SIZE * 2); } catch (e) { b = []; }
+  let errA = null, errB = null;
+  try { a = await runInference(ort, session, cutout, INPUT_SIZE); } catch (e) { errA = e; a = []; }
+  try { b = await runInference(ort, session, cutout, INPUT_SIZE * 2); } catch (e) { errB = e; b = []; }
+  // A05（FIX-007）：双尺度全部异常=推理失败，必须上抛（调用方提示
+  // "检测失败请重试"）——此前吞掉后返回 [] 会被误报为"未检测到人脸"
+  if (errA && errB) throw errA;
   if (!a.length && !b.length) return [];
   // 合并 + 按分数取优（NMS 跨尺度去重）
   const all = [...a, ...b].sort((x, y) => y.score - x.score);
