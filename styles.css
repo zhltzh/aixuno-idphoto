@@ -1843,6 +1843,26 @@ html, body { overflow-x: clip; }
 .preview-toggle__opt + .preview-toggle__opt { border-left: 1px solid var(--line, #eef2f7); }
 
 /* ===== v14（FIX-005）：A/B/C 组 ===== */
+/* HOTFIX-005：照片下方背景色块——单行横排（色块+小字竖叠），
+   修复此前 flex-wrap 换行成 2×3 杂乱网格 */
+.panel-below-photo .chips { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; }
+.panel-below-photo .swatch { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px; border-radius: 8px; background: transparent; border: 0; cursor: pointer; }
+.panel-below-photo .swatch i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #e2e8f0; display: block; }
+.panel-below-photo .swatch span { font-size: 9.5px; color: var(--ink-3, #6b7280); white-space: nowrap; }
+.panel-below-photo .swatch[aria-pressed="true"] i { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.25); }
+.panel-below-photo .swatch[aria-pressed="true"] span { color: #2563eb; font-weight: 600; }
+/* HOTFIX-005 按钮重组 */
+.restart-below { margin-top: 10px; width: 100%; }
+.layout-download-btn { margin-top: 8px; width: 100%; }
+.batch-export-inline { margin-top: 8px; width: 100%; font-size: 12.5px; }
+/* 背景色块单行（ID 级特异性——全局 .chips 的 grid auto-fill minmax(96px)
+   在窄容器只容 2 列导致 2×3 换行杂乱；ID 规则彻底终结优先级混战） */
+#bg-list { display: flex !important; flex-wrap: nowrap !important; justify-content: center; gap: 6px; }
+#bg-list .swatch { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px; width: auto !important; height: auto !important; border: 0; background: transparent; border-radius: 8px; cursor: pointer; }
+#bg-list .swatch i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #e2e8f0; display: block; }
+#bg-list .swatch span { font-size: 9.5px; color: var(--ink-3, #6b7280); white-space: nowrap; }
+#bg-list .swatch[aria-pressed="true"] i { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.25); }
+#bg-list .swatch[aria-pressed="true"] span { color: #2563eb; font-weight: 600; }
 /* A01：独立百分比数字（大号、与状态文案分离） */
 .model-overlay__pct { margin: 10px 0 0; font-size: 26px; font-weight: 800; color: #1d4ed8; font-variant-numeric: tabular-nums; text-align: center; }
 /* B：独立 ErrorDialog（与加载浮窗零共享） */
@@ -1913,9 +1933,8 @@ body.editing .panel > .control, body.editing .result__controls .control { margin
   body.editing .hero--compact + #tool, body.editing #tool { margin-top: 0; }
 }
 /* 背景色移照片下方（预览列内） */
-.panel-below-photo { margin-top: 14px; width: 100%; border: 1px solid var(--line, #e2e8f0); border-radius: 12px; padding: 12px 14px; background: var(--surface, #fff); }
-.panel-below-photo .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.panel-below-photo .swatch { width: 34px; height: 34px; }
+.panel-below-photo { margin-top: 14px; width: 100%; border: 1px solid var(--line, #e2e8f0); border-radius: 12px; padding: 10px 12px 12px; background: var(--surface, #fff); }
+/* 旧规则已并入上方 HOTFIX-005 段（单行竖叠），此处不再定义 chips/swatch */
 /* 常用规格平铺 */
 .size-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
 .size-quick__chip { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1px solid var(--line, #dfe5ee); border-radius: 10px; background: #fff; cursor: pointer; min-height: 52px; }

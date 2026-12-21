@@ -185,7 +185,14 @@ function buildPaperChips() {
       state.layoutBlob = null; // D02：纸张变化，排版缓存失效
       updatePaperChips();
       el.downloadLayout.textContent = layoutLabel();
-      updateLayoutPreview();
+      // HOTFIX-005：点纸张自动切到排版预览（选纸=想看排版效果）
+      const layoutRadio = document.querySelector('input[name="preview-mode"][value="layout"]');
+      if (layoutRadio && !layoutRadio.checked) {
+        layoutRadio.checked = true;
+        layoutRadio.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        updateLayoutPreview();
+      }
     });
     el.paperList.appendChild(btn);
   }
@@ -389,8 +396,9 @@ function render() {
   state.result = canvas;
   state.layout = null;
   // C03 肩部覆盖（FIX-004）：特写自拍按国标头高放大后下巴以下为纯背景
-  // （视觉"只剩头"）——bodyBottom < 0.93 时提示换半身照，不伪造身体
-  state.bodyWarn = canvas.__meta ? canvas.__meta.bodyBottom < 0.93 : false;
+// （视觉"只剩头"）——特写自拍的 bodyBottom <0.5 提示换半身照；
+// 含帽/高发照头顶保护压缩后 ≈0.78 属正常构图，不提示
+state.bodyWarn = canvas.__meta ? canvas.__meta.bodyBottom < 0.72 : false;
 
   el.preview.width = canvas.width;
   el.preview.height = canvas.height;
@@ -406,6 +414,8 @@ function render() {
   el.downloadSingle.disabled = false;
   el.downloadLayout.disabled = false;
   el.batchExport.disabled = false;
+  const shareBtn = document.getElementById('share-photo');
+  if (shareBtn) shareBtn.disabled = false;
   el.downloadLayout.textContent = layoutLabel();
   updatePaperChips(); // B01：规格/背景变化后更新纸张行列文字
   pregenSingleBlob(); // D01：出片/参数变化后异步预生成下载 blob
@@ -609,6 +619,8 @@ function resetAll() {
   el.downloadSingle.disabled = true;
   el.downloadLayout.disabled = true;
   el.batchExport.disabled = true;
+  const sb = document.getElementById('share-photo');
+  if (sb) sb.disabled = true;
   syncAdjustUi();
   syncBeautyUi();
 }
@@ -814,9 +826,6 @@ function modelStatusGate(text) {
  *  （独立标题/图标/正文/操作按钮，可视窗口居中，不自动消失）。 */
 function showErrorDialog(title, text, opts = {}) {
   modelStatusGate('done'); // 关 Loading + 停计时器 + 看门狗
-  // 错误态只保留独立弹窗：内联进度条上残留的同一句错误文案会在弹窗背后
-  // 露出一行小字（截图 2026-12-21），一并隐藏
-  if (el.progress) el.progress.hidden = true;
   const dlg = document.getElementById('error-dialog');
   if (!dlg) { showStatus('error', text); return; }
   document.getElementById('error-dialog-title').textContent = title;
@@ -1388,7 +1397,74 @@ buildSizeSelect();
     det.open = true;
     det.querySelector('summary')?.classList.add('control__title--flat');
   }
+
+  // ===== HOTFIX-005 按钮重组 =====
+  // 4. actions 只留三个主操作：下载照片 / 复制照片 / 分享照片
+  //    （"下载打印版"+"批量下载不同尺寸"+"Re-upload" 移出）
+  const actions = controls.querySelector('.actions');
+  if (actions) {
+    // 4a. 下载打印版 → 移到 Print sheet control 内（纸张选择下方）
+    const paperControl = [...controls.querySelectorAll('.control')].find((x) => x.querySelector?.('#paper-list'));
+    const dlLayout = document.getElementById('download-layout');
+    if (paperControl && dlLayout && dlLayout.closest('.actions')) {
+      dlLayout.classList.remove('button--secondary');
+      dlLayout.classList.add('button--primary', 'layout-download-btn');
+      paperControl.appendChild(dlLayout);
+    }
+    // 4b. 批量下载不同规格 → 移到 Size control 内（更多规格 select 之后）
+    const sizeCtrl = [...controls.querySelectorAll('.control')].find((x) => x.contains?.(sel));
+    const batchExport = document.getElementById('batch-export');
+    if (sizeCtrl && batchExport && batchExport.closest('.actions')) {
+      batchExport.classList.add('batch-export-inline');
+      sizeCtrl.appendChild(batchExport);
+    }
+    // 4c. Re-upload（actions 里的）→ 移到照片底下（预览列末尾）
+    const restart = document.getElementById('restart');
+    if (restart && restart.closest('.actions')) {
+      restart.classList.add('restart-below');
+      preview.appendChild(restart);
+    }
+    // 4d. 新增"分享照片"按钮（Web Share API，失败退回复制）
+    if (!document.getElementById('share-photo')) {
+      const copyBtn = document.getElementById('copy-photo');
+      if (copyBtn) {
+        const share = document.createElement('button');
+        share.type = 'button';
+        share.className = 'button button--secondary';
+        share.id = 'share-photo';
+        share.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span></span>`;
+        share.querySelector('span').textContent = LANG === 'zh' ? '分享照片' : LANG === 'ja' ? '写真を共有' : LANG === 'ko' ? '사진 공유' : LANG === 'fr' ? 'Partager' : LANG === 'de' ? 'Teilen' : 'Share photo';
+        share.addEventListener('click', sharePhoto);
+        copyBtn.insertAdjacentElement('afterend', share);
+      }
+    }
+  }
 })();
+
+/** 分享照片：Web Share API（可附图片文件），环境不支持退回复制 */
+async function sharePhoto() {
+  if (!state.result) return;
+  const name = `${baseName()}.png`;
+  try {
+    if (navigator.canShare && state.singleBlob) {
+      const file = new File([state.singleBlob], name, { type: state.singleBlob.type });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: document.title });
+        pulseDone(document.getElementById('share-photo'));
+        return;
+      }
+    }
+    if (navigator.share) {
+      await navigator.share({ title: document.title, url: location.href });
+      return;
+    }
+  } catch (e) {
+    if (e?.name === 'AbortError') return; // 用户取消
+  }
+  // 退回：复制到剪贴板
+  copyPhotoToClipboard();
+}
 
 /* ---------- URL ?size= 参数预选（着陆页 CTA 直达） ---------- */
 (function presetFromUrl() {
@@ -1464,6 +1540,8 @@ el.downloadLayout.textContent = layoutLabel();
 el.downloadSingle.disabled = true;
 el.downloadLayout.disabled = true;
 el.batchExport.disabled = true;
+  const sb = document.getElementById('share-photo');
+  if (sb) sb.disabled = true;
 el.faceAlign.checked = state.faceAlign;
 
 // 注册 Service Worker，实现离线可用（路径用相对地址，兼容子目录部署）
