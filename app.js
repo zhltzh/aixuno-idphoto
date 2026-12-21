@@ -39,6 +39,10 @@ const state = {
   faceWarn: false,
   faceAlign: true,
   lastFile: null,
+  singleBlob: null,   // D01：单张下载预生成缓存（render 后异步生成）
+  singleBlobKey: null, // 缓存键（规格+背景+微调+美颜 变化即失效）
+  layoutBlob: null,    // D02：排版下载预生成缓存
+  layoutBlobKey: null,
   adjust: { offsetY: 0, offsetX: 0, scale: 1 },
   beauty: { enabled: false, strength: 0 },
   paper: 'six',
@@ -178,6 +182,7 @@ function buildPaperChips() {
         other.setAttribute('aria-pressed', String(other.dataset.paper === paper.key));
       }
       state.layout = null;
+      state.layoutBlob = null; // D02：纸张变化，排版缓存失效
       updatePaperChips();
       el.downloadLayout.textContent = layoutLabel();
       updateLayoutPreview();
@@ -237,6 +242,7 @@ function updateLayoutPreview() {
     // 更新 meta
     const info = state.layout.__layoutInfo || getLayoutInfo(paper);
     el.meta.textContent = `${info.cols}列 × ${info.rows}行 · ${info.count}${T.ui.sheets ?? '张'} · ${T.papers[state.paper] ?? paper.label}`;
+    pregenLayoutBlob(); // D02：排版预览打开时预生成排版下载 blob
   } else {
     // 单张模式（原有逻辑）
     render();
@@ -402,6 +408,7 @@ function render() {
   el.batchExport.disabled = false;
   el.downloadLayout.textContent = layoutLabel();
   updatePaperChips(); // B01：规格/背景变化后更新纸张行列文字
+  pregenSingleBlob(); // D01：出片/参数变化后异步预生成下载 blob
 }
 
 function showStatus(kind, text) {
@@ -578,6 +585,11 @@ function resetAll() {
   state.cutout = null;
   state.cutoutBeautified = null;
   state.bounds = null;
+  state.singleBlob = null; // D01：换照片清缓存
+  state.singleBlobKey = null;
+  state.layoutBlob = null; // D02
+  state.layoutBlobKey = null;
+  state.layout = null;
   state.face = null;
   state.faceWarn = false;
   state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
@@ -601,7 +613,7 @@ function resetAll() {
   syncBeautyUi();
 }
 
-/* ---------- 下载 ---------- */
+/* ---------- 下载（D01/D02：blob 预生成缓存，点击即时下载 P95<200ms） ---------- */
 function baseName() {
   const size = currentSize();
   const bg = currentBg();
@@ -610,25 +622,80 @@ function baseName() {
   return `${prefix}-${size.label}-${bgPart}`;
 }
 
+/** 当前成品状态的缓存键（任何影响输出的参数变化都会使缓存失效） */
+function singleBlobKey() {
+  const size = currentSize();
+  return [size.key ?? state.sizeKey, state.bg, state.customBg, JSON.stringify(state.adjust), state.beautify, state.beautifyLevel].join('|');
+}
+
+/** D01：render 后异步预生成单张 blob（不阻塞 UI；失败静默——点击时兜底现生成） */
+function pregenSingleBlob() {
+  if (!state.result) return;
+  const key = singleBlobKey();
+  if (state.singleBlobKey === key && state.singleBlob) return;
+  state.singleBlobKey = key;
+  state.singleBlob = null;
+  const type = currentBg().rgb ? 'image/jpeg' : 'image/png';
+  // 让出主线程一帧再编码（预览渲染优先）
+  setTimeout(async () => {
+    try {
+      if (singleBlobKey() !== key) return; // 参数又变了，丢弃本次
+      state.singleBlob = await canvasToBlob(state.result, type, 0.95);
+    } catch { state.singleBlob = null; }
+  }, 50);
+}
+
+/** D02：排版预览打开时预生成排版 blob */
+function pregenLayoutBlob() {
+  if (!state.result) return;
+  const key = [singleBlobKey(), state.paper].join('|');
+  if (state.layoutBlobKey === key && state.layoutBlob) return;
+  state.layoutBlobKey = key;
+  state.layoutBlob = null;
+  const paper = PAPERS[state.paper] || PAPERS.six;
+  setTimeout(async () => {
+    try {
+      if ([singleBlobKey(), state.paper].join('|') !== key) return;
+      if (!state.layout) state.layout = composeLayout(state.result, paper);
+      state.layoutBlob = await canvasToBlob(state.layout, 'image/jpeg', 0.95);
+    } catch { state.layoutBlob = null; }
+  }, 50);
+}
+
 async function downloadSingle() {
   if (!state.result) return;
-  const type = currentBg().rgb ? 'image/jpeg' : 'image/png';
-  const ext = type === 'image/png' ? 'png' : 'jpg';
-  const blob = await canvasToBlob(state.result, type, 0.95);
-  downloadBlob(blob, `${baseName()}.${ext}`);
+  const ext = currentBg().rgb ? 'jpg' : 'png';
+  const name = `${baseName()}.${ext}`;
+  // D01：预生成缓存命中 → 直接触发下载（无编码等待）
+  if (state.singleBlob && state.singleBlobKey === singleBlobKey()) {
+    downloadBlob(state.singleBlob, name);
+    pulseDone();
+    return;
+  }
+  // 兜底：缓存未命中（快速连点/刚出片）——现生成并即时反馈
   pulseDone();
+  const type = ext === 'png' ? 'image/png' : 'image/jpeg';
+  const blob = await canvasToBlob(state.result, type, 0.95);
+  downloadBlob(blob, name);
 }
 
 async function downloadLayout() {
   if (!state.result) return;
   const paper = PAPERS[state.paper] || PAPERS.six;
-  if (!state.layout) state.layout = composeLayout(state.result, paper);
-  const blob = await canvasToBlob(state.layout, 'image/jpeg', 0.95);
   const count = paperCount(paper);
   const paperName = T.papers[state.paper] ?? paper.label;
   const suffix = count ? `${paperName}-${count}p` : `${paperName}-sheet`;
-  downloadBlob(blob, `${baseName()}-${suffix}.jpg`);
+  const name = `${baseName()}-${suffix}.jpg`;
+  // D02：预生成缓存命中 → 直接下载
+  if (state.layoutBlob && state.layoutBlobKey === [singleBlobKey(), state.paper].join('|')) {
+    downloadBlob(state.layoutBlob, name);
+    pulseDone();
+    return;
+  }
   pulseDone();
+  if (!state.layout) state.layout = composeLayout(state.result, paper);
+  const blob = await canvasToBlob(state.layout, 'image/jpeg', 0.95);
+  downloadBlob(blob, name);
 }
 
 /** 复制成品照片到剪贴板（PNG 兼容性最好） */
@@ -1041,31 +1108,19 @@ async function downloadBatchZip() {
   }
 }
 
-/* ---------- 批量导出多规格（fflate 打包 ZIP） ---------- */
+/* ---------- 批量导出多规格（fflate 本地自托管 + 异步打包） ---------- */
 let fflatePromise = null;
 
-/** 优先 ESM import，失败回退 UMD 全局变量 */
+/** fflate 本地化（D03：外部 CDN 依赖移除——jsdelivr 偶发限流会让
+ *  多规格导出静默失败）；ESM 动态 import 本地 UMD */
 async function loadFflate() {
   if (fflatePromise) return fflatePromise;
   fflatePromise = (async () => {
-    try {
-      const mod = await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
-      if (mod && typeof mod.zipSync === 'function') return mod;
-    } catch {
-      // ESM 加载失败，走 UMD 回退
-    }
-    await new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js';
-      script.async = true;
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error('ZIP 组件加载失败，请检查网络后重试'));
-      document.head.appendChild(script);
-    });
-    if (!window.fflate || typeof window.fflate.zipSync !== 'function') {
-      throw new Error('ZIP 组件加载失败，请检查网络后重试');
-    }
-    return window.fflate;
+    const mod = await import(new URL('./public/vendor/fflate.min.js', import.meta.url));
+    const lib = mod?.zipSync ? mod : (mod?.default?.zipSync ? mod.default : null);
+    if (lib) return lib;
+    if (window.fflate && typeof window.fflate.zipSync === 'function') return window.fflate;
+    throw new Error('ZIP 组件加载失败，请重试');
   })();
   try {
     return await fflatePromise;
@@ -1076,12 +1131,14 @@ async function loadFflate() {
 }
 
 function buildBatchOptions() {
+  // C01（HOTFIX-009）：默认不再全选几十种规格——只勾选当前规格，
+  // 用户按需自行勾选（任务书"默认不要勾选几十种规格"）
   for (const [key, size] of Object.entries(SIZES)) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.value = key;
-    input.checked = true;
+    input.checked = key === state.sizeKey;
     const text = document.createElement('span');
     text.textContent = `${size.label}（${size.width}×${size.height}）`;
     label.append(input, text);
@@ -1102,7 +1159,7 @@ async function runBatchExport() {
   const type = bg.rgb ? 'image/jpeg' : 'image/png';
   const ext = bg.rgb ? 'jpg' : 'png';
 
-  el.batchStatus.textContent = '正在生成…';
+  el.batchStatus.textContent = T.ui.zip_generating ?? '正在生成…';
   el.batchConfirm.disabled = true;
   try {
     const fflate = await loadFflate();
@@ -1118,12 +1175,16 @@ async function runBatchExport() {
         state.faceAlign ? state.face : null
       );
       const blob = await canvasToBlob(canvas, type, 0.95);
-      const name = `证件照-${size.label.replace(/\//g, '')}-${bgPart}.${ext}`;
+      const name = `${LANG === 'zh' ? '证件照' : 'idphoto'}-${size.label.replace(/\//g, '')}-${bgPart}.${ext}`;
       files[name] = new Uint8Array(await blob.arrayBuffer());
+      el.batchStatus.textContent = `${T.ui.zip_generating ?? '正在生成…'} ${Object.keys(files).length}/${keys.length}`;
     }
+    // D03：zipSync 是同步 CPU 密集操作——先让出主线程让"正在打包"渲染出来
+    el.batchStatus.textContent = T.ui.zip_packing ?? '正在打包…';
+    await new Promise((r) => setTimeout(r, 30));
     const zipped = fflate.zipSync(files, { level: 6 });
-    downloadBlob(new Blob([zipped], { type: 'application/zip' }), '证件照-多规格.zip');
-    el.batchStatus.textContent = `已生成 ${keys.length} 个文件`;
+    downloadBlob(new Blob([zipped], { type: 'application/zip' }), LANG === 'zh' ? '证件照-多规格.zip' : 'idphoto-multi-size.zip');
+    el.batchStatus.textContent = T.ui.zip_done ? T.ui.zip_done.replace('{n}', keys.length) : `已生成 ${keys.length} 个文件`;
     setTimeout(() => el.batchDialog.close(), 600);
   } catch (err) {
     el.batchStatus.textContent = friendlyMessage(err) || '打包失败，请重试';
