@@ -814,6 +814,9 @@ function modelStatusGate(text) {
  *  （独立标题/图标/正文/操作按钮，可视窗口居中，不自动消失）。 */
 function showErrorDialog(title, text, opts = {}) {
   modelStatusGate('done'); // 关 Loading + 停计时器 + 看门狗
+  // 错误态只保留独立弹窗：内联进度条上残留的同一句错误文案会在弹窗背后
+  // 露出一行小字（截图 2026-12-21），一并隐藏
+  if (el.progress) el.progress.hidden = true;
   const dlg = document.getElementById('error-dialog');
   if (!dlg) { showStatus('error', text); return; }
   document.getElementById('error-dialog-title').textContent = title;
