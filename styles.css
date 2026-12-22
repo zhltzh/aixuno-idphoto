@@ -1900,8 +1900,9 @@ body.editing .section--tint, body.editing #sizes, body.editing #tips, body.editi
 }
 body.editing #preview { max-height: 470px; width: auto; max-width: 100%; }
 body.editing .result__preview { align-items: flex-start; }
-/* F02/F04（FIX-007）：统一视口高度计算+四列压缩（≤1400px 含导航一屏） */
-@media (max-width: 1400px) and (min-width: 1024px) {
+/* F02/F04（FIX-007）：统一视口高度计算+四列压缩（≤1460px 含导航一屏）
+   断点 1400→1460：1440 视口此前走 2 列（2×2 行高 811px 超 15px） */
+@media (max-width: 1460px) and (min-width: 1024px) {
   body.editing .result__controls { grid-template-columns: repeat(4, 1fr); gap: 5px 7px; align-items: start; }
   body.editing .result__controls > .actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
   body.editing .result__controls > .actions .button { width: auto; margin: 0; padding: 5px 4px; font-size: 10.5px; min-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
