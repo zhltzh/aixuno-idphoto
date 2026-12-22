@@ -560,6 +560,9 @@ async function handleFile(file) {
       leftEye: { x: det.leftEye.x * k, y: det.leftEye.y * k },
     };
     state.face = toFaceAnchor(detInCutout) ?? estimateFace(cutout, state.bounds);
+    // HOTFIX-006：补脸框水平中心（cutout 坐标）——compose 居中用检测框
+    // 中心（不随身体偏移/不受侧脸眼距影响），anchor 结构无 box 需单独带
+    if (state.face && detInCutout.box) state.face.faceBoxCenterX = detInCutout.box.x + detInCutout.box.w / 2;
     state.faceWarn = false;
     // 换新照片重置微调与美颜
     state.adjust = { offsetY: 0, offsetX: 0, scale: 1 };
@@ -777,16 +780,14 @@ function modelStatusGate(text) {
       if (!modelStatusGate._on) { clearInterval(modelStatusGate._watch); modelStatusGate._watch = null; return; }
       try {
         const { AI_DL } = await import('./js/remover.js');
-        const sub = el.modelOverlay.querySelector('.model-overlay__sub');
-        // 大百分比数字和进度条由文本回调驱动（单文件口径，与用户看到的
-        // "AI 引擎 5%"一致）；interval 仅更新 sub 文本的 MB 总量——
-        // 此前 AI_DL 总量口径（17.5MB 分母）与单文件百分比（12.9MB 分母）
-        // 数字不一致（bar 5% 时 pct 显示 1%），用户反馈"进度条是错的"
+        // HOTFIX-006：进度行写独立 #model-overlay-sub-dl——固定"请耐心等待"
+        // 文案（.model-overlay__note）永不被覆盖（任务书 B02 固定提示要求）
+        const sub = document.getElementById('model-overlay-sub-dl') || el.modelOverlay.querySelector('.model-overlay__sub');
         if (sub && AI_DL.total && AI_DL.done < AI_DL.total && /下载/.test(el.modelOverlayText?.textContent || '')) {
-          const mb = (n) => (n / 1024 / 1024).toFixed(1);
+          const mb = (nn) => (nn / 1024 / 1024).toFixed(1);
           sub.textContent = LANG === 'zh'
-            ? `已下载 ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · 照片始终在您的设备上处理`
-            : `Downloaded ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB · Photos never leave your device`;
+            ? `已下载 ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB`
+            : `Downloaded ${mb(AI_DL.done)} / ${mb(AI_DL.total)} MB`;
         }
       } catch (e) {}
       const idle = Date.now() - (modelStatusGate._last || Date.now());
@@ -1019,6 +1020,7 @@ async function processBatch() {
         leftEye: { x: bd.leftEye.x * k, y: bd.leftEye.y * k },
       };
       item.face = toFaceAnchor(det) ?? estimateFace(item.cutout, item.bounds);
+      if (item.face && det.box) item.face.faceBoxCenterX = det.box.x + det.box.w / 2;
       item.faceWarn = false;
       item.status = 'done';
     } catch (err) {

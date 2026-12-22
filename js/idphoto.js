@@ -233,7 +233,13 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
     }
     // 头顶锚定 2% 留白（scale 压缩后重新推 pasteY）
     pasteY = Math.round(targetH * eyeRatio - (face.eyeY - box.y) * scale + targetH * offsetY);
-    pasteX = Math.round(targetW / 2 - (box.x + box.width / 2) * scale + targetW * offsetX);
+    // 水平（HOTFIX-006 修复）：
+    // 旧算法用【人像 bounds 中心】——用户侧身照身体偏右 → 贴边裁半张脸；
+    // 双眼中心对 Lenna 实测 0.308 偏左（侧身脸眼距偏移）
+    // 最终：以【检测脸框水平中心】为基准（HOTFIX-006 由 app.js 传入
+    // faceBoxCenterX）——YuNet box 紧贴实际脸，不随身体/眼距偏移
+    const faceCenterX = Number.isFinite(face.faceBoxCenterX) ? face.faceBoxCenterX : (box.x + box.width / 2);
+    pasteX = Math.round(targetW / 2 - faceCenterX * scale + targetW * offsetX);
   } else {
     // 回退：人像高度 = 目标高度 × 0.75 × 缩放，水平居中，顶部留 8%
     const newH = targetH * PERSON_HEIGHT_RATIO * zoom;
@@ -287,7 +293,7 @@ export function compose(cutout, size, bg, adjust = {}, bounds, face) {
     }
     bodyBottom = bottom < 0 ? 1 : bottom / targetH;
   }
-  canvas.__meta = { bodyBottom, scale, pasteY, newH };
+  canvas.__meta = { bodyBottom, scale, pasteX, pasteY, newH };
 
   return canvas;
 }
