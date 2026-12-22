@@ -40,7 +40,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../styles.css?v=20" />
+    <link rel="stylesheet" href="../styles.css?v=21" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -710,7 +710,7 @@
       </div>
     </footer>
 
-    <script type="module" src="../app.js?v=22"></script>
+    <script type="module" src="../app.js?v=24"></script>
     <div class="model-overlay" id="model-overlay" hidden role="dialog" aria-live="polite" aria-label="Préparation des modèles IA">
       <div class="model-overlay__card">
         <span class="model-overlay__spin" aria-hidden="true"></span>
@@ -718,7 +718,9 @@
         <div class="model-overlay__pct" id="model-overlay-pct" aria-live="polite"></div>
         <h3 class="model-overlay__title">Préparation des modèles IA</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
-        <p class="model-overlay__sub">Premier chargement uniquement — patientez</p>
+        <p class="model-overlay__note">Les modèles IA doivent être téléchargés lors de la première utilisation. Merci de patienter.</p>
+        <p class="model-overlay__sub" id="model-overlay-sub-dl"></p>
+        <p class="model-overlay__note model-overlay__note--privacy">Les photos sont traitées localement et jamais envoyées.</p>
       </div>
     </div>
     <script>

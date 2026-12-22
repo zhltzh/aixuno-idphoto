@@ -2023,6 +2023,9 @@ body.editing .panel > .control, body.editing .result__controls .control { margin
 .model-overlay__title { margin: 14px 0 6px; font-size: 17px; letter-spacing: -0.01em; }
 .model-overlay__text { margin: 0; font-size: 13.5px; color: #374151; min-height: 1.4em; }
 .model-overlay__sub { margin: 10px 0 0; font-size: 12.5px; color: #6b7280; }
+/* HOTFIX-006：固定"请耐心等待"提示行（永不覆盖）+ 隐私声明行 */
+.model-overlay__note { margin: 10px 0 0; font-size: 12px; color: #6b7280; font-weight: 600; }
+.model-overlay__note--privacy { margin-top: 4px; font-weight: 400; color: #9ca3af; }
 /* B06 错误态操作按钮 */
 .model-overlay__actions { display: flex; gap: 10px; margin-top: 16px; justify-content: center; }
 .model-overlay__actions .button { min-width: 130px; }

@@ -40,7 +40,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='12' r='4.6' fill='%23fff'/%3E%3Cpath d='M6.5 27c1.1-5 4.9-7.6 9.5-7.6s8.4 2.6 9.5 7.6z' fill='%23fff'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css?v=20" />
+    <link rel="stylesheet" href="styles.css?v=21" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://aixuno.com/#organization","name":"Aixuno","url":"https://aixuno.com/","logo":{"@type":"ImageObject","url":"https://aixuno.com/og-image.png","width":1200,"height":630},"sameAs":["https://github.com/zhltzh"],"description":"Aixuno builds free browser-based tools that process files locally: PDF tools, image tools, file compression, document scanning, photo restoration, video watermark removal, ID photos, Markdown conversion and developer utilities. Nothing you process is uploaded to a server.","subOrganization":[{"@type":"Organization","name":"Aixuno ID Photo","url":"https://aixuno.com/"},{"@type":"Organization","name":"Aixuno PDF","url":"https://pdf.aixuno.com/"},{"@type":"Organization","name":"Pixkit","url":"https://image.aixuno.com/"},{"@type":"Organization","name":"FilePomelo","url":"https://compress.aixuno.com/"},{"@type":"Organization","name":"Aixuno Background Remover","url":"https://bg.aixuno.com/"},{"@type":"Organization","name":"Aixuno Scan","url":"https://scan.aixuno.com/"},{"@type":"Organization","name":"Aixuno Restore","url":"https://restore.aixuno.com/"},{"@type":"Organization","name":"Aixuno Watermark","url":"https://watermark.aixuno.com/"},{"@type":"Organization","name":"Aixuno Devtools","url":"https://devtools.aixuno.com/"},{"@type":"Organization","name":"Aixuno Markdown Converter","url":"https://md.aixuno.com/"}]}</script>    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -723,7 +723,7 @@
       </div>
     </footer>
 
-    <script type="module" src="app.js?v=22"></script>
+    <script type="module" src="app.js?v=24"></script>
 <script>
 /* 主站定位为海外英文旗舰站：根路径固定英文版，不做语言协商。
    其他语言（/zh/ /ja/ /ko/ /fr/ /de/ /es/ /pt/ /ru/ /id/ /ar/）通过页面上的语言切换链接直达。
@@ -737,7 +737,9 @@
         <div class="model-overlay__pct" id="model-overlay-pct" aria-live="polite"></div>
         <h3 class="model-overlay__title">Preparing AI models</h3>
         <p class="model-overlay__text" id="model-overlay-text"></p>
-        <p class="model-overlay__sub">First load only — please wait</p>
+        <p class="model-overlay__note">AI models need to be downloaded on your first use. Please wait a moment.</p>
+        <p class="model-overlay__sub" id="model-overlay-sub-dl"></p>
+        <p class="model-overlay__note model-overlay__note--privacy">Photos are processed locally and never uploaded.</p>
       </div>
     </div>
     <script>
