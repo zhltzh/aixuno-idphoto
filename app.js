@@ -414,7 +414,7 @@ state.bodyWarn = canvas.__meta ? canvas.__meta.bodyBottom < 0.72 : false;
     + (state.bodyWarn ? ` · ${T.ui.body_warn ?? '肩部/上身不足，建议使用半身照'}` : '');
   el.downloadSingle.disabled = false;
   el.downloadLayout.disabled = false;
-  el.batchExport.disabled = false;
+  if (el.batchExport) el.batchExport.disabled = false;
   const shareBtn = document.getElementById('share-photo');
   if (shareBtn) shareBtn.disabled = false;
   el.downloadLayout.textContent = layoutLabel();
@@ -622,7 +622,7 @@ function resetAll() {
   el.upload.hidden = false;
   el.downloadSingle.disabled = true;
   el.downloadLayout.disabled = true;
-  el.batchExport.disabled = true;
+  if (el.batchExport) el.batchExport.disabled = true;
   const sb = document.getElementById('share-photo');
   if (sb) sb.disabled = true;
   syncAdjustUi();
@@ -1331,7 +1331,7 @@ function bindEvents() {
   });
 
   // 批量导出
-  el.batchExport.addEventListener('click', () => {
+  if (el.batchExport) el.batchExport.addEventListener('click', () => {
     el.batchStatus.textContent = '';
     el.batchDialog.showModal();
   });
@@ -1420,6 +1420,8 @@ buildSizeSelect();
     if (sizeCtrl && batchExport && batchExport.closest('.actions')) {
       batchExport.classList.add('batch-export-inline');
       sizeCtrl.appendChild(batchExport);
+    } else if (batchExport) {
+      batchExport.remove();
     }
     // 4c. Re-upload（actions 里的）→ 移到照片底下（预览列末尾）
     const restart = document.getElementById('restart');
@@ -1542,7 +1544,7 @@ document.querySelectorAll('input[name="preview-mode"]').forEach((radio) => {
 el.downloadLayout.textContent = layoutLabel();
 el.downloadSingle.disabled = true;
 el.downloadLayout.disabled = true;
-el.batchExport.disabled = true;
+if (el.batchExport) el.batchExport.disabled = true;
   const sb = document.getElementById('share-photo');
   if (sb) sb.disabled = true;
 el.faceAlign.checked = state.faceAlign;
