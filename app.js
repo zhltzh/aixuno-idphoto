@@ -274,7 +274,8 @@ function buildBgChips() {
     btn.className = 'swatch';
     btn.dataset.bg = item.key;
     btn.setAttribute('aria-pressed', String(item.key === state.bg));
-    btn.innerHTML = `<i style="background:${item.swatch}"></i><span>${item.label}</span>`;
+    btn.innerHTML = `<i style="background:${item.swatch}"></i>`;
+    btn.title = item.label;
     btn.addEventListener('click', () => {
       if (item.key === 'custom') {
         el.bgCustom.click();
